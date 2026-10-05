@@ -1,0 +1,53 @@
+# Data files
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.jsonl
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+data/
+datasets/
+raw_data/
+processed_data/
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+*.cert
+secrets.json
+credentials.json
+client_secrets.json
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+miniconda/
+anaconda3/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
