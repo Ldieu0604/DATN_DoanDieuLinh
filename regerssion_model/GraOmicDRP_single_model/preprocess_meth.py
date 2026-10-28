@@ -33,6 +33,9 @@ The following 4 function is used to preprocess the drug data. We download the dr
 folder = "data/"
 #folder = ""
 
+# Seed dùng để chia train/val/test. PHẢI giống nhau giữa các pipeline để so sánh công bằng.
+SPLIT_SEED = 42
+
 def load_drug_list():
     filename = folder + "Druglist.csv"
     csvfile = open(filename, "rb")
@@ -120,11 +123,17 @@ def download_smiles():
 The following code will convert the SMILES format into onehot format
 """
 
+def _implicit_valence(atom):
+    """Implicit valence compatible with new (>=2024.09) and old RDKit versions."""
+    if hasattr(Chem, 'ValenceType'):
+        return atom.GetValence(Chem.ValenceType.IMPLICIT)
+    return atom.GetImplicitValence()
+
 def atom_features(atom):
     return np.array(one_of_k_encoding_unk(atom.GetSymbol(),['C', 'N', 'O', 'S', 'F', 'Si', 'P', 'Cl', 'Br', 'Mg', 'Na','Ca', 'Fe', 'As', 'Al', 'I', 'B', 'V', 'K', 'Tl', 'Yb','Sb', 'Sn', 'Ag', 'Pd', 'Co', 'Se', 'Ti', 'Zn', 'H','Li', 'Ge', 'Cu', 'Au', 'Ni', 'Cd', 'In', 'Mn', 'Zr','Cr', 'Pt', 'Hg', 'Pb', 'Unknown']) +
                     one_of_k_encoding(atom.GetDegree(), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
                     one_of_k_encoding_unk(atom.GetTotalNumHs(), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
-                    one_of_k_encoding_unk(atom.GetImplicitValence(), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
+                    one_of_k_encoding_unk(_implicit_valence(atom), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
                     [atom.GetIsAromatic()])
 
 def one_of_k_encoding(x, allowable_set):
@@ -156,6 +165,9 @@ def smile_to_graph(smile):
     for e1, e2 in g.edges:
         edge_index.append([e1, e2])
         
+    features = np.asarray(features, dtype=np.float32)
+    edge_index = np.asarray(edge_index, dtype=np.int64)
+
     return c_size, features, edge_index
 
 def load_drug_smile():
@@ -329,6 +341,7 @@ def save_mix_drug_cell_matrix():
     y = []
     lst_drug = []
     lst_cell = []
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     for data in temp_data:
         drug, cell, ic50 = data
@@ -419,6 +432,7 @@ def save_blind_drug_matrix():
         
         temp_data.append((drug, cell, ic50))
 
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     
     for data in temp_data:
@@ -510,6 +524,7 @@ def save_blind_cell_matrix():
         
         temp_data.append((drug, cell, ic50))
 
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     
     for data in temp_data:
@@ -588,6 +603,7 @@ def save_best_individual_drug_cell_matrix():
         
         if drug == "Bortezomib":
             temp_data.append((drug, cell, ic50))
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     
     for data in temp_data:
@@ -618,7 +634,10 @@ def save_best_individual_drug_cell_matrix():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='prepare dataset to train model')
     parser.add_argument('--choice', type=int, required=False, default=0, help='0.mix test, 1.saliency value, 2.drug blind, 3.cell blind')
+    parser.add_argument('--seed', type=int, required=False, default=42, help='Seed for train/val/test split')
     args = parser.parse_args()
+    SPLIT_SEED = args.seed
+    print('Split seed:', SPLIT_SEED)
     choice = args.choice
     if choice == 0:
         # save mix test dataset

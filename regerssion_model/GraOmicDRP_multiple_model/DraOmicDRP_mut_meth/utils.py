@@ -71,11 +71,11 @@ class TestbedDataset(InMemoryDataset):
             
             # require_grad of cell-line for saliency map
             if self.saliency_map == True:
-                GCNData.target_mut = torch.tensor([target_mut], dtype=torch.float, requires_grad=True)
-                GCNData.target_meth = torch.tensor([target_meth], dtype=torch.float, requires_grad=True)
+                GCNData.target_mut = torch.tensor(np.asarray([target_mut], dtype=np.float32), requires_grad=True)
+                GCNData.target_meth = torch.tensor(np.asarray([target_meth], dtype=np.float32), requires_grad=True)
             else:
-                GCNData.target_mut = torch.FloatTensor([target_mut])
-                GCNData.target_meth = torch.FloatTensor([target_meth])
+                GCNData.target_mut = torch.from_numpy(np.asarray([target_mut], dtype=np.float32))
+                GCNData.target_meth = torch.from_numpy(np.asarray([target_meth], dtype=np.float32))
 
             GCNData.__setitem__('c_size', torch.LongTensor([c_size]))
             # append graph, label and target sequence to data list
@@ -97,9 +97,9 @@ class TestbedDataset(InMemoryDataset):
 
             # require_grad of cell-line for saliency map
             if self.saliency_map == True:
-                GCNData.target = torch.tensor([target], dtype=torch.float, requires_grad=True)
+                GCNData.target = torch.tensor(np.asarray([target], dtype=np.float32), requires_grad=True)
             else:
-                GCNData.target = torch.FloatTensor([target])
+                GCNData.target = torch.from_numpy(np.asarray([target], dtype=np.float32))
 
             GCNData.__setitem__('c_size', torch.LongTensor([c_size]))
             # append graph, label and target sequence to data list

@@ -5,9 +5,14 @@ from torch.nn import Sequential, Linear, ReLU
 from torch_geometric.nn import GATConv
 from torch_geometric.nn import global_max_pool as gmp
 
+def get_conv_xt_size(length):
+    for _ in range(3):
+        length = (length - 7) // 3
+    return length * 128
+
 # GAT  model
 class GATNet(torch.nn.Module):
-    def __init__(self, num_features_xd=78, n_output=1, num_features_xt=25,
+    def __init__(self, num_features_xd=78, n_output=1, num_features_xt=17737,
                      n_filters=32, embed_dim=128, output_dim=128, dropout=0.2):
         super(GATNet, self).__init__()
 
@@ -23,7 +28,8 @@ class GATNet(torch.nn.Module):
         self.pool_xt_2 = nn.MaxPool1d(3)
         self.conv_xt_3 = nn.Conv1d(in_channels=n_filters*2, out_channels=n_filters*4, kernel_size=8)
         self.pool_xt_3 = nn.MaxPool1d(3)
-        self.fc1_xt = nn.Linear(2944, output_dim)
+        fc1_xt_in = get_conv_xt_size(num_features_xt) if num_features_xt > 25 else 83584
+        self.fc1_xt = nn.Linear(fc1_xt_in, output_dim)
 
         # combined layers
         self.fc1 = nn.Linear(2*output_dim, 1024)

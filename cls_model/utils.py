@@ -68,9 +68,9 @@ class TestbedDataset(InMemoryDataset):
             
             # require_grad of cell-line for saliency map
             if self.saliency_map == True:
-                GCNData.target = torch.tensor([target], dtype=torch.float, requires_grad=True)
+                GCNData.target = torch.tensor(np.asarray([target], dtype=np.float32), requires_grad=True)
             else:
-                GCNData.target = torch.FloatTensor([target])
+                GCNData.target = torch.from_numpy(np.asarray([target], dtype=np.float32))
 
             GCNData.__setitem__('c_size', torch.LongTensor([c_size]))
             # append graph, label and target sequence to data list

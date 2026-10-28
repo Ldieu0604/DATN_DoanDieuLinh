@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import sys, os
+import random
 from random import shuffle
 import torch
 import torch.nn as nn
@@ -8,9 +9,21 @@ from models.gat import GATNet
 from models.gat_gcn import GAT_GCN
 from models.gcn import GCNNet
 from models.ginconv import GINConvNet
+from models.ginconv_mlp import GINConvNet_MLP
 from utils import *
 import datetime
 import argparse
+
+def set_seed(seed=42):
+    random.seed(seed)
+    os.environ['PYTHONHASHSEED'] = str(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
 
 # training function at each epoch
 def train(model, device, train_loader, optimizer, epoch, log_interval):
@@ -47,8 +60,10 @@ def predicting(model, device, loader):
             total_labels = torch.cat((total_labels, data.y.view(-1, 1).cpu()), 0)
     return total_labels.numpy().flatten(),total_preds.numpy().flatten()
 
-def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name):
+def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name, seed=42):
 
+    set_seed(seed)
+    print('Seed: ', seed)
     print('Learning rate: ', lr)
     print('Epochs: ', num_epoch)
 
@@ -77,13 +92,15 @@ def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interv
         # training the model
         device = torch.device(cuda_name if torch.cuda.is_available() else "cpu")
         print(device)
-        model = modeling().to(device)
+        target_dim = train_data.data.target.shape[-1]
+        model = modeling(num_features_xt=target_dim).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=lr)
         best_mse = 1000
         best_pearson = 1
         best_epoch = -1
-        model_file_name = 'model_' + model_st + '_' + dataset +  '.model'
-        result_file_name = 'result_' + model_st + '_' + dataset +  '.csv'
+        model_file_name = 'model_' + model_st + '_' + dataset + '_seed' + str(seed) + '.model'
+        result_file_name = 'result_' + model_st + '_' + dataset + '_seed' + str(seed) + '.csv'
+        best_test = None
         loss_fig_name = 'model_' + model_st + '_' + dataset + '_loss'
         pearson_fig_name = 'model_' + model_st + '_' + dataset + '_pearson'
         for epoch in range(num_epoch):
@@ -101,19 +118,23 @@ def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interv
             if ret[1]<best_mse:
                 torch.save(model.state_dict(), model_file_name)
                 with open(result_file_name,'w') as f:
+                    f.write('rmse,mse,pearson,spearman\n')
                     f.write(','.join(map(str,ret_test)))
                 best_epoch = epoch+1
                 best_mse = ret[1]
                 best_pearson = ret[2]
+                best_test = ret_test
                 print(' rmse improved at epoch ', best_epoch, '; best_mse:', best_mse,model_st,dataset)
+                print('   [VAL]  pearson: {:.4f} | [TEST] rmse: {:.4f} mse: {:.6f} pearson: {:.4f} spearman: {:.4f}'.format(ret[2], *ret_test))
             else:
                 print(' no improvement since epoch ', best_epoch, '; best_mse, best pearson:', best_mse, best_pearson, model_st, dataset)
+        print('\n===== FINAL (seed {}) best epoch {} | [VAL] pearson {:.4f} | [TEST] rmse {:.4f} mse {:.6f} pearson {:.4f} spearman {:.4f}'.format(seed, best_epoch, best_pearson, *best_test))
         draw_loss(train_losses, val_losses, loss_fig_name)
         draw_pearson(val_pearsons, pearson_fig_name)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='train model')
-    parser.add_argument('--model', type=int, required=False, default=0,     help='0: GINConvNet, 1: GATNet, 2: GAT_GCN, 3: GCNNet')
+    parser.add_argument('--model', type=int, required=False, default=0,     help='0: GINConvNet, 1: GATNet, 2: GAT_GCN, 3: GCNNet, 4: GINConvNet_MLP (ablation B: GE-MLP)')
     parser.add_argument('--train_batch', type=int, required=False, default=1024,  help='Batch size training set')
     parser.add_argument('--val_batch', type=int, required=False, default=1024, help='Batch size validation set')
     parser.add_argument('--test_batch', type=int, required=False, default=1024, help='Batch size test set')
@@ -121,10 +142,11 @@ if __name__ == "__main__":
     parser.add_argument('--num_epoch', type=int, required=False, default=300, help='Number of epoch')
     parser.add_argument('--log_interval', type=int, required=False, default=20, help='Log interval')
     parser.add_argument('--cuda_name', type=str, required=False, default="cuda:0", help='Cuda')
+    parser.add_argument('--seed', type=int, required=False, default=42, help='Random seed for reproducibility')
 
     args = parser.parse_args()
 
-    modeling = [GINConvNet, GATNet, GAT_GCN, GCNNet][args.model]
+    modeling = [GINConvNet, GATNet, GAT_GCN, GCNNet, GINConvNet_MLP][args.model]
     train_batch = args.train_batch
     val_batch = args.val_batch
     test_batch = args.test_batch
@@ -132,5 +154,6 @@ if __name__ == "__main__":
     num_epoch = args.num_epoch
     log_interval = args.log_interval
     cuda_name = args.cuda_name
+    seed = args.seed
 
-    main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name)
+    main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name, seed)

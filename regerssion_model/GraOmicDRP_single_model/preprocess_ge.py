@@ -33,6 +33,9 @@ The following 4 function is used to preprocess the drug data. We download the dr
 folder = "data/"
 #folder = ""
 
+# Seed dùng để chia train/val/test. PHẢI giống với pipeline GE+Protein để so sánh công bằng.
+SPLIT_SEED = 42
+
 def load_drug_list():
     filename = folder + "Druglist.csv"
     csvfile = open(filename, "rb")
@@ -120,11 +123,17 @@ def download_smiles():
 The following code will convert the SMILES format into onehot format
 """
 
+def _implicit_valence(atom):
+    """Implicit valence compatible with new (>=2024.09) and old RDKit versions."""
+    if hasattr(Chem, 'ValenceType'):
+        return atom.GetValence(Chem.ValenceType.IMPLICIT)
+    return atom.GetImplicitValence()
+
 def atom_features(atom):
     return np.array(one_of_k_encoding_unk(atom.GetSymbol(),['C', 'N', 'O', 'S', 'F', 'Si', 'P', 'Cl', 'Br', 'Mg', 'Na','Ca', 'Fe', 'As', 'Al', 'I', 'B', 'V', 'K', 'Tl', 'Yb','Sb', 'Sn', 'Ag', 'Pd', 'Co', 'Se', 'Ti', 'Zn', 'H','Li', 'Ge', 'Cu', 'Au', 'Ni', 'Cd', 'In', 'Mn', 'Zr','Cr', 'Pt', 'Hg', 'Pb', 'Unknown']) +
                     one_of_k_encoding(atom.GetDegree(), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
                     one_of_k_encoding_unk(atom.GetTotalNumHs(), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
-                    one_of_k_encoding_unk(atom.GetImplicitValence(), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
+                    one_of_k_encoding_unk(_implicit_valence(atom), [0, 1, 2, 3, 4, 5, 6,7,8,9,10]) +
                     [atom.GetIsAromatic()])
 
 def one_of_k_encoding(x, allowable_set):
@@ -146,7 +155,7 @@ def smile_to_graph(smile):
     features = []
     for atom in mol.GetAtoms():
         feature = atom_features(atom)
-        features.append( feature / sum(feature) )
+        features.append(feature / sum(feature))
 
     edges = []
     for bond in mol.GetBonds():
@@ -155,7 +164,10 @@ def smile_to_graph(smile):
     edge_index = []
     for e1, e2 in g.edges:
         edge_index.append([e1, e2])
-        
+
+    features = np.asarray(features, dtype=np.float32)
+    edge_index = np.asarray(edge_index, dtype=np.int64)
+
     return c_size, features, edge_index
 
 def load_drug_smile():
@@ -270,31 +282,27 @@ def save_cell_oge_matrix():
         cell_name = elements[cell].replace("DATA.", "")
         cell_names.append(cell_name)
         cell_dict[cell_name] = []
-    min = 0
-    max = 0
-    for line in f.readlines():
+    min_val = None
+    max_val = None
+    for line in f:
         elements = line.split("\t")
         if len(elements) < 2:
-            print(line)
             continue
         feature_names.append(elements[1])
         for i in range(2, len(elements)):
             cell_name = cell_names[i-2]
             value = float(elements[i])
-            if min == 0:
-                min = value
-            if value < min:
-                min = value
-            if max < value:
-                max = value
+            if min_val is None or value < min_val:
+                min_val = value
+            if max_val is None or value > max_val:
+                max_val = value
             cell_dict[cell_name].append(value)
-    #print(min)
-    #print(max)
+    f.close()
+
+    diff = max_val - min_val if max_val != min_val else 1.0
     for cell_name in cell_names:
-        for i in range(0, len(cell_dict[cell_name])):
-            cell_dict[cell_name][i] = (cell_dict[cell_name][i] - min)/(max - min)
-    cell_dict[cell_name] = np.asarray(cell_dict[cell_name])
-    #print(cell_dict['910927'][23])
+        arr = np.asarray(cell_dict[cell_name], dtype=np.float32)
+        cell_dict[cell_name] = (arr - min_val) / diff
     return cell_dict
 
 
@@ -302,16 +310,17 @@ def save_cell_oge_matrix():
 This part is used to extract the drug - cell interaction strength. it contains IC50, AUC, Max conc, RMSE, Z_score
 """
 def save_mix_drug_cell_matrix():
+    import gc
     f = open(folder + "PANCANCER_IC.csv")
     reader = csv.reader(f)
     next(reader)
 
-    
+    print("Loading and normalizing gene expression cell line features...")
     cell_dict = save_cell_oge_matrix() #save_cell_ge_matrix()
     
+    print("Loading drug SMILES and molecular graphs...")
     drug_dict, drug_smile, smile_graph = load_drug_smile()
    
-    
     temp_data = []
     bExist = np.zeros((len(drug_dict), len(cell_dict)))
 
@@ -321,32 +330,31 @@ def save_mix_drug_cell_matrix():
         ic50 = item[8]
         ic50 = 1 / (1 + pow(math.exp(float(ic50)), -0.1))
         temp_data.append((drug, cell, ic50))
+    f.close()
 
     xd = []
     xc = []
     y = []
     lst_drug = []
     lst_cell = []
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     for data in temp_data:
         drug, cell, ic50 = data
         if drug in drug_dict and cell in cell_dict:
             xd.append(drug_smile[drug_dict[drug]])
-            #xc.append(cell_feature[cell_dict[cell]])
             xc.append(cell_dict[cell])
-            
             y.append(ic50)
-            #bExist[drug_dict[drug], cell_dict[cell]] = 1
             lst_drug.append(drug)
             lst_cell.append(cell)
         
     with open('drug_dict', 'wb') as fp:
         pickle.dump(drug_dict, fp)
-    print(len(lst_drug))
-    #print(len(lst_cell))
-    #print(lst_cell * lst_drug)
+    print("Total interactions:", len(lst_drug))
     
-    xd, xc, y = np.asarray(xd), np.asarray(xc), np.asarray(y)
+    xd = np.asarray(xd)
+    xc = np.asarray(xc, dtype=np.float32)
+    y = np.asarray(y, dtype=np.float32)
 
     size = int(xd.shape[0] * 0.8)
     size1 = int(xd.shape[0] * 0.9)
@@ -369,12 +377,26 @@ def save_mix_drug_cell_matrix():
     y_val = y[size:size1]
     y_test = y[size1:]
 
+    # Free memory of full concatenated arrays
+    del xd, xc, y, temp_data, cell_dict
+    gc.collect()
+
     dataset = 'GDSC'
     print('preparing ', dataset + '_train.pt in pytorch format!')
-
     train_data = TestbedDataset(root='data', dataset=dataset+'_train_mix', xd=xd_train, xt=xc_train, y=y_train, smile_graph=smile_graph)
+    del train_data, xd_train, xc_train, y_train
+    gc.collect()
+
+    print('preparing ', dataset + '_val.pt in pytorch format!')
     val_data = TestbedDataset(root='data', dataset=dataset+'_val_mix', xd=xd_val, xt=xc_val, y=y_val, smile_graph=smile_graph)
+    del val_data, xd_val, xc_val, y_val
+    gc.collect()
+
+    print('preparing ', dataset + '_test.pt in pytorch format!')
     test_data = TestbedDataset(root='data', dataset=dataset+'_test_mix', xd=xd_test, xt=xc_test, y=y_test, smile_graph=smile_graph)
+    del test_data, xd_test, xc_test, y_test
+    gc.collect()
+    print('Finished preparing all dataset splits successfully!')
 
 
 def save_blind_drug_matrix():
@@ -417,6 +439,7 @@ def save_blind_drug_matrix():
         
         temp_data.append((drug, cell, ic50))
 
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     
     for data in temp_data:
@@ -508,6 +531,7 @@ def save_blind_cell_matrix():
         
         temp_data.append((drug, cell, ic50))
 
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     
     for data in temp_data:
@@ -586,6 +610,7 @@ def save_best_individual_drug_cell_matrix():
         
         if drug == "Bortezomib":
             temp_data.append((drug, cell, ic50))
+    random.seed(SPLIT_SEED)
     random.shuffle(temp_data)
     
     for data in temp_data:
@@ -616,7 +641,10 @@ def save_best_individual_drug_cell_matrix():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='prepare dataset to train model')
     parser.add_argument('--choice', type=int, required=False, default=0, help='0.mix test, 1.saliency value, 2.drug blind, 3.cell blind')
+    parser.add_argument('--seed', type=int, required=False, default=42, help='Seed for train/val/test split')
     args = parser.parse_args()
+    SPLIT_SEED = args.seed
+    print('Split seed:', SPLIT_SEED)
     choice = args.choice
     if choice == 0:
         # save mix test dataset
