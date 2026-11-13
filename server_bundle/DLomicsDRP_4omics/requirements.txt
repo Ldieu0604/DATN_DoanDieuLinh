@@ -1,0 +1,9 @@
+# torch: install separately to match the server CUDA (see setup_env.sh)
+torch-geometric>=2.3
+rdkit
+numpy
+pandas
+scipy
+matplotlib
+networkx
+tqdm
