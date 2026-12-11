@@ -1,0 +1,30 @@
+[2026-11-26 23:32:21] Another process is preprocessing (data/processed/.preprocess_drop_mix.lock); waiting ...
+[2026-11-26 23:35:21] 9 run(s): G1_graomic_3omics_nofrag@42, G2_graomic_3omics@42, G3_graomic_4omics@42, B3_ge_mut_meth@42, A1_concat@42, A2_gate@42, A3_gated_residual@42, A4_attention@42, A5_hierarchical@42
+[2026-11-26 23:35:21] [1/9] G1_graomic_3omics_nofrag seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion concat_raw --no_frag --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario G1_graomic_3omics_nofrag --out_dir results/drop/mix/G1_graomic_3omics_nofrag/seed42
+[2026-11-27 03:51:30]     -> ok in 256.2 min (log: results/drop/mix/G1_graomic_3omics_nofrag/seed42/train.log)
+[2026-11-27 03:51:30] [2/9] G2_graomic_3omics seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion concat_raw --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario G2_graomic_3omics --out_dir results/drop/mix/G2_graomic_3omics/seed42
+[2026-11-27 08:15:13]     -> ok in 263.7 min (log: results/drop/mix/G2_graomic_3omics/seed42/train.log)
+[2026-11-27 08:15:13] [3/9] G3_graomic_4omics seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth,prot --cell_fusion concat_raw --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario G3_graomic_4omics --out_dir results/drop/mix/G3_graomic_4omics/seed42
+[2026-11-27 12:39:54]     -> ok in 264.7 min (log: results/drop/mix/G3_graomic_4omics/seed42/train.log)
+[2026-11-27 12:39:54] [4/9] B3_ge_mut_meth seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion concat --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario B3_ge_mut_meth --out_dir results/drop/mix/B3_ge_mut_meth/seed42
+[2026-11-27 17:04:37]     -> ok in 264.7 min (log: results/drop/mix/B3_ge_mut_meth/seed42/train.log)
+[2026-11-27 17:04:37] [5/9] A1_concat seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth,prot --cell_fusion concat --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario A1_concat --out_dir results/drop/mix/A1_concat/seed42
+[2026-11-27 21:29:51]     -> ok in 265.2 min (log: results/drop/mix/A1_concat/seed42/train.log)
+[2026-11-27 21:29:51] [6/9] A2_gate seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth,prot --cell_fusion gate --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario A2_gate --out_dir results/drop/mix/A2_gate/seed42
+[2026-11-28 01:52:51]     -> ok in 263.0 min (log: results/drop/mix/A2_gate/seed42/train.log)
+[2026-11-28 01:52:51] [7/9] A3_gated_residual seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth,prot --cell_fusion gated_residual --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario A3_gated_residual --out_dir results/drop/mix/A3_gated_residual/seed42
+[2026-11-28 06:10:22]     -> ok in 257.5 min (log: results/drop/mix/A3_gated_residual/seed42/train.log)
+[2026-11-28 06:10:22] [8/9] A4_attention seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth,prot --cell_fusion attention --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario A4_attention --out_dir results/drop/mix/A4_attention/seed42
+[2026-11-28 10:40:18]     -> ok in 269.9 min (log: results/drop/mix/A4_attention/seed42/train.log)
+[2026-11-28 10:40:18] [9/9] A5_hierarchical seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth,prot --cell_fusion hierarchical --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario A5_hierarchical --out_dir results/drop/mix/A5_hierarchical/seed42
+[2026-11-28 15:57:44]     -> ok in 317.4 min (log: results/drop/mix/A5_hierarchical/seed42/train.log)
+[2026-11-28 15:57:44] All runs finished. Summarise with: python code/collect_results.py

@@ -1,0 +1,31 @@
+{
+  "missing": "zero",
+  "split": "mix",
+  "out_dir": "results/zero/mix/G4_ge_prot_raw/seed42",
+  "scenario": "G4_ge_prot_raw",
+  "train_batch": 128,
+  "val_batch": 128,
+  "test_batch": 128,
+  "lr": 0.0001,
+  "num_epoch": 200,
+  "log_interval": 200,
+  "num_workers": 0,
+  "cuda_name": "cuda:0",
+  "seed": 42,
+  "omics": "ge,prot",
+  "cell_fusion": "concat_raw",
+  "ge_encoder": "cnn",
+  "mut_encoder": "cnn",
+  "meth_encoder": "cnn",
+  "no_frag": false,
+  "omics_resolved": [
+    "ge",
+    "prot"
+  ],
+  "fusion_resolved": "concat_raw",
+  "run_tag": "ge-prot_concat_raw",
+  "split_seed": 42,
+  "dataset": "GDSC4omics_zero",
+  "cell_features_path": "data/cell_features_4omics_zero.pt",
+  "started": "2026-11-16 13:36:33"
+}

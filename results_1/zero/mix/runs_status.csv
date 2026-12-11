@@ -1,0 +1,17 @@
+time,scenario,seed,status,minutes,out_dir
+2026-11-13 20:15:48,G1_graomic_3omics_nofrag,42,ok,551.0,results/zero/mix/G1_graomic_3omics_nofrag/seed42
+2026-11-14 03:09:33,G2_graomic_3omics,42,ok,413.8,results/zero/mix/G2_graomic_3omics/seed42
+2026-11-14 07:22:31,A1_concat,42,ok,253.0,results/zero/mix/A1_concat/seed42
+2026-11-14 13:49:11,A2_gate,42,ok,386.7,results/zero/mix/A2_gate/seed42
+2026-11-14 21:40:46,A3_gated_residual,42,ok,471.6,results/zero/mix/A3_gated_residual/seed42
+2026-11-15 04:58:22,A4_attention,42,ok,437.6,results/zero/mix/A4_attention/seed42
+2026-11-15 13:07:51,A5_hierarchical,42,ok,489.5,results/zero/mix/A5_hierarchical/seed42
+2026-11-15 18:29:43,B3_ge_mut_meth,42,ok,321.9,results/zero/mix/B3_ge_mut_meth/seed42
+2026-11-16 00:55:30,B2_ge_prot,42,ok,385.8,results/zero/mix/B2_ge_prot/seed42
+2026-11-16 07:29:34,B1_ge_only,42,ok,394.1,results/zero/mix/B1_ge_only/seed42
+2026-11-16 13:36:27,G3_graomic_4omics,42,ok,366.9,results/zero/mix/G3_graomic_4omics/seed42
+2026-11-16 19:42:05,G4_ge_prot_raw,42,ok,365.6,results/zero/mix/G4_ge_prot_raw/seed42
+2026-11-17 07:20:53,E1_ge_prot_gate,42,ok,467.7,results/zero/mix/E1_ge_prot_gate/seed42
+2026-11-17 16:36:08,E2_ge_prot_gated_res,42,ok,555.2,results/zero/mix/E2_ge_prot_gated_res/seed42
+2026-11-18 05:11:53,E3_ge_prot_attention,42,ok,755.8,results/zero/mix/E3_ge_prot_attention/seed42
+2026-11-18 16:54:52,E4_ge_prot_hierarchical,42,failed(rc=-9),703.0,results/zero/mix/E4_ge_prot_hierarchical/seed42

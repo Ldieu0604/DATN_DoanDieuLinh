@@ -1,0 +1,216 @@
+Total Lines 801
+Dataset name: GDSC4omics_zero | cell features: data/cell_features_4omics_zero.pt
+Missing-omics policy: zero
+Split seed: 42
+Đang đọc dữ liệu GE từ data/Cell_line_RMA_proc_basalExp.txt...
+=> GE Min: 2.0652, Max: 13.9603
+Đang nạp đặc trưng protein từ data/Hybrid_Proteomics.npy...
+Đang đọc dữ liệu MUT từ data/PANCANCER_Genetic_feature.csv...
+Đang đọc dữ liệu METH (long -> pivot) từ data/METH_CELLLINES_BEMs_PANCAN2.csv...
+=> Cell_list 1074 | có GE 985 | MUT 990 | METH 784 | đủ 4 omics 764
+=> OMICS_MISSING='zero': giữ 985 cell, loại 89 cell
+=> dims {'ge': 17737, 'mut': 735, 'meth': 377, 'prot': 214} | Cell Feature (985, 19063)
+=> Lưu data/cell_features_4omics_zero.pt thành công!
+Preparing GDSC4omics_zero datasets in dual-graph format with lightweight cell index...
+Pre-processed data data/processed/GDSC4omics_zero_train_mix.pt not found, doing pre-processing...
+Converting SMILES to dual-graph: 1/152827
+Converting SMILES to dual-graph: 1001/152827
+Converting SMILES to dual-graph: 2001/152827
+Converting SMILES to dual-graph: 3001/152827
+Converting SMILES to dual-graph: 4001/152827
+Converting SMILES to dual-graph: 5001/152827
+Converting SMILES to dual-graph: 6001/152827
+Converting SMILES to dual-graph: 7001/152827
+Converting SMILES to dual-graph: 8001/152827
+Converting SMILES to dual-graph: 9001/152827
+Converting SMILES to dual-graph: 10001/152827
+Converting SMILES to dual-graph: 11001/152827
+Converting SMILES to dual-graph: 12001/152827
+Converting SMILES to dual-graph: 13001/152827
+Converting SMILES to dual-graph: 14001/152827
+Converting SMILES to dual-graph: 15001/152827
+Converting SMILES to dual-graph: 16001/152827
+Converting SMILES to dual-graph: 17001/152827
+Converting SMILES to dual-graph: 18001/152827
+Converting SMILES to dual-graph: 19001/152827
+Converting SMILES to dual-graph: 20001/152827
+Converting SMILES to dual-graph: 21001/152827
+Converting SMILES to dual-graph: 22001/152827
+Converting SMILES to dual-graph: 23001/152827
+Converting SMILES to dual-graph: 24001/152827
+Converting SMILES to dual-graph: 25001/152827
+Converting SMILES to dual-graph: 26001/152827
+Converting SMILES to dual-graph: 27001/152827
+Converting SMILES to dual-graph: 28001/152827
+Converting SMILES to dual-graph: 29001/152827
+Converting SMILES to dual-graph: 30001/152827
+Converting SMILES to dual-graph: 31001/152827
+Converting SMILES to dual-graph: 32001/152827
+Converting SMILES to dual-graph: 33001/152827
+Converting SMILES to dual-graph: 34001/152827
+Converting SMILES to dual-graph: 35001/152827
+Converting SMILES to dual-graph: 36001/152827
+Converting SMILES to dual-graph: 37001/152827
+Converting SMILES to dual-graph: 38001/152827
+Converting SMILES to dual-graph: 39001/152827
+Converting SMILES to dual-graph: 40001/152827
+Converting SMILES to dual-graph: 41001/152827
+Converting SMILES to dual-graph: 42001/152827
+Converting SMILES to dual-graph: 43001/152827
+Converting SMILES to dual-graph: 44001/152827
+Converting SMILES to dual-graph: 45001/152827
+Converting SMILES to dual-graph: 46001/152827
+Converting SMILES to dual-graph: 47001/152827
+Converting SMILES to dual-graph: 48001/152827
+Converting SMILES to dual-graph: 49001/152827
+Converting SMILES to dual-graph: 50001/152827
+Converting SMILES to dual-graph: 51001/152827
+Converting SMILES to dual-graph: 52001/152827
+Converting SMILES to dual-graph: 53001/152827
+Converting SMILES to dual-graph: 54001/152827
+Converting SMILES to dual-graph: 55001/152827
+Converting SMILES to dual-graph: 56001/152827
+Converting SMILES to dual-graph: 57001/152827
+Converting SMILES to dual-graph: 58001/152827
+Converting SMILES to dual-graph: 59001/152827
+Converting SMILES to dual-graph: 60001/152827
+Converting SMILES to dual-graph: 61001/152827
+Converting SMILES to dual-graph: 62001/152827
+Converting SMILES to dual-graph: 63001/152827
+Converting SMILES to dual-graph: 64001/152827
+Converting SMILES to dual-graph: 65001/152827
+Converting SMILES to dual-graph: 66001/152827
+Converting SMILES to dual-graph: 67001/152827
+Converting SMILES to dual-graph: 68001/152827
+Converting SMILES to dual-graph: 69001/152827
+Converting SMILES to dual-graph: 70001/152827
+Converting SMILES to dual-graph: 71001/152827
+Converting SMILES to dual-graph: 72001/152827
+Converting SMILES to dual-graph: 73001/152827
+Converting SMILES to dual-graph: 74001/152827
+Converting SMILES to dual-graph: 75001/152827
+Converting SMILES to dual-graph: 76001/152827
+Converting SMILES to dual-graph: 77001/152827
+Converting SMILES to dual-graph: 78001/152827
+Converting SMILES to dual-graph: 79001/152827
+Converting SMILES to dual-graph: 80001/152827
+Converting SMILES to dual-graph: 81001/152827
+Converting SMILES to dual-graph: 82001/152827
+Converting SMILES to dual-graph: 83001/152827
+Converting SMILES to dual-graph: 84001/152827
+Converting SMILES to dual-graph: 85001/152827
+Converting SMILES to dual-graph: 86001/152827
+Converting SMILES to dual-graph: 87001/152827
+Converting SMILES to dual-graph: 88001/152827
+Converting SMILES to dual-graph: 89001/152827
+Converting SMILES to dual-graph: 90001/152827
+Converting SMILES to dual-graph: 91001/152827
+Converting SMILES to dual-graph: 92001/152827
+Converting SMILES to dual-graph: 93001/152827
+Converting SMILES to dual-graph: 94001/152827
+Converting SMILES to dual-graph: 95001/152827
+Converting SMILES to dual-graph: 96001/152827
+Converting SMILES to dual-graph: 97001/152827
+Converting SMILES to dual-graph: 98001/152827
+Converting SMILES to dual-graph: 99001/152827
+Converting SMILES to dual-graph: 100001/152827
+Converting SMILES to dual-graph: 101001/152827
+Converting SMILES to dual-graph: 102001/152827
+Converting SMILES to dual-graph: 103001/152827
+Converting SMILES to dual-graph: 104001/152827
+Converting SMILES to dual-graph: 105001/152827
+Converting SMILES to dual-graph: 106001/152827
+Converting SMILES to dual-graph: 107001/152827
+Converting SMILES to dual-graph: 108001/152827
+Converting SMILES to dual-graph: 109001/152827
+Converting SMILES to dual-graph: 110001/152827
+Converting SMILES to dual-graph: 111001/152827
+Converting SMILES to dual-graph: 112001/152827
+Converting SMILES to dual-graph: 113001/152827
+Converting SMILES to dual-graph: 114001/152827
+Converting SMILES to dual-graph: 115001/152827
+Converting SMILES to dual-graph: 116001/152827
+Converting SMILES to dual-graph: 117001/152827
+Converting SMILES to dual-graph: 118001/152827
+Converting SMILES to dual-graph: 119001/152827
+Converting SMILES to dual-graph: 120001/152827
+Converting SMILES to dual-graph: 121001/152827
+Converting SMILES to dual-graph: 122001/152827
+Converting SMILES to dual-graph: 123001/152827
+Converting SMILES to dual-graph: 124001/152827
+Converting SMILES to dual-graph: 125001/152827
+Converting SMILES to dual-graph: 126001/152827
+Converting SMILES to dual-graph: 127001/152827
+Converting SMILES to dual-graph: 128001/152827
+Converting SMILES to dual-graph: 129001/152827
+Converting SMILES to dual-graph: 130001/152827
+Converting SMILES to dual-graph: 131001/152827
+Converting SMILES to dual-graph: 132001/152827
+Converting SMILES to dual-graph: 133001/152827
+Converting SMILES to dual-graph: 134001/152827
+Converting SMILES to dual-graph: 135001/152827
+Converting SMILES to dual-graph: 136001/152827
+Converting SMILES to dual-graph: 137001/152827
+Converting SMILES to dual-graph: 138001/152827
+Converting SMILES to dual-graph: 139001/152827
+Converting SMILES to dual-graph: 140001/152827
+Converting SMILES to dual-graph: 141001/152827
+Converting SMILES to dual-graph: 142001/152827
+Converting SMILES to dual-graph: 143001/152827
+Converting SMILES to dual-graph: 144001/152827
+Converting SMILES to dual-graph: 145001/152827
+Converting SMILES to dual-graph: 146001/152827
+Converting SMILES to dual-graph: 147001/152827
+Converting SMILES to dual-graph: 148001/152827
+Converting SMILES to dual-graph: 149001/152827
+Converting SMILES to dual-graph: 150001/152827
+Converting SMILES to dual-graph: 151001/152827
+Converting SMILES to dual-graph: 152001/152827
+Graph construction done. Saving to file...
+Pre-processed data data/processed/GDSC4omics_zero_val_mix.pt not found, doing pre-processing...
+Converting SMILES to dual-graph: 1/19103
+Converting SMILES to dual-graph: 1001/19103
+Converting SMILES to dual-graph: 2001/19103
+Converting SMILES to dual-graph: 3001/19103
+Converting SMILES to dual-graph: 4001/19103
+Converting SMILES to dual-graph: 5001/19103
+Converting SMILES to dual-graph: 6001/19103
+Converting SMILES to dual-graph: 7001/19103
+Converting SMILES to dual-graph: 8001/19103
+Converting SMILES to dual-graph: 9001/19103
+Converting SMILES to dual-graph: 10001/19103
+Converting SMILES to dual-graph: 11001/19103
+Converting SMILES to dual-graph: 12001/19103
+Converting SMILES to dual-graph: 13001/19103
+Converting SMILES to dual-graph: 14001/19103
+Converting SMILES to dual-graph: 15001/19103
+Converting SMILES to dual-graph: 16001/19103
+Converting SMILES to dual-graph: 17001/19103
+Converting SMILES to dual-graph: 18001/19103
+Converting SMILES to dual-graph: 19001/19103
+Graph construction done. Saving to file...
+Pre-processed data data/processed/GDSC4omics_zero_test_mix.pt not found, doing pre-processing...
+Converting SMILES to dual-graph: 1/19104
+Converting SMILES to dual-graph: 1001/19104
+Converting SMILES to dual-graph: 2001/19104
+Converting SMILES to dual-graph: 3001/19104
+Converting SMILES to dual-graph: 4001/19104
+Converting SMILES to dual-graph: 5001/19104
+Converting SMILES to dual-graph: 6001/19104
+Converting SMILES to dual-graph: 7001/19104
+Converting SMILES to dual-graph: 8001/19104
+Converting SMILES to dual-graph: 9001/19104
+Converting SMILES to dual-graph: 10001/19104
+Converting SMILES to dual-graph: 11001/19104
+Converting SMILES to dual-graph: 12001/19104
+Converting SMILES to dual-graph: 13001/19104
+Converting SMILES to dual-graph: 14001/19104
+Converting SMILES to dual-graph: 15001/19104
+Converting SMILES to dual-graph: 16001/19104
+Converting SMILES to dual-graph: 17001/19104
+Converting SMILES to dual-graph: 18001/19104
+Converting SMILES to dual-graph: 19001/19104
+Graph construction done. Saving to file...
+Total interactions: 191034 | train/val/test: 152827 19103 19104
+Build dataset completed successfully without OOM!
+Saved split info -> data/processed/aux_zero/split_info_mix.json

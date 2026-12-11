@@ -1,0 +1,31 @@
+{
+  "missing": "zero",
+  "split": "mix",
+  "out_dir": "results/zero/mix/E2_ge_prot_gated_res/seed42",
+  "scenario": "E2_ge_prot_gated_res",
+  "train_batch": 128,
+  "val_batch": 128,
+  "test_batch": 128,
+  "lr": 0.0001,
+  "num_epoch": 200,
+  "log_interval": 200,
+  "num_workers": 0,
+  "cuda_name": "cuda:0",
+  "seed": 42,
+  "omics": "ge,prot",
+  "cell_fusion": "gated_residual",
+  "ge_encoder": "cnn",
+  "mut_encoder": "cnn",
+  "meth_encoder": "cnn",
+  "no_frag": false,
+  "omics_resolved": [
+    "ge",
+    "prot"
+  ],
+  "fusion_resolved": "gated_residual",
+  "run_tag": "ge-prot_gated_residual",
+  "split_seed": 42,
+  "dataset": "GDSC4omics_zero",
+  "cell_features_path": "data/cell_features_4omics_zero.pt",
+  "started": "2026-11-17 07:21:20"
+}

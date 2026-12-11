@@ -1,0 +1,14 @@
+[2026-11-16 23:33:10] 4 run(s): E1_ge_prot_gate@42, E2_ge_prot_gated_res@42, E3_ge_prot_attention@42, E4_ge_prot_hierarchical@42
+[2026-11-16 23:33:10] [1/4] E1_ge_prot_gate seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,prot --cell_fusion gate --missing zero --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario E1_ge_prot_gate --out_dir results/zero/mix/E1_ge_prot_gate/seed42
+[2026-11-17 07:20:53]     -> ok in 467.7 min (log: results/zero/mix/E1_ge_prot_gate/seed42/train.log)
+[2026-11-17 07:20:53] [2/4] E2_ge_prot_gated_res seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,prot --cell_fusion gated_residual --missing zero --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario E2_ge_prot_gated_res --out_dir results/zero/mix/E2_ge_prot_gated_res/seed42
+[2026-11-17 16:36:08]     -> ok in 555.2 min (log: results/zero/mix/E2_ge_prot_gated_res/seed42/train.log)
+[2026-11-17 16:36:08] [3/4] E3_ge_prot_attention seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,prot --cell_fusion attention --missing zero --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario E3_ge_prot_attention --out_dir results/zero/mix/E3_ge_prot_attention/seed42
+[2026-11-18 05:11:53]     -> ok in 755.8 min (log: results/zero/mix/E3_ge_prot_attention/seed42/train.log)
+[2026-11-18 05:11:53] [4/4] E4_ge_prot_hierarchical seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,prot --cell_fusion hierarchical --missing zero --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario E4_ge_prot_hierarchical --out_dir results/zero/mix/E4_ge_prot_hierarchical/seed42
+[2026-11-18 16:54:52]     -> failed(rc=-9) in 703.0 min (log: results/zero/mix/E4_ge_prot_hierarchical/seed42/train.log)
+[2026-11-18 16:54:52] All runs finished. Summarise with: python code/collect_results.py

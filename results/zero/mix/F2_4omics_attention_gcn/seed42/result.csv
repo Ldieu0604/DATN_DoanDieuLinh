@@ -1,0 +1,2 @@
+scenario,missing,split,split_seed,omics,cell_fusion,cell_gcn,no_frag,seed,best_epoch,val_mse,val_pearson,rmse,mse,pearson,spearman,n_params
+F2_4omics_attention_gcn,zero,mix,42,ge+mut+meth+prot,attention,True,False,42,189,0.00054993667,0.936538505880896,0.02355370300245703,0.0005547769,0.9342881687927502,0.9117539600608845,12534914

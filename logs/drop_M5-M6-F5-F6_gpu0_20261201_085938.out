@@ -1,0 +1,14 @@
+[2026-12-01 08:59:39] 4 run(s): M5_3omics_mogcn_ae@42, M6_3omics_mogcn@42, F5_3omics_gate_gcn@42, F6_3omics_attention_gcn@42
+[2026-12-01 08:59:39] [1/4] M5_3omics_mogcn_ae seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion mogcn_ae --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario M5_3omics_mogcn_ae --out_dir results/drop/mix/M5_3omics_mogcn_ae/seed42
+[2026-12-01 12:00:59]     -> ok in 181.3 min (log: results/drop/mix/M5_3omics_mogcn_ae/seed42/train.log)
+[2026-12-01 12:00:59] [2/4] M6_3omics_mogcn seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion mogcn --cell_gcn --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario M6_3omics_mogcn --out_dir results/drop/mix/M6_3omics_mogcn/seed42
+[2026-12-01 13:49:18]     -> ok in 108.3 min (log: results/drop/mix/M6_3omics_mogcn/seed42/train.log)
+[2026-12-01 13:49:18] [3/4] F5_3omics_gate_gcn seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion gate --cell_gcn --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario F5_3omics_gate_gcn --out_dir results/drop/mix/F5_3omics_gate_gcn/seed42
+[2026-12-01 22:20:09]     -> ok in 510.8 min (log: results/drop/mix/F5_3omics_gate_gcn/seed42/train.log)
+[2026-12-01 22:20:09] [4/4] F6_3omics_attention_gcn seed 42
+    /media/data3/users/nhumt/anaconda3/envs/DRP/bin/python -u code/training.py --omics ge,mut,meth --cell_fusion attention --cell_gcn --missing drop --split mix --seed 42 --num_epoch 200 --train_batch 128 --val_batch 128 --test_batch 128 --lr 0.0001 --num_workers 0 --cuda_name cuda:0 --scenario F6_3omics_attention_gcn --out_dir results/drop/mix/F6_3omics_attention_gcn/seed42
+[2026-12-02 04:19:46]     -> ok in 359.6 min (log: results/drop/mix/F6_3omics_attention_gcn/seed42/train.log)
+[2026-12-02 04:19:46] All runs finished. Summarise with: python code/collect_results.py

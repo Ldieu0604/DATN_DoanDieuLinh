@@ -1,0 +1,22 @@
+time,scenario,seed,status,minutes,out_dir
+2026-11-27 03:51:30,G1_graomic_3omics_nofrag,42,ok,256.2,results/drop/mix/G1_graomic_3omics_nofrag/seed42
+2026-11-27 08:15:13,G2_graomic_3omics,42,ok,263.7,results/drop/mix/G2_graomic_3omics/seed42
+2026-11-27 12:39:54,G3_graomic_4omics,42,ok,264.7,results/drop/mix/G3_graomic_4omics/seed42
+2026-11-27 17:04:36,B3_ge_mut_meth,42,ok,264.7,results/drop/mix/B3_ge_mut_meth/seed42
+2026-11-27 21:29:51,A1_concat,42,ok,265.2,results/drop/mix/A1_concat/seed42
+2026-11-28 01:52:51,A2_gate,42,ok,263.0,results/drop/mix/A2_gate/seed42
+2026-11-28 06:10:22,A3_gated_residual,42,ok,257.5,results/drop/mix/A3_gated_residual/seed42
+2026-11-28 10:40:18,A4_attention,42,ok,269.9,results/drop/mix/A4_attention/seed42
+2026-11-28 15:57:44,A5_hierarchical,42,ok,317.4,results/drop/mix/A5_hierarchical/seed42
+2026-11-30 02:32:19,M1_4omics_mogcn_ae,42,ok,173.4,results/drop/mix/M1_4omics_mogcn_ae/seed42
+2026-11-30 03:58:12,M2_4omics_mogcn,42,ok,85.9,results/drop/mix/M2_4omics_mogcn/seed42
+2026-11-30 05:05:46,M3_ge_prot_mogcn_ae,42,ok,67.6,results/drop/mix/M3_ge_prot_mogcn_ae/seed42
+2026-11-30 06:25:18,M4_ge_prot_mogcn,42,ok,79.5,results/drop/mix/M4_ge_prot_mogcn/seed42
+2026-11-30 10:21:52,F1_4omics_gate_gcn,42,ok,236.6,results/drop/mix/F1_4omics_gate_gcn/seed42
+2026-11-30 14:11:43,F2_4omics_attention_gcn,42,ok,229.9,results/drop/mix/F2_4omics_attention_gcn/seed42
+2026-11-30 18:39:20,F3_4omics_concat_gcn,42,ok,267.6,results/drop/mix/F3_4omics_concat_gcn/seed42
+2026-11-30 21:54:35,F4_ge_prot_gate_gcn,42,ok,195.2,results/drop/mix/F4_ge_prot_gate_gcn/seed42
+2026-12-01 12:00:59,M5_3omics_mogcn_ae,42,ok,181.3,results/drop/mix/M5_3omics_mogcn_ae/seed42
+2026-12-01 13:49:18,M6_3omics_mogcn,42,ok,108.3,results/drop/mix/M6_3omics_mogcn/seed42
+2026-12-01 22:20:09,F5_3omics_gate_gcn,42,ok,510.8,results/drop/mix/F5_3omics_gate_gcn/seed42
+2026-12-02 04:19:46,F6_3omics_attention_gcn,42,ok,359.6,results/drop/mix/F6_3omics_attention_gcn/seed42

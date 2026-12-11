@@ -1,0 +1,2 @@
+scenario,missing,split,split_seed,omics,cell_fusion,no_frag,seed,best_epoch,val_mse,val_pearson,rmse,mse,pearson,spearman,n_params
+A4_attention,zero,mix,42,ge+mut+meth+prot,attention,False,42,194,0.00055483874,0.9360208013072095,0.023505082394936774,0.0005524889,0.9347303929074207,0.9114605983355508,12501634

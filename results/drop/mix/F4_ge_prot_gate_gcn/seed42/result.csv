@@ -1,0 +1,2 @@
+scenario,missing,split,split_seed,omics,cell_fusion,cell_gcn,no_frag,seed,best_epoch,val_mse,val_pearson,rmse,mse,pearson,spearman,n_params
+F4_ge_prot_gate_gcn,drop,mix,42,ge+prot,gate,True,False,42,165,0.0005693135,0.9340575335470307,0.023904861822059316,0.0005714424,0.9314028272147357,0.9084338292044899,11440066

@@ -1,0 +1,9 @@
+time,scenario,seed,status,minutes,out_dir
+2026-11-25 19:23:43,M1_4omics_mogcn_ae,42,ok,195.7,results/zero/mix/M1_4omics_mogcn_ae/seed42
+2026-11-25 21:25:08,M2_4omics_mogcn,42,ok,121.4,results/zero/mix/M2_4omics_mogcn/seed42
+2026-11-25 23:02:17,M3_ge_prot_mogcn_ae,42,ok,97.1,results/zero/mix/M3_ge_prot_mogcn_ae/seed42
+2026-11-26 00:48:45,M4_ge_prot_mogcn,42,ok,106.5,results/zero/mix/M4_ge_prot_mogcn/seed42
+2026-11-26 06:07:00,F1_4omics_gate_gcn,42,ok,318.2,results/zero/mix/F1_4omics_gate_gcn/seed42
+2026-11-26 12:22:32,F2_4omics_attention_gcn,42,ok,375.5,results/zero/mix/F2_4omics_attention_gcn/seed42
+2026-11-26 17:39:31,F3_4omics_concat_gcn,42,ok,317.0,results/zero/mix/F3_4omics_concat_gcn/seed42
+2026-11-26 22:42:46,F4_ge_prot_gate_gcn,42,ok,303.3,results/zero/mix/F4_ge_prot_gate_gcn/seed42

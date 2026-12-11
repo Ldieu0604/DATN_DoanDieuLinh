@@ -1,0 +1,1444 @@
+Data: GDSC4omics_zero_mix | missing=zero | split_seed=42 | train_seed=42
+Config: {
+  "missing": "zero",
+  "split": "mix",
+  "out_dir": "results/zero/mix/A5_hierarchical/seed42",
+  "scenario": "A5_hierarchical",
+  "train_batch": 128,
+  "val_batch": 128,
+  "test_batch": 128,
+  "lr": 0.0001,
+  "num_epoch": 200,
+  "log_interval": 200,
+  "num_workers": 0,
+  "cuda_name": "cuda:0",
+  "seed": 42,
+  "omics": "ge,mut,meth,prot",
+  "cell_fusion": "hierarchical",
+  "ge_encoder": "cnn",
+  "mut_encoder": "cnn",
+  "meth_encoder": "cnn",
+  "no_frag": false,
+  "omics_resolved": [
+    "ge",
+    "mut",
+    "meth",
+    "prot"
+  ],
+  "fusion_resolved": "hierarchical",
+  "run_tag": "ge-mut-meth-prot_hierarchical",
+  "split_seed": 42,
+  "dataset": "GDSC4omics_zero",
+  "cell_features_path": "data/cell_features_4omics_zero.pt",
+  "started": "2026-11-15 04:58:27"
+}
+Pre-processed data found: data/processed/GDSC4omics_zero_train_mix.pt, loading ...
+Pre-processed data found: data/processed/GDSC4omics_zero_val_mix.pt, loading ...
+Pre-processed data found: data/processed/GDSC4omics_zero_test_mix.pt, loading ...
+Samples train/val/test: 152827/19103/19104
+Device: cuda:0
+=> cell features (985, 19063) | dims {'ge': 17737, 'mut': 735, 'meth': 377, 'prot': 214}
+=> Config: omics=('ge', 'mut', 'meth', 'prot'), cell_fusion=hierarchical, encoders(ge/mut/meth)=cnn/cnn/cnn, use_frag=True
+Trainable params: 12,186,626
+Train epoch: 1 [0/152827 (0%)]	Loss: 0.028176
+Train epoch: 1 [25600/152827 (17%)]	Loss: 0.004269
+Train epoch: 1 [51200/152827 (34%)]	Loss: 0.003367
+Train epoch: 1 [76800/152827 (50%)]	Loss: 0.003049
+Train epoch: 1 [102400/152827 (67%)]	Loss: 0.002190
+Train epoch: 1 [128000/152827 (84%)]	Loss: 0.002157
+ val mse improved at epoch 1: 0.001325 | [VAL] pearson 0.8483 | [TEST] rmse 0.0362 mse 0.001309 pearson 0.8454 spearman 0.8084 (152s)
+Train epoch: 2 [0/152827 (0%)]	Loss: 0.001693
+Train epoch: 2 [25600/152827 (17%)]	Loss: 0.001618
+Train epoch: 2 [51200/152827 (34%)]	Loss: 0.001634
+Train epoch: 2 [76800/152827 (50%)]	Loss: 0.001475
+Train epoch: 2 [102400/152827 (67%)]	Loss: 0.001513
+Train epoch: 2 [128000/152827 (84%)]	Loss: 0.001477
+ val mse improved at epoch 2: 0.001155 | [VAL] pearson 0.8668 | [TEST] rmse 0.0338 mse 0.001143 pearson 0.8645 spearman 0.8317 (110s)
+Train epoch: 3 [0/152827 (0%)]	Loss: 0.001670
+Train epoch: 3 [25600/152827 (17%)]	Loss: 0.001370
+Train epoch: 3 [51200/152827 (34%)]	Loss: 0.001391
+Train epoch: 3 [76800/152827 (50%)]	Loss: 0.001424
+Train epoch: 3 [102400/152827 (67%)]	Loss: 0.001255
+Train epoch: 3 [128000/152827 (84%)]	Loss: 0.001201
+ val mse improved at epoch 3: 0.001093 | [VAL] pearson 0.8746 | [TEST] rmse 0.0330 mse 0.001091 pearson 0.8719 spearman 0.8405 (111s)
+Train epoch: 4 [0/152827 (0%)]	Loss: 0.001352
+Train epoch: 4 [25600/152827 (17%)]	Loss: 0.001379
+Train epoch: 4 [51200/152827 (34%)]	Loss: 0.001115
+Train epoch: 4 [76800/152827 (50%)]	Loss: 0.001254
+Train epoch: 4 [102400/152827 (67%)]	Loss: 0.001779
+Train epoch: 4 [128000/152827 (84%)]	Loss: 0.001330
+ val mse improved at epoch 4: 0.001008 | [VAL] pearson 0.8827 | [TEST] rmse 0.0317 mse 0.001007 pearson 0.8794 spearman 0.8487 (111s)
+Train epoch: 5 [0/152827 (0%)]	Loss: 0.001182
+Train epoch: 5 [25600/152827 (17%)]	Loss: 0.001350
+Train epoch: 5 [51200/152827 (34%)]	Loss: 0.001091
+Train epoch: 5 [76800/152827 (50%)]	Loss: 0.001401
+Train epoch: 5 [102400/152827 (67%)]	Loss: 0.000950
+Train epoch: 5 [128000/152827 (84%)]	Loss: 0.001478
+ no improvement since epoch 4 (best val mse 0.001008) (112s)
+Train epoch: 6 [0/152827 (0%)]	Loss: 0.001291
+Train epoch: 6 [25600/152827 (17%)]	Loss: 0.001136
+Train epoch: 6 [51200/152827 (34%)]	Loss: 0.001335
+Train epoch: 6 [76800/152827 (50%)]	Loss: 0.000853
+Train epoch: 6 [102400/152827 (67%)]	Loss: 0.000927
+Train epoch: 6 [128000/152827 (84%)]	Loss: 0.001243
+ val mse improved at epoch 6: 0.000986 | [VAL] pearson 0.8897 | [TEST] rmse 0.0314 mse 0.000984 pearson 0.8866 spearman 0.8556 (109s)
+Train epoch: 7 [0/152827 (0%)]	Loss: 0.001332
+Train epoch: 7 [25600/152827 (17%)]	Loss: 0.001553
+Train epoch: 7 [51200/152827 (34%)]	Loss: 0.001409
+Train epoch: 7 [76800/152827 (50%)]	Loss: 0.001189
+Train epoch: 7 [102400/152827 (67%)]	Loss: 0.001110
+Train epoch: 7 [128000/152827 (84%)]	Loss: 0.001041
+ val mse improved at epoch 7: 0.000939 | [VAL] pearson 0.8942 | [TEST] rmse 0.0307 mse 0.000940 pearson 0.8911 spearman 0.8626 (111s)
+Train epoch: 8 [0/152827 (0%)]	Loss: 0.000884
+Train epoch: 8 [25600/152827 (17%)]	Loss: 0.000887
+Train epoch: 8 [51200/152827 (34%)]	Loss: 0.000791
+Train epoch: 8 [76800/152827 (50%)]	Loss: 0.000890
+Train epoch: 8 [102400/152827 (67%)]	Loss: 0.000960
+Train epoch: 8 [128000/152827 (84%)]	Loss: 0.000961
+ val mse improved at epoch 8: 0.000918 | [VAL] pearson 0.8963 | [TEST] rmse 0.0303 mse 0.000917 pearson 0.8938 spearman 0.8658 (111s)
+Train epoch: 9 [0/152827 (0%)]	Loss: 0.000919
+Train epoch: 9 [25600/152827 (17%)]	Loss: 0.001094
+Train epoch: 9 [51200/152827 (34%)]	Loss: 0.001222
+Train epoch: 9 [76800/152827 (50%)]	Loss: 0.001088
+Train epoch: 9 [102400/152827 (67%)]	Loss: 0.000858
+Train epoch: 9 [128000/152827 (84%)]	Loss: 0.001032
+ val mse improved at epoch 9: 0.000889 | [VAL] pearson 0.8978 | [TEST] rmse 0.0297 mse 0.000883 pearson 0.8955 spearman 0.8673 (111s)
+Train epoch: 10 [0/152827 (0%)]	Loss: 0.001153
+Train epoch: 10 [25600/152827 (17%)]	Loss: 0.000810
+Train epoch: 10 [51200/152827 (34%)]	Loss: 0.001122
+Train epoch: 10 [76800/152827 (50%)]	Loss: 0.001068
+Train epoch: 10 [102400/152827 (67%)]	Loss: 0.000848
+Train epoch: 10 [128000/152827 (84%)]	Loss: 0.001149
+ val mse improved at epoch 10: 0.000860 | [VAL] pearson 0.9007 | [TEST] rmse 0.0294 mse 0.000862 pearson 0.8977 spearman 0.8705 (106s)
+Train epoch: 11 [0/152827 (0%)]	Loss: 0.001198
+Train epoch: 11 [25600/152827 (17%)]	Loss: 0.000906
+Train epoch: 11 [51200/152827 (34%)]	Loss: 0.000951
+Train epoch: 11 [76800/152827 (50%)]	Loss: 0.000673
+Train epoch: 11 [102400/152827 (67%)]	Loss: 0.001078
+Train epoch: 11 [128000/152827 (84%)]	Loss: 0.001213
+ no improvement since epoch 10 (best val mse 0.000860) (112s)
+Train epoch: 12 [0/152827 (0%)]	Loss: 0.001113
+Train epoch: 12 [25600/152827 (17%)]	Loss: 0.001108
+Train epoch: 12 [51200/152827 (34%)]	Loss: 0.000699
+Train epoch: 12 [76800/152827 (50%)]	Loss: 0.001082
+Train epoch: 12 [102400/152827 (67%)]	Loss: 0.001014
+Train epoch: 12 [128000/152827 (84%)]	Loss: 0.001279
+ no improvement since epoch 10 (best val mse 0.000860) (110s)
+Train epoch: 13 [0/152827 (0%)]	Loss: 0.000751
+Train epoch: 13 [25600/152827 (17%)]	Loss: 0.001258
+Train epoch: 13 [51200/152827 (34%)]	Loss: 0.001135
+Train epoch: 13 [76800/152827 (50%)]	Loss: 0.000794
+Train epoch: 13 [102400/152827 (67%)]	Loss: 0.000875
+Train epoch: 13 [128000/152827 (84%)]	Loss: 0.001118
+ val mse improved at epoch 13: 0.000854 | [VAL] pearson 0.9055 | [TEST] rmse 0.0291 mse 0.000846 pearson 0.9039 spearman 0.8776 (111s)
+Train epoch: 14 [0/152827 (0%)]	Loss: 0.000598
+Train epoch: 14 [25600/152827 (17%)]	Loss: 0.000857
+Train epoch: 14 [51200/152827 (34%)]	Loss: 0.001086
+Train epoch: 14 [76800/152827 (50%)]	Loss: 0.000956
+Train epoch: 14 [102400/152827 (67%)]	Loss: 0.000846
+Train epoch: 14 [128000/152827 (84%)]	Loss: 0.000882
+ val mse improved at epoch 14: 0.000801 | [VAL] pearson 0.9063 | [TEST] rmse 0.0282 mse 0.000798 pearson 0.9041 spearman 0.8776 (110s)
+Train epoch: 15 [0/152827 (0%)]	Loss: 0.000928
+Train epoch: 15 [25600/152827 (17%)]	Loss: 0.001036
+Train epoch: 15 [51200/152827 (34%)]	Loss: 0.000664
+Train epoch: 15 [76800/152827 (50%)]	Loss: 0.001147
+Train epoch: 15 [102400/152827 (67%)]	Loss: 0.001049
+Train epoch: 15 [128000/152827 (84%)]	Loss: 0.000757
+ no improvement since epoch 14 (best val mse 0.000801) (110s)
+Train epoch: 16 [0/152827 (0%)]	Loss: 0.001065
+Train epoch: 16 [25600/152827 (17%)]	Loss: 0.001234
+Train epoch: 16 [51200/152827 (34%)]	Loss: 0.001130
+Train epoch: 16 [76800/152827 (50%)]	Loss: 0.001034
+Train epoch: 16 [102400/152827 (67%)]	Loss: 0.001093
+Train epoch: 16 [128000/152827 (84%)]	Loss: 0.001107
+ no improvement since epoch 14 (best val mse 0.000801) (110s)
+Train epoch: 17 [0/152827 (0%)]	Loss: 0.000730
+Train epoch: 17 [25600/152827 (17%)]	Loss: 0.000821
+Train epoch: 17 [51200/152827 (34%)]	Loss: 0.000884
+Train epoch: 17 [76800/152827 (50%)]	Loss: 0.000813
+Train epoch: 17 [102400/152827 (67%)]	Loss: 0.000828
+Train epoch: 17 [128000/152827 (84%)]	Loss: 0.000880
+ no improvement since epoch 14 (best val mse 0.000801) (109s)
+Train epoch: 18 [0/152827 (0%)]	Loss: 0.000543
+Train epoch: 18 [25600/152827 (17%)]	Loss: 0.000975
+Train epoch: 18 [51200/152827 (34%)]	Loss: 0.000863
+Train epoch: 18 [76800/152827 (50%)]	Loss: 0.001059
+Train epoch: 18 [102400/152827 (67%)]	Loss: 0.000827
+Train epoch: 18 [128000/152827 (84%)]	Loss: 0.000743
+ no improvement since epoch 14 (best val mse 0.000801) (110s)
+Train epoch: 19 [0/152827 (0%)]	Loss: 0.000960
+Train epoch: 19 [25600/152827 (17%)]	Loss: 0.000859
+Train epoch: 19 [51200/152827 (34%)]	Loss: 0.000886
+Train epoch: 19 [76800/152827 (50%)]	Loss: 0.000804
+Train epoch: 19 [102400/152827 (67%)]	Loss: 0.000871
+Train epoch: 19 [128000/152827 (84%)]	Loss: 0.000916
+ val mse improved at epoch 19: 0.000769 | [VAL] pearson 0.9119 | [TEST] rmse 0.0275 mse 0.000758 pearson 0.9108 spearman 0.8850 (111s)
+Train epoch: 20 [0/152827 (0%)]	Loss: 0.000805
+Train epoch: 20 [25600/152827 (17%)]	Loss: 0.001051
+Train epoch: 20 [51200/152827 (34%)]	Loss: 0.000865
+Train epoch: 20 [76800/152827 (50%)]	Loss: 0.000891
+Train epoch: 20 [102400/152827 (67%)]	Loss: 0.000761
+Train epoch: 20 [128000/152827 (84%)]	Loss: 0.000771
+ no improvement since epoch 19 (best val mse 0.000769) (116s)
+Train epoch: 21 [0/152827 (0%)]	Loss: 0.000822
+Train epoch: 21 [25600/152827 (17%)]	Loss: 0.000870
+Train epoch: 21 [51200/152827 (34%)]	Loss: 0.000746
+Train epoch: 21 [76800/152827 (50%)]	Loss: 0.000688
+Train epoch: 21 [102400/152827 (67%)]	Loss: 0.001160
+Train epoch: 21 [128000/152827 (84%)]	Loss: 0.000801
+ no improvement since epoch 19 (best val mse 0.000769) (117s)
+Train epoch: 22 [0/152827 (0%)]	Loss: 0.000857
+Train epoch: 22 [25600/152827 (17%)]	Loss: 0.000998
+Train epoch: 22 [51200/152827 (34%)]	Loss: 0.000957
+Train epoch: 22 [76800/152827 (50%)]	Loss: 0.000725
+Train epoch: 22 [102400/152827 (67%)]	Loss: 0.001018
+Train epoch: 22 [128000/152827 (84%)]	Loss: 0.000868
+ no improvement since epoch 19 (best val mse 0.000769) (116s)
+Train epoch: 23 [0/152827 (0%)]	Loss: 0.001156
+Train epoch: 23 [25600/152827 (17%)]	Loss: 0.000780
+Train epoch: 23 [51200/152827 (34%)]	Loss: 0.000741
+Train epoch: 23 [76800/152827 (50%)]	Loss: 0.000827
+Train epoch: 23 [102400/152827 (67%)]	Loss: 0.000747
+Train epoch: 23 [128000/152827 (84%)]	Loss: 0.000929
+ val mse improved at epoch 23: 0.000758 | [VAL] pearson 0.9147 | [TEST] rmse 0.0273 mse 0.000745 pearson 0.9140 spearman 0.8882 (114s)
+Train epoch: 24 [0/152827 (0%)]	Loss: 0.000762
+Train epoch: 24 [25600/152827 (17%)]	Loss: 0.000780
+Train epoch: 24 [51200/152827 (34%)]	Loss: 0.000804
+Train epoch: 24 [76800/152827 (50%)]	Loss: 0.000750
+Train epoch: 24 [102400/152827 (67%)]	Loss: 0.000614
+Train epoch: 24 [128000/152827 (84%)]	Loss: 0.001143
+ no improvement since epoch 23 (best val mse 0.000758) (114s)
+Train epoch: 25 [0/152827 (0%)]	Loss: 0.000715
+Train epoch: 25 [25600/152827 (17%)]	Loss: 0.000713
+Train epoch: 25 [51200/152827 (34%)]	Loss: 0.000656
+Train epoch: 25 [76800/152827 (50%)]	Loss: 0.000649
+Train epoch: 25 [102400/152827 (67%)]	Loss: 0.000889
+Train epoch: 25 [128000/152827 (84%)]	Loss: 0.000625
+ val mse improved at epoch 25: 0.000751 | [VAL] pearson 0.9158 | [TEST] rmse 0.0272 mse 0.000740 pearson 0.9147 spearman 0.8888 (114s)
+Train epoch: 26 [0/152827 (0%)]	Loss: 0.000893
+Train epoch: 26 [25600/152827 (17%)]	Loss: 0.000778
+Train epoch: 26 [51200/152827 (34%)]	Loss: 0.000690
+Train epoch: 26 [76800/152827 (50%)]	Loss: 0.000676
+Train epoch: 26 [102400/152827 (67%)]	Loss: 0.001026
+Train epoch: 26 [128000/152827 (84%)]	Loss: 0.000868
+ val mse improved at epoch 26: 0.000742 | [VAL] pearson 0.9157 | [TEST] rmse 0.0270 mse 0.000727 pearson 0.9150 spearman 0.8890 (114s)
+Train epoch: 27 [0/152827 (0%)]	Loss: 0.000750
+Train epoch: 27 [25600/152827 (17%)]	Loss: 0.000917
+Train epoch: 27 [51200/152827 (34%)]	Loss: 0.000948
+Train epoch: 27 [76800/152827 (50%)]	Loss: 0.000798
+Train epoch: 27 [102400/152827 (67%)]	Loss: 0.000884
+Train epoch: 27 [128000/152827 (84%)]	Loss: 0.000782
+ no improvement since epoch 26 (best val mse 0.000742) (113s)
+Train epoch: 28 [0/152827 (0%)]	Loss: 0.000782
+Train epoch: 28 [25600/152827 (17%)]	Loss: 0.000663
+Train epoch: 28 [51200/152827 (34%)]	Loss: 0.000904
+Train epoch: 28 [76800/152827 (50%)]	Loss: 0.000703
+Train epoch: 28 [102400/152827 (67%)]	Loss: 0.000869
+Train epoch: 28 [128000/152827 (84%)]	Loss: 0.000739
+ val mse improved at epoch 28: 0.000722 | [VAL] pearson 0.9172 | [TEST] rmse 0.0267 mse 0.000711 pearson 0.9161 spearman 0.8906 (113s)
+Train epoch: 29 [0/152827 (0%)]	Loss: 0.000539
+Train epoch: 29 [25600/152827 (17%)]	Loss: 0.000672
+Train epoch: 29 [51200/152827 (34%)]	Loss: 0.000869
+Train epoch: 29 [76800/152827 (50%)]	Loss: 0.000935
+Train epoch: 29 [102400/152827 (67%)]	Loss: 0.000798
+Train epoch: 29 [128000/152827 (84%)]	Loss: 0.000682
+ val mse improved at epoch 29: 0.000717 | [VAL] pearson 0.9177 | [TEST] rmse 0.0267 mse 0.000713 pearson 0.9163 spearman 0.8912 (119s)
+Train epoch: 30 [0/152827 (0%)]	Loss: 0.000721
+Train epoch: 30 [25600/152827 (17%)]	Loss: 0.000977
+Train epoch: 30 [51200/152827 (34%)]	Loss: 0.000902
+Train epoch: 30 [76800/152827 (50%)]	Loss: 0.000652
+Train epoch: 30 [102400/152827 (67%)]	Loss: 0.000745
+Train epoch: 30 [128000/152827 (84%)]	Loss: 0.000729
+ val mse improved at epoch 30: 0.000712 | [VAL] pearson 0.9182 | [TEST] rmse 0.0264 mse 0.000699 pearson 0.9173 spearman 0.8917 (122s)
+Train epoch: 31 [0/152827 (0%)]	Loss: 0.000645
+Train epoch: 31 [25600/152827 (17%)]	Loss: 0.000530
+Train epoch: 31 [51200/152827 (34%)]	Loss: 0.000952
+Train epoch: 31 [76800/152827 (50%)]	Loss: 0.000982
+Train epoch: 31 [102400/152827 (67%)]	Loss: 0.000894
+Train epoch: 31 [128000/152827 (84%)]	Loss: 0.000756
+ val mse improved at epoch 31: 0.000709 | [VAL] pearson 0.9194 | [TEST] rmse 0.0266 mse 0.000708 pearson 0.9173 spearman 0.8915 (116s)
+Train epoch: 32 [0/152827 (0%)]	Loss: 0.000705
+Train epoch: 32 [25600/152827 (17%)]	Loss: 0.000831
+Train epoch: 32 [51200/152827 (34%)]	Loss: 0.001008
+Train epoch: 32 [76800/152827 (50%)]	Loss: 0.000699
+Train epoch: 32 [102400/152827 (67%)]	Loss: 0.000725
+Train epoch: 32 [128000/152827 (84%)]	Loss: 0.000708
+ no improvement since epoch 31 (best val mse 0.000709) (115s)
+Train epoch: 33 [0/152827 (0%)]	Loss: 0.000917
+Train epoch: 33 [25600/152827 (17%)]	Loss: 0.000817
+Train epoch: 33 [51200/152827 (34%)]	Loss: 0.000787
+Train epoch: 33 [76800/152827 (50%)]	Loss: 0.000806
+Train epoch: 33 [102400/152827 (67%)]	Loss: 0.000698
+Train epoch: 33 [128000/152827 (84%)]	Loss: 0.000784
+ val mse improved at epoch 33: 0.000701 | [VAL] pearson 0.9204 | [TEST] rmse 0.0264 mse 0.000699 pearson 0.9182 spearman 0.8926 (114s)
+Train epoch: 34 [0/152827 (0%)]	Loss: 0.000771
+Train epoch: 34 [25600/152827 (17%)]	Loss: 0.000517
+Train epoch: 34 [51200/152827 (34%)]	Loss: 0.000872
+Train epoch: 34 [76800/152827 (50%)]	Loss: 0.000622
+Train epoch: 34 [102400/152827 (67%)]	Loss: 0.000717
+Train epoch: 34 [128000/152827 (84%)]	Loss: 0.000609
+ no improvement since epoch 33 (best val mse 0.000701) (114s)
+Train epoch: 35 [0/152827 (0%)]	Loss: 0.000685
+Train epoch: 35 [25600/152827 (17%)]	Loss: 0.000942
+Train epoch: 35 [51200/152827 (34%)]	Loss: 0.000812
+Train epoch: 35 [76800/152827 (50%)]	Loss: 0.000881
+Train epoch: 35 [102400/152827 (67%)]	Loss: 0.000719
+Train epoch: 35 [128000/152827 (84%)]	Loss: 0.000820
+ no improvement since epoch 33 (best val mse 0.000701) (113s)
+Train epoch: 36 [0/152827 (0%)]	Loss: 0.000954
+Train epoch: 36 [25600/152827 (17%)]	Loss: 0.000642
+Train epoch: 36 [51200/152827 (34%)]	Loss: 0.000894
+Train epoch: 36 [76800/152827 (50%)]	Loss: 0.001122
+Train epoch: 36 [102400/152827 (67%)]	Loss: 0.000620
+Train epoch: 36 [128000/152827 (84%)]	Loss: 0.000788
+ val mse improved at epoch 36: 0.000688 | [VAL] pearson 0.9210 | [TEST] rmse 0.0261 mse 0.000680 pearson 0.9196 spearman 0.8944 (112s)
+Train epoch: 37 [0/152827 (0%)]	Loss: 0.000725
+Train epoch: 37 [25600/152827 (17%)]	Loss: 0.000777
+Train epoch: 37 [51200/152827 (34%)]	Loss: 0.001047
+Train epoch: 37 [76800/152827 (50%)]	Loss: 0.000772
+Train epoch: 37 [102400/152827 (67%)]	Loss: 0.000769
+Train epoch: 37 [128000/152827 (84%)]	Loss: 0.000587
+ val mse improved at epoch 37: 0.000687 | [VAL] pearson 0.9215 | [TEST] rmse 0.0261 mse 0.000682 pearson 0.9196 spearman 0.8946 (111s)
+Train epoch: 38 [0/152827 (0%)]	Loss: 0.000712
+Train epoch: 38 [25600/152827 (17%)]	Loss: 0.000609
+Train epoch: 38 [51200/152827 (34%)]	Loss: 0.000753
+Train epoch: 38 [76800/152827 (50%)]	Loss: 0.000510
+Train epoch: 38 [102400/152827 (67%)]	Loss: 0.000854
+Train epoch: 38 [128000/152827 (84%)]	Loss: 0.000622
+ val mse improved at epoch 38: 0.000685 | [VAL] pearson 0.9219 | [TEST] rmse 0.0262 mse 0.000685 pearson 0.9199 spearman 0.8948 (110s)
+Train epoch: 39 [0/152827 (0%)]	Loss: 0.000650
+Train epoch: 39 [25600/152827 (17%)]	Loss: 0.000550
+Train epoch: 39 [51200/152827 (34%)]	Loss: 0.000756
+Train epoch: 39 [76800/152827 (50%)]	Loss: 0.000761
+Train epoch: 39 [102400/152827 (67%)]	Loss: 0.000595
+Train epoch: 39 [128000/152827 (84%)]	Loss: 0.000732
+ val mse improved at epoch 39: 0.000680 | [VAL] pearson 0.9223 | [TEST] rmse 0.0260 mse 0.000678 pearson 0.9203 spearman 0.8953 (209s)
+Train epoch: 40 [0/152827 (0%)]	Loss: 0.000718
+Train epoch: 40 [25600/152827 (17%)]	Loss: 0.000636
+Train epoch: 40 [51200/152827 (34%)]	Loss: 0.000877
+Train epoch: 40 [76800/152827 (50%)]	Loss: 0.000664
+Train epoch: 40 [102400/152827 (67%)]	Loss: 0.000851
+Train epoch: 40 [128000/152827 (84%)]	Loss: 0.000759
+ val mse improved at epoch 40: 0.000671 | [VAL] pearson 0.9227 | [TEST] rmse 0.0259 mse 0.000670 pearson 0.9206 spearman 0.8957 (209s)
+Train epoch: 41 [0/152827 (0%)]	Loss: 0.000820
+Train epoch: 41 [25600/152827 (17%)]	Loss: 0.000719
+Train epoch: 41 [51200/152827 (34%)]	Loss: 0.000758
+Train epoch: 41 [76800/152827 (50%)]	Loss: 0.000723
+Train epoch: 41 [102400/152827 (67%)]	Loss: 0.000933
+Train epoch: 41 [128000/152827 (84%)]	Loss: 0.000840
+ val mse improved at epoch 41: 0.000669 | [VAL] pearson 0.9230 | [TEST] rmse 0.0258 mse 0.000667 pearson 0.9209 spearman 0.8959 (209s)
+Train epoch: 42 [0/152827 (0%)]	Loss: 0.000644
+Train epoch: 42 [25600/152827 (17%)]	Loss: 0.000674
+Train epoch: 42 [51200/152827 (34%)]	Loss: 0.000554
+Train epoch: 42 [76800/152827 (50%)]	Loss: 0.001003
+Train epoch: 42 [102400/152827 (67%)]	Loss: 0.000779
+Train epoch: 42 [128000/152827 (84%)]	Loss: 0.000725
+ no improvement since epoch 41 (best val mse 0.000669) (208s)
+Train epoch: 43 [0/152827 (0%)]	Loss: 0.000764
+Train epoch: 43 [25600/152827 (17%)]	Loss: 0.000734
+Train epoch: 43 [51200/152827 (34%)]	Loss: 0.000975
+Train epoch: 43 [76800/152827 (50%)]	Loss: 0.000633
+Train epoch: 43 [102400/152827 (67%)]	Loss: 0.000530
+Train epoch: 43 [128000/152827 (84%)]	Loss: 0.000655
+ no improvement since epoch 41 (best val mse 0.000669) (207s)
+Train epoch: 44 [0/152827 (0%)]	Loss: 0.000740
+Train epoch: 44 [25600/152827 (17%)]	Loss: 0.000915
+Train epoch: 44 [51200/152827 (34%)]	Loss: 0.000688
+Train epoch: 44 [76800/152827 (50%)]	Loss: 0.000511
+Train epoch: 44 [102400/152827 (67%)]	Loss: 0.001001
+Train epoch: 44 [128000/152827 (84%)]	Loss: 0.000718
+ no improvement since epoch 41 (best val mse 0.000669) (208s)
+Train epoch: 45 [0/152827 (0%)]	Loss: 0.000773
+Train epoch: 45 [25600/152827 (17%)]	Loss: 0.000572
+Train epoch: 45 [51200/152827 (34%)]	Loss: 0.000543
+Train epoch: 45 [76800/152827 (50%)]	Loss: 0.000670
+Train epoch: 45 [102400/152827 (67%)]	Loss: 0.000780
+Train epoch: 45 [128000/152827 (84%)]	Loss: 0.000976
+ val mse improved at epoch 45: 0.000665 | [VAL] pearson 0.9250 | [TEST] rmse 0.0258 mse 0.000666 pearson 0.9226 spearman 0.8977 (209s)
+Train epoch: 46 [0/152827 (0%)]	Loss: 0.000577
+Train epoch: 46 [25600/152827 (17%)]	Loss: 0.000752
+Train epoch: 46 [51200/152827 (34%)]	Loss: 0.000565
+Train epoch: 46 [76800/152827 (50%)]	Loss: 0.000648
+Train epoch: 46 [102400/152827 (67%)]	Loss: 0.000682
+Train epoch: 46 [128000/152827 (84%)]	Loss: 0.000697
+ val mse improved at epoch 46: 0.000658 | [VAL] pearson 0.9250 | [TEST] rmse 0.0257 mse 0.000659 pearson 0.9226 spearman 0.8975 (209s)
+Train epoch: 47 [0/152827 (0%)]	Loss: 0.000661
+Train epoch: 47 [25600/152827 (17%)]	Loss: 0.000912
+Train epoch: 47 [51200/152827 (34%)]	Loss: 0.000869
+Train epoch: 47 [76800/152827 (50%)]	Loss: 0.000855
+Train epoch: 47 [102400/152827 (67%)]	Loss: 0.000777
+Train epoch: 47 [128000/152827 (84%)]	Loss: 0.000582
+ val mse improved at epoch 47: 0.000657 | [VAL] pearson 0.9250 | [TEST] rmse 0.0256 mse 0.000656 pearson 0.9230 spearman 0.8977 (209s)
+Train epoch: 48 [0/152827 (0%)]	Loss: 0.000750
+Train epoch: 48 [25600/152827 (17%)]	Loss: 0.000467
+Train epoch: 48 [51200/152827 (34%)]	Loss: 0.000455
+Train epoch: 48 [76800/152827 (50%)]	Loss: 0.000751
+Train epoch: 48 [102400/152827 (67%)]	Loss: 0.000608
+Train epoch: 48 [128000/152827 (84%)]	Loss: 0.000917
+ no improvement since epoch 47 (best val mse 0.000657) (209s)
+Train epoch: 49 [0/152827 (0%)]	Loss: 0.000668
+Train epoch: 49 [25600/152827 (17%)]	Loss: 0.000807
+Train epoch: 49 [51200/152827 (34%)]	Loss: 0.000755
+Train epoch: 49 [76800/152827 (50%)]	Loss: 0.000530
+Train epoch: 49 [102400/152827 (67%)]	Loss: 0.000754
+Train epoch: 49 [128000/152827 (84%)]	Loss: 0.000634
+ no improvement since epoch 47 (best val mse 0.000657) (208s)
+Train epoch: 50 [0/152827 (0%)]	Loss: 0.000564
+Train epoch: 50 [25600/152827 (17%)]	Loss: 0.000678
+Train epoch: 50 [51200/152827 (34%)]	Loss: 0.000627
+Train epoch: 50 [76800/152827 (50%)]	Loss: 0.000640
+Train epoch: 50 [102400/152827 (67%)]	Loss: 0.000661
+Train epoch: 50 [128000/152827 (84%)]	Loss: 0.000770
+ val mse improved at epoch 50: 0.000652 | [VAL] pearson 0.9260 | [TEST] rmse 0.0256 mse 0.000654 pearson 0.9238 spearman 0.8994 (219s)
+Train epoch: 51 [0/152827 (0%)]	Loss: 0.000651
+Train epoch: 51 [25600/152827 (17%)]	Loss: 0.000815
+Train epoch: 51 [51200/152827 (34%)]	Loss: 0.000787
+Train epoch: 51 [76800/152827 (50%)]	Loss: 0.000597
+Train epoch: 51 [102400/152827 (67%)]	Loss: 0.000759
+Train epoch: 51 [128000/152827 (84%)]	Loss: 0.000574
+ no improvement since epoch 50 (best val mse 0.000652) (217s)
+Train epoch: 52 [0/152827 (0%)]	Loss: 0.000582
+Train epoch: 52 [25600/152827 (17%)]	Loss: 0.000811
+Train epoch: 52 [51200/152827 (34%)]	Loss: 0.000638
+Train epoch: 52 [76800/152827 (50%)]	Loss: 0.000709
+Train epoch: 52 [102400/152827 (67%)]	Loss: 0.000660
+Train epoch: 52 [128000/152827 (84%)]	Loss: 0.000640
+ val mse improved at epoch 52: 0.000640 | [VAL] pearson 0.9263 | [TEST] rmse 0.0253 mse 0.000639 pearson 0.9245 spearman 0.8997 (215s)
+Train epoch: 53 [0/152827 (0%)]	Loss: 0.000521
+Train epoch: 53 [25600/152827 (17%)]	Loss: 0.000588
+Train epoch: 53 [51200/152827 (34%)]	Loss: 0.000591
+Train epoch: 53 [76800/152827 (50%)]	Loss: 0.000692
+Train epoch: 53 [102400/152827 (67%)]	Loss: 0.000596
+Train epoch: 53 [128000/152827 (84%)]	Loss: 0.000599
+ no improvement since epoch 52 (best val mse 0.000640) (213s)
+Train epoch: 54 [0/152827 (0%)]	Loss: 0.000535
+Train epoch: 54 [25600/152827 (17%)]	Loss: 0.000486
+Train epoch: 54 [51200/152827 (34%)]	Loss: 0.000595
+Train epoch: 54 [76800/152827 (50%)]	Loss: 0.000559
+Train epoch: 54 [102400/152827 (67%)]	Loss: 0.000708
+Train epoch: 54 [128000/152827 (84%)]	Loss: 0.000637
+ no improvement since epoch 52 (best val mse 0.000640) (216s)
+Train epoch: 55 [0/152827 (0%)]	Loss: 0.000613
+Train epoch: 55 [25600/152827 (17%)]	Loss: 0.000628
+Train epoch: 55 [51200/152827 (34%)]	Loss: 0.000666
+Train epoch: 55 [76800/152827 (50%)]	Loss: 0.000617
+Train epoch: 55 [102400/152827 (67%)]	Loss: 0.000599
+Train epoch: 55 [128000/152827 (84%)]	Loss: 0.000691
+ val mse improved at epoch 55: 0.000639 | [VAL] pearson 0.9266 | [TEST] rmse 0.0253 mse 0.000639 pearson 0.9247 spearman 0.9002 (153s)
+Train epoch: 56 [0/152827 (0%)]	Loss: 0.000852
+Train epoch: 56 [25600/152827 (17%)]	Loss: 0.000513
+Train epoch: 56 [51200/152827 (34%)]	Loss: 0.000523
+Train epoch: 56 [76800/152827 (50%)]	Loss: 0.000583
+Train epoch: 56 [102400/152827 (67%)]	Loss: 0.000620
+Train epoch: 56 [128000/152827 (84%)]	Loss: 0.000637
+ val mse improved at epoch 56: 0.000633 | [VAL] pearson 0.9271 | [TEST] rmse 0.0252 mse 0.000637 pearson 0.9247 spearman 0.9005 (88s)
+Train epoch: 57 [0/152827 (0%)]	Loss: 0.000670
+Train epoch: 57 [25600/152827 (17%)]	Loss: 0.000834
+Train epoch: 57 [51200/152827 (34%)]	Loss: 0.000613
+Train epoch: 57 [76800/152827 (50%)]	Loss: 0.000754
+Train epoch: 57 [102400/152827 (67%)]	Loss: 0.000805
+Train epoch: 57 [128000/152827 (84%)]	Loss: 0.000580
+ val mse improved at epoch 57: 0.000632 | [VAL] pearson 0.9275 | [TEST] rmse 0.0252 mse 0.000634 pearson 0.9253 spearman 0.9003 (143s)
+Train epoch: 58 [0/152827 (0%)]	Loss: 0.000658
+Train epoch: 58 [25600/152827 (17%)]	Loss: 0.000527
+Train epoch: 58 [51200/152827 (34%)]	Loss: 0.000596
+Train epoch: 58 [76800/152827 (50%)]	Loss: 0.000753
+Train epoch: 58 [102400/152827 (67%)]	Loss: 0.000561
+Train epoch: 58 [128000/152827 (84%)]	Loss: 0.000618
+ val mse improved at epoch 58: 0.000625 | [VAL] pearson 0.9279 | [TEST] rmse 0.0249 mse 0.000620 pearson 0.9266 spearman 0.9017 (144s)
+Train epoch: 59 [0/152827 (0%)]	Loss: 0.000592
+Train epoch: 59 [25600/152827 (17%)]	Loss: 0.000747
+Train epoch: 59 [51200/152827 (34%)]	Loss: 0.000771
+Train epoch: 59 [76800/152827 (50%)]	Loss: 0.000665
+Train epoch: 59 [102400/152827 (67%)]	Loss: 0.000810
+Train epoch: 59 [128000/152827 (84%)]	Loss: 0.000748
+ no improvement since epoch 58 (best val mse 0.000625) (147s)
+Train epoch: 60 [0/152827 (0%)]	Loss: 0.000557
+Train epoch: 60 [25600/152827 (17%)]	Loss: 0.000491
+Train epoch: 60 [51200/152827 (34%)]	Loss: 0.000681
+Train epoch: 60 [76800/152827 (50%)]	Loss: 0.000515
+Train epoch: 60 [102400/152827 (67%)]	Loss: 0.000550
+Train epoch: 60 [128000/152827 (84%)]	Loss: 0.000534
+ no improvement since epoch 58 (best val mse 0.000625) (146s)
+Train epoch: 61 [0/152827 (0%)]	Loss: 0.000607
+Train epoch: 61 [25600/152827 (17%)]	Loss: 0.000789
+Train epoch: 61 [51200/152827 (34%)]	Loss: 0.000771
+Train epoch: 61 [76800/152827 (50%)]	Loss: 0.000650
+Train epoch: 61 [102400/152827 (67%)]	Loss: 0.000700
+Train epoch: 61 [128000/152827 (84%)]	Loss: 0.000678
+ no improvement since epoch 58 (best val mse 0.000625) (143s)
+Train epoch: 62 [0/152827 (0%)]	Loss: 0.000570
+Train epoch: 62 [25600/152827 (17%)]	Loss: 0.000839
+Train epoch: 62 [51200/152827 (34%)]	Loss: 0.000742
+Train epoch: 62 [76800/152827 (50%)]	Loss: 0.000510
+Train epoch: 62 [102400/152827 (67%)]	Loss: 0.000833
+Train epoch: 62 [128000/152827 (84%)]	Loss: 0.000623
+ val mse improved at epoch 62: 0.000620 | [VAL] pearson 0.9285 | [TEST] rmse 0.0250 mse 0.000627 pearson 0.9260 spearman 0.9015 (145s)
+Train epoch: 63 [0/152827 (0%)]	Loss: 0.000692
+Train epoch: 63 [25600/152827 (17%)]	Loss: 0.000564
+Train epoch: 63 [51200/152827 (34%)]	Loss: 0.000400
+Train epoch: 63 [76800/152827 (50%)]	Loss: 0.000648
+Train epoch: 63 [102400/152827 (67%)]	Loss: 0.000549
+Train epoch: 63 [128000/152827 (84%)]	Loss: 0.000570
+ val mse improved at epoch 63: 0.000616 | [VAL] pearson 0.9286 | [TEST] rmse 0.0249 mse 0.000618 pearson 0.9265 spearman 0.9023 (148s)
+Train epoch: 64 [0/152827 (0%)]	Loss: 0.000580
+Train epoch: 64 [25600/152827 (17%)]	Loss: 0.000694
+Train epoch: 64 [51200/152827 (34%)]	Loss: 0.000680
+Train epoch: 64 [76800/152827 (50%)]	Loss: 0.000627
+Train epoch: 64 [102400/152827 (67%)]	Loss: 0.000638
+Train epoch: 64 [128000/152827 (84%)]	Loss: 0.000594
+ no improvement since epoch 63 (best val mse 0.000616) (145s)
+Train epoch: 65 [0/152827 (0%)]	Loss: 0.000702
+Train epoch: 65 [25600/152827 (17%)]	Loss: 0.000607
+Train epoch: 65 [51200/152827 (34%)]	Loss: 0.000511
+Train epoch: 65 [76800/152827 (50%)]	Loss: 0.000457
+Train epoch: 65 [102400/152827 (67%)]	Loss: 0.000618
+Train epoch: 65 [128000/152827 (84%)]	Loss: 0.000692
+ no improvement since epoch 63 (best val mse 0.000616) (145s)
+Train epoch: 66 [0/152827 (0%)]	Loss: 0.000599
+Train epoch: 66 [25600/152827 (17%)]	Loss: 0.000586
+Train epoch: 66 [51200/152827 (34%)]	Loss: 0.000661
+Train epoch: 66 [76800/152827 (50%)]	Loss: 0.000405
+Train epoch: 66 [102400/152827 (67%)]	Loss: 0.000605
+Train epoch: 66 [128000/152827 (84%)]	Loss: 0.000472
+ val mse improved at epoch 66: 0.000613 | [VAL] pearson 0.9296 | [TEST] rmse 0.0247 mse 0.000612 pearson 0.9277 spearman 0.9031 (145s)
+Train epoch: 67 [0/152827 (0%)]	Loss: 0.000583
+Train epoch: 67 [25600/152827 (17%)]	Loss: 0.000506
+Train epoch: 67 [51200/152827 (34%)]	Loss: 0.000774
+Train epoch: 67 [76800/152827 (50%)]	Loss: 0.000661
+Train epoch: 67 [102400/152827 (67%)]	Loss: 0.000979
+Train epoch: 67 [128000/152827 (84%)]	Loss: 0.000760
+ no improvement since epoch 66 (best val mse 0.000613) (161s)
+Train epoch: 68 [0/152827 (0%)]	Loss: 0.000568
+Train epoch: 68 [25600/152827 (17%)]	Loss: 0.000631
+Train epoch: 68 [51200/152827 (34%)]	Loss: 0.000677
+Train epoch: 68 [76800/152827 (50%)]	Loss: 0.000595
+Train epoch: 68 [102400/152827 (67%)]	Loss: 0.000722
+Train epoch: 68 [128000/152827 (84%)]	Loss: 0.000525
+ no improvement since epoch 66 (best val mse 0.000613) (156s)
+Train epoch: 69 [0/152827 (0%)]	Loss: 0.000527
+Train epoch: 69 [25600/152827 (17%)]	Loss: 0.000440
+Train epoch: 69 [51200/152827 (34%)]	Loss: 0.000652
+Train epoch: 69 [76800/152827 (50%)]	Loss: 0.000524
+Train epoch: 69 [102400/152827 (67%)]	Loss: 0.000656
+Train epoch: 69 [128000/152827 (84%)]	Loss: 0.000645
+ no improvement since epoch 66 (best val mse 0.000613) (153s)
+Train epoch: 70 [0/152827 (0%)]	Loss: 0.000654
+Train epoch: 70 [25600/152827 (17%)]	Loss: 0.000591
+Train epoch: 70 [51200/152827 (34%)]	Loss: 0.000551
+Train epoch: 70 [76800/152827 (50%)]	Loss: 0.000584
+Train epoch: 70 [102400/152827 (67%)]	Loss: 0.000824
+Train epoch: 70 [128000/152827 (84%)]	Loss: 0.000629
+ no improvement since epoch 66 (best val mse 0.000613) (154s)
+Train epoch: 71 [0/152827 (0%)]	Loss: 0.000517
+Train epoch: 71 [25600/152827 (17%)]	Loss: 0.000567
+Train epoch: 71 [51200/152827 (34%)]	Loss: 0.000522
+Train epoch: 71 [76800/152827 (50%)]	Loss: 0.000565
+Train epoch: 71 [102400/152827 (67%)]	Loss: 0.000575
+Train epoch: 71 [128000/152827 (84%)]	Loss: 0.000590
+ val mse improved at epoch 71: 0.000611 | [VAL] pearson 0.9298 | [TEST] rmse 0.0248 mse 0.000614 pearson 0.9277 spearman 0.9029 (146s)
+Train epoch: 72 [0/152827 (0%)]	Loss: 0.000579
+Train epoch: 72 [25600/152827 (17%)]	Loss: 0.000560
+Train epoch: 72 [51200/152827 (34%)]	Loss: 0.000637
+Train epoch: 72 [76800/152827 (50%)]	Loss: 0.000562
+Train epoch: 72 [102400/152827 (67%)]	Loss: 0.000601
+Train epoch: 72 [128000/152827 (84%)]	Loss: 0.000688
+ val mse improved at epoch 72: 0.000611 | [VAL] pearson 0.9300 | [TEST] rmse 0.0248 mse 0.000614 pearson 0.9277 spearman 0.9032 (140s)
+Train epoch: 73 [0/152827 (0%)]	Loss: 0.000646
+Train epoch: 73 [25600/152827 (17%)]	Loss: 0.000538
+Train epoch: 73 [51200/152827 (34%)]	Loss: 0.000569
+Train epoch: 73 [76800/152827 (50%)]	Loss: 0.000582
+Train epoch: 73 [102400/152827 (67%)]	Loss: 0.000537
+Train epoch: 73 [128000/152827 (84%)]	Loss: 0.000550
+ no improvement since epoch 72 (best val mse 0.000611) (124s)
+Train epoch: 74 [0/152827 (0%)]	Loss: 0.000650
+Train epoch: 74 [25600/152827 (17%)]	Loss: 0.000484
+Train epoch: 74 [51200/152827 (34%)]	Loss: 0.000750
+Train epoch: 74 [76800/152827 (50%)]	Loss: 0.000686
+Train epoch: 74 [102400/152827 (67%)]	Loss: 0.000771
+Train epoch: 74 [128000/152827 (84%)]	Loss: 0.000530
+ val mse improved at epoch 74: 0.000606 | [VAL] pearson 0.9306 | [TEST] rmse 0.0246 mse 0.000607 pearson 0.9286 spearman 0.9037 (143s)
+Train epoch: 75 [0/152827 (0%)]	Loss: 0.000654
+Train epoch: 75 [25600/152827 (17%)]	Loss: 0.000847
+Train epoch: 75 [51200/152827 (34%)]	Loss: 0.000492
+Train epoch: 75 [76800/152827 (50%)]	Loss: 0.000483
+Train epoch: 75 [102400/152827 (67%)]	Loss: 0.000485
+Train epoch: 75 [128000/152827 (84%)]	Loss: 0.000816
+ no improvement since epoch 74 (best val mse 0.000606) (140s)
+Train epoch: 76 [0/152827 (0%)]	Loss: 0.000478
+Train epoch: 76 [25600/152827 (17%)]	Loss: 0.000619
+Train epoch: 76 [51200/152827 (34%)]	Loss: 0.000634
+Train epoch: 76 [76800/152827 (50%)]	Loss: 0.000504
+Train epoch: 76 [102400/152827 (67%)]	Loss: 0.000630
+Train epoch: 76 [128000/152827 (84%)]	Loss: 0.000646
+ val mse improved at epoch 76: 0.000599 | [VAL] pearson 0.9309 | [TEST] rmse 0.0245 mse 0.000600 pearson 0.9289 spearman 0.9042 (143s)
+Train epoch: 77 [0/152827 (0%)]	Loss: 0.000657
+Train epoch: 77 [25600/152827 (17%)]	Loss: 0.000491
+Train epoch: 77 [51200/152827 (34%)]	Loss: 0.000702
+Train epoch: 77 [76800/152827 (50%)]	Loss: 0.000607
+Train epoch: 77 [102400/152827 (67%)]	Loss: 0.000521
+Train epoch: 77 [128000/152827 (84%)]	Loss: 0.000587
+ no improvement since epoch 76 (best val mse 0.000599) (144s)
+Train epoch: 78 [0/152827 (0%)]	Loss: 0.000498
+Train epoch: 78 [25600/152827 (17%)]	Loss: 0.000623
+Train epoch: 78 [51200/152827 (34%)]	Loss: 0.000544
+Train epoch: 78 [76800/152827 (50%)]	Loss: 0.000543
+Train epoch: 78 [102400/152827 (67%)]	Loss: 0.000638
+Train epoch: 78 [128000/152827 (84%)]	Loss: 0.000479
+ no improvement since epoch 76 (best val mse 0.000599) (141s)
+Train epoch: 79 [0/152827 (0%)]	Loss: 0.000570
+Train epoch: 79 [25600/152827 (17%)]	Loss: 0.000661
+Train epoch: 79 [51200/152827 (34%)]	Loss: 0.000504
+Train epoch: 79 [76800/152827 (50%)]	Loss: 0.000676
+Train epoch: 79 [102400/152827 (67%)]	Loss: 0.000501
+Train epoch: 79 [128000/152827 (84%)]	Loss: 0.000677
+ no improvement since epoch 76 (best val mse 0.000599) (142s)
+Train epoch: 80 [0/152827 (0%)]	Loss: 0.000676
+Train epoch: 80 [25600/152827 (17%)]	Loss: 0.000801
+Train epoch: 80 [51200/152827 (34%)]	Loss: 0.000524
+Train epoch: 80 [76800/152827 (50%)]	Loss: 0.000819
+Train epoch: 80 [102400/152827 (67%)]	Loss: 0.000723
+Train epoch: 80 [128000/152827 (84%)]	Loss: 0.000553
+ val mse improved at epoch 80: 0.000597 | [VAL] pearson 0.9310 | [TEST] rmse 0.0245 mse 0.000598 pearson 0.9291 spearman 0.9044 (140s)
+Train epoch: 81 [0/152827 (0%)]	Loss: 0.000509
+Train epoch: 81 [25600/152827 (17%)]	Loss: 0.000503
+Train epoch: 81 [51200/152827 (34%)]	Loss: 0.000557
+Train epoch: 81 [76800/152827 (50%)]	Loss: 0.000627
+Train epoch: 81 [102400/152827 (67%)]	Loss: 0.000678
+Train epoch: 81 [128000/152827 (84%)]	Loss: 0.000519
+ val mse improved at epoch 81: 0.000596 | [VAL] pearson 0.9312 | [TEST] rmse 0.0244 mse 0.000596 pearson 0.9294 spearman 0.9049 (137s)
+Train epoch: 82 [0/152827 (0%)]	Loss: 0.000562
+Train epoch: 82 [25600/152827 (17%)]	Loss: 0.000506
+Train epoch: 82 [51200/152827 (34%)]	Loss: 0.000652
+Train epoch: 82 [76800/152827 (50%)]	Loss: 0.000555
+Train epoch: 82 [102400/152827 (67%)]	Loss: 0.000718
+Train epoch: 82 [128000/152827 (84%)]	Loss: 0.000440
+ no improvement since epoch 81 (best val mse 0.000596) (136s)
+Train epoch: 83 [0/152827 (0%)]	Loss: 0.000584
+Train epoch: 83 [25600/152827 (17%)]	Loss: 0.000829
+Train epoch: 83 [51200/152827 (34%)]	Loss: 0.000502
+Train epoch: 83 [76800/152827 (50%)]	Loss: 0.000630
+Train epoch: 83 [102400/152827 (67%)]	Loss: 0.000811
+Train epoch: 83 [128000/152827 (84%)]	Loss: 0.000505
+ val mse improved at epoch 83: 0.000594 | [VAL] pearson 0.9321 | [TEST] rmse 0.0244 mse 0.000598 pearson 0.9298 spearman 0.9050 (157s)
+Train epoch: 84 [0/152827 (0%)]	Loss: 0.000513
+Train epoch: 84 [25600/152827 (17%)]	Loss: 0.000558
+Train epoch: 84 [51200/152827 (34%)]	Loss: 0.000606
+Train epoch: 84 [76800/152827 (50%)]	Loss: 0.000522
+Train epoch: 84 [102400/152827 (67%)]	Loss: 0.000628
+Train epoch: 84 [128000/152827 (84%)]	Loss: 0.000610
+ no improvement since epoch 83 (best val mse 0.000594) (157s)
+Train epoch: 85 [0/152827 (0%)]	Loss: 0.000549
+Train epoch: 85 [25600/152827 (17%)]	Loss: 0.000576
+Train epoch: 85 [51200/152827 (34%)]	Loss: 0.000415
+Train epoch: 85 [76800/152827 (50%)]	Loss: 0.000458
+Train epoch: 85 [102400/152827 (67%)]	Loss: 0.000625
+Train epoch: 85 [128000/152827 (84%)]	Loss: 0.000517
+ no improvement since epoch 83 (best val mse 0.000594) (152s)
+Train epoch: 86 [0/152827 (0%)]	Loss: 0.000522
+Train epoch: 86 [25600/152827 (17%)]	Loss: 0.000651
+Train epoch: 86 [51200/152827 (34%)]	Loss: 0.000599
+Train epoch: 86 [76800/152827 (50%)]	Loss: 0.000581
+Train epoch: 86 [102400/152827 (67%)]	Loss: 0.000522
+Train epoch: 86 [128000/152827 (84%)]	Loss: 0.000509
+ no improvement since epoch 83 (best val mse 0.000594) (150s)
+Train epoch: 87 [0/152827 (0%)]	Loss: 0.000707
+Train epoch: 87 [25600/152827 (17%)]	Loss: 0.000631
+Train epoch: 87 [51200/152827 (34%)]	Loss: 0.000669
+Train epoch: 87 [76800/152827 (50%)]	Loss: 0.000503
+Train epoch: 87 [102400/152827 (67%)]	Loss: 0.000640
+Train epoch: 87 [128000/152827 (84%)]	Loss: 0.000557
+ no improvement since epoch 83 (best val mse 0.000594) (148s)
+Train epoch: 88 [0/152827 (0%)]	Loss: 0.000561
+Train epoch: 88 [25600/152827 (17%)]	Loss: 0.000477
+Train epoch: 88 [51200/152827 (34%)]	Loss: 0.000513
+Train epoch: 88 [76800/152827 (50%)]	Loss: 0.000542
+Train epoch: 88 [102400/152827 (67%)]	Loss: 0.000598
+Train epoch: 88 [128000/152827 (84%)]	Loss: 0.000662
+ no improvement since epoch 83 (best val mse 0.000594) (142s)
+Train epoch: 89 [0/152827 (0%)]	Loss: 0.000475
+Train epoch: 89 [25600/152827 (17%)]	Loss: 0.000706
+Train epoch: 89 [51200/152827 (34%)]	Loss: 0.000793
+Train epoch: 89 [76800/152827 (50%)]	Loss: 0.000609
+Train epoch: 89 [102400/152827 (67%)]	Loss: 0.000719
+Train epoch: 89 [128000/152827 (84%)]	Loss: 0.000721
+ val mse improved at epoch 89: 0.000588 | [VAL] pearson 0.9322 | [TEST] rmse 0.0244 mse 0.000593 pearson 0.9298 spearman 0.9057 (95s)
+Train epoch: 90 [0/152827 (0%)]	Loss: 0.000530
+Train epoch: 90 [25600/152827 (17%)]	Loss: 0.000461
+Train epoch: 90 [51200/152827 (34%)]	Loss: 0.000548
+Train epoch: 90 [76800/152827 (50%)]	Loss: 0.000507
+Train epoch: 90 [102400/152827 (67%)]	Loss: 0.000661
+Train epoch: 90 [128000/152827 (84%)]	Loss: 0.000624
+ no improvement since epoch 89 (best val mse 0.000588) (90s)
+Train epoch: 91 [0/152827 (0%)]	Loss: 0.000675
+Train epoch: 91 [25600/152827 (17%)]	Loss: 0.000597
+Train epoch: 91 [51200/152827 (34%)]	Loss: 0.000555
+Train epoch: 91 [76800/152827 (50%)]	Loss: 0.000533
+Train epoch: 91 [102400/152827 (67%)]	Loss: 0.000542
+Train epoch: 91 [128000/152827 (84%)]	Loss: 0.000571
+ no improvement since epoch 89 (best val mse 0.000588) (91s)
+Train epoch: 92 [0/152827 (0%)]	Loss: 0.000884
+Train epoch: 92 [25600/152827 (17%)]	Loss: 0.000555
+Train epoch: 92 [51200/152827 (34%)]	Loss: 0.000566
+Train epoch: 92 [76800/152827 (50%)]	Loss: 0.000546
+Train epoch: 92 [102400/152827 (67%)]	Loss: 0.000736
+Train epoch: 92 [128000/152827 (84%)]	Loss: 0.000479
+ val mse improved at epoch 92: 0.000584 | [VAL] pearson 0.9325 | [TEST] rmse 0.0242 mse 0.000586 pearson 0.9305 spearman 0.9064 (93s)
+Train epoch: 93 [0/152827 (0%)]	Loss: 0.000666
+Train epoch: 93 [25600/152827 (17%)]	Loss: 0.000491
+Train epoch: 93 [51200/152827 (34%)]	Loss: 0.000607
+Train epoch: 93 [76800/152827 (50%)]	Loss: 0.000737
+Train epoch: 93 [102400/152827 (67%)]	Loss: 0.000683
+Train epoch: 93 [128000/152827 (84%)]	Loss: 0.000590
+ no improvement since epoch 92 (best val mse 0.000584) (123s)
+Train epoch: 94 [0/152827 (0%)]	Loss: 0.000474
+Train epoch: 94 [25600/152827 (17%)]	Loss: 0.000515
+Train epoch: 94 [51200/152827 (34%)]	Loss: 0.000583
+Train epoch: 94 [76800/152827 (50%)]	Loss: 0.000568
+Train epoch: 94 [102400/152827 (67%)]	Loss: 0.000445
+Train epoch: 94 [128000/152827 (84%)]	Loss: 0.000543
+ no improvement since epoch 92 (best val mse 0.000584) (148s)
+Train epoch: 95 [0/152827 (0%)]	Loss: 0.000370
+Train epoch: 95 [25600/152827 (17%)]	Loss: 0.000614
+Train epoch: 95 [51200/152827 (34%)]	Loss: 0.000561
+Train epoch: 95 [76800/152827 (50%)]	Loss: 0.000530
+Train epoch: 95 [102400/152827 (67%)]	Loss: 0.000590
+Train epoch: 95 [128000/152827 (84%)]	Loss: 0.000639
+ no improvement since epoch 92 (best val mse 0.000584) (144s)
+Train epoch: 96 [0/152827 (0%)]	Loss: 0.000515
+Train epoch: 96 [25600/152827 (17%)]	Loss: 0.000597
+Train epoch: 96 [51200/152827 (34%)]	Loss: 0.000487
+Train epoch: 96 [76800/152827 (50%)]	Loss: 0.000573
+Train epoch: 96 [102400/152827 (67%)]	Loss: 0.000657
+Train epoch: 96 [128000/152827 (84%)]	Loss: 0.000465
+ no improvement since epoch 92 (best val mse 0.000584) (141s)
+Train epoch: 97 [0/152827 (0%)]	Loss: 0.000508
+Train epoch: 97 [25600/152827 (17%)]	Loss: 0.000593
+Train epoch: 97 [51200/152827 (34%)]	Loss: 0.000538
+Train epoch: 97 [76800/152827 (50%)]	Loss: 0.000594
+Train epoch: 97 [102400/152827 (67%)]	Loss: 0.000625
+Train epoch: 97 [128000/152827 (84%)]	Loss: 0.000608
+ val mse improved at epoch 97: 0.000583 | [VAL] pearson 0.9329 | [TEST] rmse 0.0243 mse 0.000589 pearson 0.9304 spearman 0.9061 (147s)
+Train epoch: 98 [0/152827 (0%)]	Loss: 0.000529
+Train epoch: 98 [25600/152827 (17%)]	Loss: 0.000499
+Train epoch: 98 [51200/152827 (34%)]	Loss: 0.000551
+Train epoch: 98 [76800/152827 (50%)]	Loss: 0.000550
+Train epoch: 98 [102400/152827 (67%)]	Loss: 0.000558
+Train epoch: 98 [128000/152827 (84%)]	Loss: 0.000508
+ val mse improved at epoch 98: 0.000578 | [VAL] pearson 0.9335 | [TEST] rmse 0.0243 mse 0.000589 pearson 0.9307 spearman 0.9063 (144s)
+Train epoch: 99 [0/152827 (0%)]	Loss: 0.000794
+Train epoch: 99 [25600/152827 (17%)]	Loss: 0.000624
+Train epoch: 99 [51200/152827 (34%)]	Loss: 0.000512
+Train epoch: 99 [76800/152827 (50%)]	Loss: 0.000624
+Train epoch: 99 [102400/152827 (67%)]	Loss: 0.000613
+Train epoch: 99 [128000/152827 (84%)]	Loss: 0.000482
+ no improvement since epoch 98 (best val mse 0.000578) (147s)
+Train epoch: 100 [0/152827 (0%)]	Loss: 0.000792
+Train epoch: 100 [25600/152827 (17%)]	Loss: 0.000499
+Train epoch: 100 [51200/152827 (34%)]	Loss: 0.000517
+Train epoch: 100 [76800/152827 (50%)]	Loss: 0.000710
+Train epoch: 100 [102400/152827 (67%)]	Loss: 0.000590
+Train epoch: 100 [128000/152827 (84%)]	Loss: 0.000498
+ no improvement since epoch 98 (best val mse 0.000578) (146s)
+Train epoch: 101 [0/152827 (0%)]	Loss: 0.000683
+Train epoch: 101 [25600/152827 (17%)]	Loss: 0.000677
+Train epoch: 101 [51200/152827 (34%)]	Loss: 0.000401
+Train epoch: 101 [76800/152827 (50%)]	Loss: 0.000646
+Train epoch: 101 [102400/152827 (67%)]	Loss: 0.000582
+Train epoch: 101 [128000/152827 (84%)]	Loss: 0.000524
+ no improvement since epoch 98 (best val mse 0.000578) (145s)
+Train epoch: 102 [0/152827 (0%)]	Loss: 0.000472
+Train epoch: 102 [25600/152827 (17%)]	Loss: 0.000492
+Train epoch: 102 [51200/152827 (34%)]	Loss: 0.000608
+Train epoch: 102 [76800/152827 (50%)]	Loss: 0.000446
+Train epoch: 102 [102400/152827 (67%)]	Loss: 0.000799
+Train epoch: 102 [128000/152827 (84%)]	Loss: 0.000461
+ val mse improved at epoch 102: 0.000578 | [VAL] pearson 0.9334 | [TEST] rmse 0.0242 mse 0.000585 pearson 0.9311 spearman 0.9069 (148s)
+Train epoch: 103 [0/152827 (0%)]	Loss: 0.000450
+Train epoch: 103 [25600/152827 (17%)]	Loss: 0.000523
+Train epoch: 103 [51200/152827 (34%)]	Loss: 0.000514
+Train epoch: 103 [76800/152827 (50%)]	Loss: 0.000658
+Train epoch: 103 [102400/152827 (67%)]	Loss: 0.000472
+Train epoch: 103 [128000/152827 (84%)]	Loss: 0.000536
+ no improvement since epoch 102 (best val mse 0.000578) (146s)
+Train epoch: 104 [0/152827 (0%)]	Loss: 0.000557
+Train epoch: 104 [25600/152827 (17%)]	Loss: 0.000517
+Train epoch: 104 [51200/152827 (34%)]	Loss: 0.000492
+Train epoch: 104 [76800/152827 (50%)]	Loss: 0.000586
+Train epoch: 104 [102400/152827 (67%)]	Loss: 0.000535
+Train epoch: 104 [128000/152827 (84%)]	Loss: 0.000695
+ no improvement since epoch 102 (best val mse 0.000578) (145s)
+Train epoch: 105 [0/152827 (0%)]	Loss: 0.000651
+Train epoch: 105 [25600/152827 (17%)]	Loss: 0.000505
+Train epoch: 105 [51200/152827 (34%)]	Loss: 0.000543
+Train epoch: 105 [76800/152827 (50%)]	Loss: 0.000607
+Train epoch: 105 [102400/152827 (67%)]	Loss: 0.000793
+Train epoch: 105 [128000/152827 (84%)]	Loss: 0.000595
+ no improvement since epoch 102 (best val mse 0.000578) (151s)
+Train epoch: 106 [0/152827 (0%)]	Loss: 0.000642
+Train epoch: 106 [25600/152827 (17%)]	Loss: 0.000609
+Train epoch: 106 [51200/152827 (34%)]	Loss: 0.000580
+Train epoch: 106 [76800/152827 (50%)]	Loss: 0.000592
+Train epoch: 106 [102400/152827 (67%)]	Loss: 0.000403
+Train epoch: 106 [128000/152827 (84%)]	Loss: 0.000515
+ no improvement since epoch 102 (best val mse 0.000578) (165s)
+Train epoch: 107 [0/152827 (0%)]	Loss: 0.000583
+Train epoch: 107 [25600/152827 (17%)]	Loss: 0.000632
+Train epoch: 107 [51200/152827 (34%)]	Loss: 0.000420
+Train epoch: 107 [76800/152827 (50%)]	Loss: 0.000538
+Train epoch: 107 [102400/152827 (67%)]	Loss: 0.000515
+Train epoch: 107 [128000/152827 (84%)]	Loss: 0.000581
+ no improvement since epoch 102 (best val mse 0.000578) (164s)
+Train epoch: 108 [0/152827 (0%)]	Loss: 0.000464
+Train epoch: 108 [25600/152827 (17%)]	Loss: 0.000554
+Train epoch: 108 [51200/152827 (34%)]	Loss: 0.000551
+Train epoch: 108 [76800/152827 (50%)]	Loss: 0.000743
+Train epoch: 108 [102400/152827 (67%)]	Loss: 0.000618
+Train epoch: 108 [128000/152827 (84%)]	Loss: 0.000626
+ no improvement since epoch 102 (best val mse 0.000578) (155s)
+Train epoch: 109 [0/152827 (0%)]	Loss: 0.000497
+Train epoch: 109 [25600/152827 (17%)]	Loss: 0.000660
+Train epoch: 109 [51200/152827 (34%)]	Loss: 0.000638
+Train epoch: 109 [76800/152827 (50%)]	Loss: 0.000531
+Train epoch: 109 [102400/152827 (67%)]	Loss: 0.000621
+Train epoch: 109 [128000/152827 (84%)]	Loss: 0.000410
+ no improvement since epoch 102 (best val mse 0.000578) (156s)
+Train epoch: 110 [0/152827 (0%)]	Loss: 0.000623
+Train epoch: 110 [25600/152827 (17%)]	Loss: 0.000421
+Train epoch: 110 [51200/152827 (34%)]	Loss: 0.000445
+Train epoch: 110 [76800/152827 (50%)]	Loss: 0.000720
+Train epoch: 110 [102400/152827 (67%)]	Loss: 0.000430
+Train epoch: 110 [128000/152827 (84%)]	Loss: 0.000639
+ no improvement since epoch 102 (best val mse 0.000578) (152s)
+Train epoch: 111 [0/152827 (0%)]	Loss: 0.000482
+Train epoch: 111 [25600/152827 (17%)]	Loss: 0.000491
+Train epoch: 111 [51200/152827 (34%)]	Loss: 0.000667
+Train epoch: 111 [76800/152827 (50%)]	Loss: 0.000689
+Train epoch: 111 [102400/152827 (67%)]	Loss: 0.000661
+Train epoch: 111 [128000/152827 (84%)]	Loss: 0.000615
+ val mse improved at epoch 111: 0.000575 | [VAL] pearson 0.9337 | [TEST] rmse 0.0240 mse 0.000577 pearson 0.9317 spearman 0.9076 (145s)
+Train epoch: 112 [0/152827 (0%)]	Loss: 0.000475
+Train epoch: 112 [25600/152827 (17%)]	Loss: 0.000484
+Train epoch: 112 [51200/152827 (34%)]	Loss: 0.000459
+Train epoch: 112 [76800/152827 (50%)]	Loss: 0.000479
+Train epoch: 112 [102400/152827 (67%)]	Loss: 0.000510
+Train epoch: 112 [128000/152827 (84%)]	Loss: 0.000508
+ no improvement since epoch 111 (best val mse 0.000575) (127s)
+Train epoch: 113 [0/152827 (0%)]	Loss: 0.000560
+Train epoch: 113 [25600/152827 (17%)]	Loss: 0.000387
+Train epoch: 113 [51200/152827 (34%)]	Loss: 0.000506
+Train epoch: 113 [76800/152827 (50%)]	Loss: 0.000613
+Train epoch: 113 [102400/152827 (67%)]	Loss: 0.000597
+Train epoch: 113 [128000/152827 (84%)]	Loss: 0.000524
+ val mse improved at epoch 113: 0.000570 | [VAL] pearson 0.9343 | [TEST] rmse 0.0240 mse 0.000575 pearson 0.9320 spearman 0.9080 (143s)
+Train epoch: 114 [0/152827 (0%)]	Loss: 0.000493
+Train epoch: 114 [25600/152827 (17%)]	Loss: 0.000574
+Train epoch: 114 [51200/152827 (34%)]	Loss: 0.000440
+Train epoch: 114 [76800/152827 (50%)]	Loss: 0.000540
+Train epoch: 114 [102400/152827 (67%)]	Loss: 0.000351
+Train epoch: 114 [128000/152827 (84%)]	Loss: 0.000637
+ no improvement since epoch 113 (best val mse 0.000570) (147s)
+Train epoch: 115 [0/152827 (0%)]	Loss: 0.000594
+Train epoch: 115 [25600/152827 (17%)]	Loss: 0.000458
+Train epoch: 115 [51200/152827 (34%)]	Loss: 0.000397
+Train epoch: 115 [76800/152827 (50%)]	Loss: 0.000609
+Train epoch: 115 [102400/152827 (67%)]	Loss: 0.000484
+Train epoch: 115 [128000/152827 (84%)]	Loss: 0.000537
+ no improvement since epoch 113 (best val mse 0.000570) (143s)
+Train epoch: 116 [0/152827 (0%)]	Loss: 0.000566
+Train epoch: 116 [25600/152827 (17%)]	Loss: 0.000720
+Train epoch: 116 [51200/152827 (34%)]	Loss: 0.000582
+Train epoch: 116 [76800/152827 (50%)]	Loss: 0.000564
+Train epoch: 116 [102400/152827 (67%)]	Loss: 0.000588
+Train epoch: 116 [128000/152827 (84%)]	Loss: 0.000457
+ no improvement since epoch 113 (best val mse 0.000570) (144s)
+Train epoch: 117 [0/152827 (0%)]	Loss: 0.000550
+Train epoch: 117 [25600/152827 (17%)]	Loss: 0.000534
+Train epoch: 117 [51200/152827 (34%)]	Loss: 0.000556
+Train epoch: 117 [76800/152827 (50%)]	Loss: 0.000531
+Train epoch: 117 [102400/152827 (67%)]	Loss: 0.000565
+Train epoch: 117 [128000/152827 (84%)]	Loss: 0.000513
+ no improvement since epoch 113 (best val mse 0.000570) (143s)
+Train epoch: 118 [0/152827 (0%)]	Loss: 0.000739
+Train epoch: 118 [25600/152827 (17%)]	Loss: 0.000441
+Train epoch: 118 [51200/152827 (34%)]	Loss: 0.000433
+Train epoch: 118 [76800/152827 (50%)]	Loss: 0.000536
+Train epoch: 118 [102400/152827 (67%)]	Loss: 0.000505
+Train epoch: 118 [128000/152827 (84%)]	Loss: 0.000547
+ no improvement since epoch 113 (best val mse 0.000570) (140s)
+Train epoch: 119 [0/152827 (0%)]	Loss: 0.000543
+Train epoch: 119 [25600/152827 (17%)]	Loss: 0.000686
+Train epoch: 119 [51200/152827 (34%)]	Loss: 0.000566
+Train epoch: 119 [76800/152827 (50%)]	Loss: 0.000650
+Train epoch: 119 [102400/152827 (67%)]	Loss: 0.000467
+Train epoch: 119 [128000/152827 (84%)]	Loss: 0.000619
+ no improvement since epoch 113 (best val mse 0.000570) (142s)
+Train epoch: 120 [0/152827 (0%)]	Loss: 0.000517
+Train epoch: 120 [25600/152827 (17%)]	Loss: 0.000525
+Train epoch: 120 [51200/152827 (34%)]	Loss: 0.000546
+Train epoch: 120 [76800/152827 (50%)]	Loss: 0.000563
+Train epoch: 120 [102400/152827 (67%)]	Loss: 0.000543
+Train epoch: 120 [128000/152827 (84%)]	Loss: 0.000432
+ no improvement since epoch 113 (best val mse 0.000570) (142s)
+Train epoch: 121 [0/152827 (0%)]	Loss: 0.000450
+Train epoch: 121 [25600/152827 (17%)]	Loss: 0.000463
+Train epoch: 121 [51200/152827 (34%)]	Loss: 0.000394
+Train epoch: 121 [76800/152827 (50%)]	Loss: 0.000451
+Train epoch: 121 [102400/152827 (67%)]	Loss: 0.000690
+Train epoch: 121 [128000/152827 (84%)]	Loss: 0.000530
+ no improvement since epoch 113 (best val mse 0.000570) (140s)
+Train epoch: 122 [0/152827 (0%)]	Loss: 0.000656
+Train epoch: 122 [25600/152827 (17%)]	Loss: 0.000464
+Train epoch: 122 [51200/152827 (34%)]	Loss: 0.000556
+Train epoch: 122 [76800/152827 (50%)]	Loss: 0.000487
+Train epoch: 122 [102400/152827 (67%)]	Loss: 0.000518
+Train epoch: 122 [128000/152827 (84%)]	Loss: 0.000490
+ no improvement since epoch 113 (best val mse 0.000570) (143s)
+Train epoch: 123 [0/152827 (0%)]	Loss: 0.000620
+Train epoch: 123 [25600/152827 (17%)]	Loss: 0.000687
+Train epoch: 123 [51200/152827 (34%)]	Loss: 0.000776
+Train epoch: 123 [76800/152827 (50%)]	Loss: 0.000568
+Train epoch: 123 [102400/152827 (67%)]	Loss: 0.000375
+Train epoch: 123 [128000/152827 (84%)]	Loss: 0.000411
+ val mse improved at epoch 123: 0.000570 | [VAL] pearson 0.9341 | [TEST] rmse 0.0240 mse 0.000576 pearson 0.9317 spearman 0.9082 (137s)
+Train epoch: 124 [0/152827 (0%)]	Loss: 0.000530
+Train epoch: 124 [25600/152827 (17%)]	Loss: 0.000544
+Train epoch: 124 [51200/152827 (34%)]	Loss: 0.000438
+Train epoch: 124 [76800/152827 (50%)]	Loss: 0.000520
+Train epoch: 124 [102400/152827 (67%)]	Loss: 0.000527
+Train epoch: 124 [128000/152827 (84%)]	Loss: 0.000481
+ no improvement since epoch 123 (best val mse 0.000570) (163s)
+Train epoch: 125 [0/152827 (0%)]	Loss: 0.000581
+Train epoch: 125 [25600/152827 (17%)]	Loss: 0.000512
+Train epoch: 125 [51200/152827 (34%)]	Loss: 0.000505
+Train epoch: 125 [76800/152827 (50%)]	Loss: 0.000531
+Train epoch: 125 [102400/152827 (67%)]	Loss: 0.000465
+Train epoch: 125 [128000/152827 (84%)]	Loss: 0.000375
+ no improvement since epoch 123 (best val mse 0.000570) (163s)
+Train epoch: 126 [0/152827 (0%)]	Loss: 0.000420
+Train epoch: 126 [25600/152827 (17%)]	Loss: 0.000503
+Train epoch: 126 [51200/152827 (34%)]	Loss: 0.000621
+Train epoch: 126 [76800/152827 (50%)]	Loss: 0.000443
+Train epoch: 126 [102400/152827 (67%)]	Loss: 0.000480
+Train epoch: 126 [128000/152827 (84%)]	Loss: 0.000826
+ no improvement since epoch 123 (best val mse 0.000570) (158s)
+Train epoch: 127 [0/152827 (0%)]	Loss: 0.000520
+Train epoch: 127 [25600/152827 (17%)]	Loss: 0.000454
+Train epoch: 127 [51200/152827 (34%)]	Loss: 0.000574
+Train epoch: 127 [76800/152827 (50%)]	Loss: 0.000681
+Train epoch: 127 [102400/152827 (67%)]	Loss: 0.000380
+Train epoch: 127 [128000/152827 (84%)]	Loss: 0.000476
+ no improvement since epoch 123 (best val mse 0.000570) (152s)
+Train epoch: 128 [0/152827 (0%)]	Loss: 0.000523
+Train epoch: 128 [25600/152827 (17%)]	Loss: 0.000616
+Train epoch: 128 [51200/152827 (34%)]	Loss: 0.000528
+Train epoch: 128 [76800/152827 (50%)]	Loss: 0.000452
+Train epoch: 128 [102400/152827 (67%)]	Loss: 0.000510
+Train epoch: 128 [128000/152827 (84%)]	Loss: 0.000547
+ val mse improved at epoch 128: 0.000566 | [VAL] pearson 0.9348 | [TEST] rmse 0.0239 mse 0.000571 pearson 0.9325 spearman 0.9086 (162s)
+Train epoch: 129 [0/152827 (0%)]	Loss: 0.000473
+Train epoch: 129 [25600/152827 (17%)]	Loss: 0.000508
+Train epoch: 129 [51200/152827 (34%)]	Loss: 0.000682
+Train epoch: 129 [76800/152827 (50%)]	Loss: 0.000629
+Train epoch: 129 [102400/152827 (67%)]	Loss: 0.000538
+Train epoch: 129 [128000/152827 (84%)]	Loss: 0.000491
+ val mse improved at epoch 129: 0.000564 | [VAL] pearson 0.9348 | [TEST] rmse 0.0239 mse 0.000569 pearson 0.9325 spearman 0.9086 (145s)
+Train epoch: 130 [0/152827 (0%)]	Loss: 0.000489
+Train epoch: 130 [25600/152827 (17%)]	Loss: 0.000442
+Train epoch: 130 [51200/152827 (34%)]	Loss: 0.000534
+Train epoch: 130 [76800/152827 (50%)]	Loss: 0.000498
+Train epoch: 130 [102400/152827 (67%)]	Loss: 0.000443
+Train epoch: 130 [128000/152827 (84%)]	Loss: 0.000625
+ no improvement since epoch 129 (best val mse 0.000564) (115s)
+Train epoch: 131 [0/152827 (0%)]	Loss: 0.000471
+Train epoch: 131 [25600/152827 (17%)]	Loss: 0.000495
+Train epoch: 131 [51200/152827 (34%)]	Loss: 0.000448
+Train epoch: 131 [76800/152827 (50%)]	Loss: 0.000539
+Train epoch: 131 [102400/152827 (67%)]	Loss: 0.000502
+Train epoch: 131 [128000/152827 (84%)]	Loss: 0.000656
+ no improvement since epoch 129 (best val mse 0.000564) (90s)
+Train epoch: 132 [0/152827 (0%)]	Loss: 0.000514
+Train epoch: 132 [25600/152827 (17%)]	Loss: 0.000520
+Train epoch: 132 [51200/152827 (34%)]	Loss: 0.000590
+Train epoch: 132 [76800/152827 (50%)]	Loss: 0.000556
+Train epoch: 132 [102400/152827 (67%)]	Loss: 0.000416
+Train epoch: 132 [128000/152827 (84%)]	Loss: 0.000450
+ no improvement since epoch 129 (best val mse 0.000564) (90s)
+Train epoch: 133 [0/152827 (0%)]	Loss: 0.000547
+Train epoch: 133 [25600/152827 (17%)]	Loss: 0.000388
+Train epoch: 133 [51200/152827 (34%)]	Loss: 0.000420
+Train epoch: 133 [76800/152827 (50%)]	Loss: 0.000588
+Train epoch: 133 [102400/152827 (67%)]	Loss: 0.000383
+Train epoch: 133 [128000/152827 (84%)]	Loss: 0.000512
+ no improvement since epoch 129 (best val mse 0.000564) (143s)
+Train epoch: 134 [0/152827 (0%)]	Loss: 0.000448
+Train epoch: 134 [25600/152827 (17%)]	Loss: 0.000427
+Train epoch: 134 [51200/152827 (34%)]	Loss: 0.000468
+Train epoch: 134 [76800/152827 (50%)]	Loss: 0.000387
+Train epoch: 134 [102400/152827 (67%)]	Loss: 0.000472
+Train epoch: 134 [128000/152827 (84%)]	Loss: 0.000643
+ val mse improved at epoch 134: 0.000562 | [VAL] pearson 0.9355 | [TEST] rmse 0.0238 mse 0.000566 pearson 0.9332 spearman 0.9093 (120s)
+Train epoch: 135 [0/152827 (0%)]	Loss: 0.000493
+Train epoch: 135 [25600/152827 (17%)]	Loss: 0.000693
+Train epoch: 135 [51200/152827 (34%)]	Loss: 0.000497
+Train epoch: 135 [76800/152827 (50%)]	Loss: 0.000684
+Train epoch: 135 [102400/152827 (67%)]	Loss: 0.000437
+Train epoch: 135 [128000/152827 (84%)]	Loss: 0.000553
+ no improvement since epoch 134 (best val mse 0.000562) (163s)
+Train epoch: 136 [0/152827 (0%)]	Loss: 0.000454
+Train epoch: 136 [25600/152827 (17%)]	Loss: 0.000381
+Train epoch: 136 [51200/152827 (34%)]	Loss: 0.000583
+Train epoch: 136 [76800/152827 (50%)]	Loss: 0.000412
+Train epoch: 136 [102400/152827 (67%)]	Loss: 0.000529
+Train epoch: 136 [128000/152827 (84%)]	Loss: 0.000554
+ no improvement since epoch 134 (best val mse 0.000562) (158s)
+Train epoch: 137 [0/152827 (0%)]	Loss: 0.000450
+Train epoch: 137 [25600/152827 (17%)]	Loss: 0.000502
+Train epoch: 137 [51200/152827 (34%)]	Loss: 0.000414
+Train epoch: 137 [76800/152827 (50%)]	Loss: 0.000509
+Train epoch: 137 [102400/152827 (67%)]	Loss: 0.000539
+Train epoch: 137 [128000/152827 (84%)]	Loss: 0.000550
+ no improvement since epoch 134 (best val mse 0.000562) (158s)
+Train epoch: 138 [0/152827 (0%)]	Loss: 0.000552
+Train epoch: 138 [25600/152827 (17%)]	Loss: 0.000561
+Train epoch: 138 [51200/152827 (34%)]	Loss: 0.000565
+Train epoch: 138 [76800/152827 (50%)]	Loss: 0.000555
+Train epoch: 138 [102400/152827 (67%)]	Loss: 0.000556
+Train epoch: 138 [128000/152827 (84%)]	Loss: 0.000552
+ no improvement since epoch 134 (best val mse 0.000562) (144s)
+Train epoch: 139 [0/152827 (0%)]	Loss: 0.000411
+Train epoch: 139 [25600/152827 (17%)]	Loss: 0.000387
+Train epoch: 139 [51200/152827 (34%)]	Loss: 0.000380
+Train epoch: 139 [76800/152827 (50%)]	Loss: 0.000591
+Train epoch: 139 [102400/152827 (67%)]	Loss: 0.000565
+Train epoch: 139 [128000/152827 (84%)]	Loss: 0.000378
+ no improvement since epoch 134 (best val mse 0.000562) (158s)
+Train epoch: 140 [0/152827 (0%)]	Loss: 0.000428
+Train epoch: 140 [25600/152827 (17%)]	Loss: 0.000428
+Train epoch: 140 [51200/152827 (34%)]	Loss: 0.000394
+Train epoch: 140 [76800/152827 (50%)]	Loss: 0.000453
+Train epoch: 140 [102400/152827 (67%)]	Loss: 0.000470
+Train epoch: 140 [128000/152827 (84%)]	Loss: 0.000443
+ no improvement since epoch 134 (best val mse 0.000562) (149s)
+Train epoch: 141 [0/152827 (0%)]	Loss: 0.000773
+Train epoch: 141 [25600/152827 (17%)]	Loss: 0.000506
+Train epoch: 141 [51200/152827 (34%)]	Loss: 0.000513
+Train epoch: 141 [76800/152827 (50%)]	Loss: 0.000451
+Train epoch: 141 [102400/152827 (67%)]	Loss: 0.000646
+Train epoch: 141 [128000/152827 (84%)]	Loss: 0.000449
+ no improvement since epoch 134 (best val mse 0.000562) (143s)
+Train epoch: 142 [0/152827 (0%)]	Loss: 0.000541
+Train epoch: 142 [25600/152827 (17%)]	Loss: 0.000396
+Train epoch: 142 [51200/152827 (34%)]	Loss: 0.000477
+Train epoch: 142 [76800/152827 (50%)]	Loss: 0.000469
+Train epoch: 142 [102400/152827 (67%)]	Loss: 0.000641
+Train epoch: 142 [128000/152827 (84%)]	Loss: 0.000497
+ no improvement since epoch 134 (best val mse 0.000562) (135s)
+Train epoch: 143 [0/152827 (0%)]	Loss: 0.000470
+Train epoch: 143 [25600/152827 (17%)]	Loss: 0.000484
+Train epoch: 143 [51200/152827 (34%)]	Loss: 0.000464
+Train epoch: 143 [76800/152827 (50%)]	Loss: 0.000528
+Train epoch: 143 [102400/152827 (67%)]	Loss: 0.000584
+Train epoch: 143 [128000/152827 (84%)]	Loss: 0.000413
+ no improvement since epoch 134 (best val mse 0.000562) (201s)
+Train epoch: 144 [0/152827 (0%)]	Loss: 0.000485
+Train epoch: 144 [25600/152827 (17%)]	Loss: 0.000450
+Train epoch: 144 [51200/152827 (34%)]	Loss: 0.000634
+Train epoch: 144 [76800/152827 (50%)]	Loss: 0.000393
+Train epoch: 144 [102400/152827 (67%)]	Loss: 0.000398
+Train epoch: 144 [128000/152827 (84%)]	Loss: 0.000378
+ no improvement since epoch 134 (best val mse 0.000562) (225s)
+Train epoch: 145 [0/152827 (0%)]	Loss: 0.000548
+Train epoch: 145 [25600/152827 (17%)]	Loss: 0.000536
+Train epoch: 145 [51200/152827 (34%)]	Loss: 0.000518
+Train epoch: 145 [76800/152827 (50%)]	Loss: 0.000472
+Train epoch: 145 [102400/152827 (67%)]	Loss: 0.000541
+Train epoch: 145 [128000/152827 (84%)]	Loss: 0.000545
+ val mse improved at epoch 145: 0.000562 | [VAL] pearson 0.9355 | [TEST] rmse 0.0238 mse 0.000565 pearson 0.9333 spearman 0.9093 (224s)
+Train epoch: 146 [0/152827 (0%)]	Loss: 0.000563
+Train epoch: 146 [25600/152827 (17%)]	Loss: 0.000665
+Train epoch: 146 [51200/152827 (34%)]	Loss: 0.000551
+Train epoch: 146 [76800/152827 (50%)]	Loss: 0.000444
+Train epoch: 146 [102400/152827 (67%)]	Loss: 0.000561
+Train epoch: 146 [128000/152827 (84%)]	Loss: 0.000493
+ no improvement since epoch 145 (best val mse 0.000562) (207s)
+Train epoch: 147 [0/152827 (0%)]	Loss: 0.000626
+Train epoch: 147 [25600/152827 (17%)]	Loss: 0.000417
+Train epoch: 147 [51200/152827 (34%)]	Loss: 0.000489
+Train epoch: 147 [76800/152827 (50%)]	Loss: 0.000509
+Train epoch: 147 [102400/152827 (67%)]	Loss: 0.000480
+Train epoch: 147 [128000/152827 (84%)]	Loss: 0.000564
+ no improvement since epoch 145 (best val mse 0.000562) (227s)
+Train epoch: 148 [0/152827 (0%)]	Loss: 0.000548
+Train epoch: 148 [25600/152827 (17%)]	Loss: 0.000497
+Train epoch: 148 [51200/152827 (34%)]	Loss: 0.000430
+Train epoch: 148 [76800/152827 (50%)]	Loss: 0.000437
+Train epoch: 148 [102400/152827 (67%)]	Loss: 0.000458
+Train epoch: 148 [128000/152827 (84%)]	Loss: 0.000431
+ no improvement since epoch 145 (best val mse 0.000562) (214s)
+Train epoch: 149 [0/152827 (0%)]	Loss: 0.000455
+Train epoch: 149 [25600/152827 (17%)]	Loss: 0.000524
+Train epoch: 149 [51200/152827 (34%)]	Loss: 0.000444
+Train epoch: 149 [76800/152827 (50%)]	Loss: 0.000465
+Train epoch: 149 [102400/152827 (67%)]	Loss: 0.000517
+Train epoch: 149 [128000/152827 (84%)]	Loss: 0.000431
+ no improvement since epoch 145 (best val mse 0.000562) (268s)
+Train epoch: 150 [0/152827 (0%)]	Loss: 0.000483
+Train epoch: 150 [25600/152827 (17%)]	Loss: 0.000543
+Train epoch: 150 [51200/152827 (34%)]	Loss: 0.000551
+Train epoch: 150 [76800/152827 (50%)]	Loss: 0.000455
+Train epoch: 150 [102400/152827 (67%)]	Loss: 0.000594
+Train epoch: 150 [128000/152827 (84%)]	Loss: 0.000436
+ no improvement since epoch 145 (best val mse 0.000562) (168s)
+Train epoch: 151 [0/152827 (0%)]	Loss: 0.000647
+Train epoch: 151 [25600/152827 (17%)]	Loss: 0.000526
+Train epoch: 151 [51200/152827 (34%)]	Loss: 0.000469
+Train epoch: 151 [76800/152827 (50%)]	Loss: 0.000508
+Train epoch: 151 [102400/152827 (67%)]	Loss: 0.000627
+Train epoch: 151 [128000/152827 (84%)]	Loss: 0.000457
+ no improvement since epoch 145 (best val mse 0.000562) (142s)
+Train epoch: 152 [0/152827 (0%)]	Loss: 0.000482
+Train epoch: 152 [25600/152827 (17%)]	Loss: 0.000380
+Train epoch: 152 [51200/152827 (34%)]	Loss: 0.000495
+Train epoch: 152 [76800/152827 (50%)]	Loss: 0.000607
+Train epoch: 152 [102400/152827 (67%)]	Loss: 0.000556
+Train epoch: 152 [128000/152827 (84%)]	Loss: 0.000629
+ no improvement since epoch 145 (best val mse 0.000562) (143s)
+Train epoch: 153 [0/152827 (0%)]	Loss: 0.000428
+Train epoch: 153 [25600/152827 (17%)]	Loss: 0.000565
+Train epoch: 153 [51200/152827 (34%)]	Loss: 0.000482
+Train epoch: 153 [76800/152827 (50%)]	Loss: 0.000467
+Train epoch: 153 [102400/152827 (67%)]	Loss: 0.000441
+Train epoch: 153 [128000/152827 (84%)]	Loss: 0.000429
+ val mse improved at epoch 153: 0.000561 | [VAL] pearson 0.9356 | [TEST] rmse 0.0238 mse 0.000567 pearson 0.9332 spearman 0.9096 (147s)
+Train epoch: 154 [0/152827 (0%)]	Loss: 0.000463
+Train epoch: 154 [25600/152827 (17%)]	Loss: 0.000608
+Train epoch: 154 [51200/152827 (34%)]	Loss: 0.000495
+Train epoch: 154 [76800/152827 (50%)]	Loss: 0.000579
+Train epoch: 154 [102400/152827 (67%)]	Loss: 0.000622
+Train epoch: 154 [128000/152827 (84%)]	Loss: 0.000561
+ no improvement since epoch 153 (best val mse 0.000561) (145s)
+Train epoch: 155 [0/152827 (0%)]	Loss: 0.000509
+Train epoch: 155 [25600/152827 (17%)]	Loss: 0.000581
+Train epoch: 155 [51200/152827 (34%)]	Loss: 0.000467
+Train epoch: 155 [76800/152827 (50%)]	Loss: 0.000477
+Train epoch: 155 [102400/152827 (67%)]	Loss: 0.000461
+Train epoch: 155 [128000/152827 (84%)]	Loss: 0.000546
+ val mse improved at epoch 155: 0.000555 | [VAL] pearson 0.9359 | [TEST] rmse 0.0237 mse 0.000563 pearson 0.9333 spearman 0.9097 (143s)
+Train epoch: 156 [0/152827 (0%)]	Loss: 0.000468
+Train epoch: 156 [25600/152827 (17%)]	Loss: 0.000504
+Train epoch: 156 [51200/152827 (34%)]	Loss: 0.000466
+Train epoch: 156 [76800/152827 (50%)]	Loss: 0.000467
+Train epoch: 156 [102400/152827 (67%)]	Loss: 0.000571
+Train epoch: 156 [128000/152827 (84%)]	Loss: 0.000516
+ no improvement since epoch 155 (best val mse 0.000555) (142s)
+Train epoch: 157 [0/152827 (0%)]	Loss: 0.000496
+Train epoch: 157 [25600/152827 (17%)]	Loss: 0.000475
+Train epoch: 157 [51200/152827 (34%)]	Loss: 0.000419
+Train epoch: 157 [76800/152827 (50%)]	Loss: 0.000424
+Train epoch: 157 [102400/152827 (67%)]	Loss: 0.000501
+Train epoch: 157 [128000/152827 (84%)]	Loss: 0.000550
+ no improvement since epoch 155 (best val mse 0.000555) (144s)
+Train epoch: 158 [0/152827 (0%)]	Loss: 0.000434
+Train epoch: 158 [25600/152827 (17%)]	Loss: 0.000579
+Train epoch: 158 [51200/152827 (34%)]	Loss: 0.000458
+Train epoch: 158 [76800/152827 (50%)]	Loss: 0.000485
+Train epoch: 158 [102400/152827 (67%)]	Loss: 0.000616
+Train epoch: 158 [128000/152827 (84%)]	Loss: 0.000392
+ no improvement since epoch 155 (best val mse 0.000555) (143s)
+Train epoch: 159 [0/152827 (0%)]	Loss: 0.000571
+Train epoch: 159 [25600/152827 (17%)]	Loss: 0.000484
+Train epoch: 159 [51200/152827 (34%)]	Loss: 0.000542
+Train epoch: 159 [76800/152827 (50%)]	Loss: 0.000447
+Train epoch: 159 [102400/152827 (67%)]	Loss: 0.000368
+Train epoch: 159 [128000/152827 (84%)]	Loss: 0.000516
+ no improvement since epoch 155 (best val mse 0.000555) (145s)
+Train epoch: 160 [0/152827 (0%)]	Loss: 0.000539
+Train epoch: 160 [25600/152827 (17%)]	Loss: 0.000594
+Train epoch: 160 [51200/152827 (34%)]	Loss: 0.000449
+Train epoch: 160 [76800/152827 (50%)]	Loss: 0.000444
+Train epoch: 160 [102400/152827 (67%)]	Loss: 0.000434
+Train epoch: 160 [128000/152827 (84%)]	Loss: 0.000504
+ no improvement since epoch 155 (best val mse 0.000555) (149s)
+Train epoch: 161 [0/152827 (0%)]	Loss: 0.000397
+Train epoch: 161 [25600/152827 (17%)]	Loss: 0.000595
+Train epoch: 161 [51200/152827 (34%)]	Loss: 0.000496
+Train epoch: 161 [76800/152827 (50%)]	Loss: 0.000437
+Train epoch: 161 [102400/152827 (67%)]	Loss: 0.000391
+Train epoch: 161 [128000/152827 (84%)]	Loss: 0.000581
+ no improvement since epoch 155 (best val mse 0.000555) (147s)
+Train epoch: 162 [0/152827 (0%)]	Loss: 0.000470
+Train epoch: 162 [25600/152827 (17%)]	Loss: 0.000485
+Train epoch: 162 [51200/152827 (34%)]	Loss: 0.000449
+Train epoch: 162 [76800/152827 (50%)]	Loss: 0.000377
+Train epoch: 162 [102400/152827 (67%)]	Loss: 0.000399
+Train epoch: 162 [128000/152827 (84%)]	Loss: 0.000586
+ no improvement since epoch 155 (best val mse 0.000555) (146s)
+Train epoch: 163 [0/152827 (0%)]	Loss: 0.000474
+Train epoch: 163 [25600/152827 (17%)]	Loss: 0.000414
+Train epoch: 163 [51200/152827 (34%)]	Loss: 0.000522
+Train epoch: 163 [76800/152827 (50%)]	Loss: 0.000455
+Train epoch: 163 [102400/152827 (67%)]	Loss: 0.000548
+Train epoch: 163 [128000/152827 (84%)]	Loss: 0.000439
+ no improvement since epoch 155 (best val mse 0.000555) (145s)
+Train epoch: 164 [0/152827 (0%)]	Loss: 0.000609
+Train epoch: 164 [25600/152827 (17%)]	Loss: 0.000480
+Train epoch: 164 [51200/152827 (34%)]	Loss: 0.000505
+Train epoch: 164 [76800/152827 (50%)]	Loss: 0.000582
+Train epoch: 164 [102400/152827 (67%)]	Loss: 0.000507
+Train epoch: 164 [128000/152827 (84%)]	Loss: 0.000522
+ no improvement since epoch 155 (best val mse 0.000555) (140s)
+Train epoch: 165 [0/152827 (0%)]	Loss: 0.000509
+Train epoch: 165 [25600/152827 (17%)]	Loss: 0.000385
+Train epoch: 165 [51200/152827 (34%)]	Loss: 0.000581
+Train epoch: 165 [76800/152827 (50%)]	Loss: 0.000491
+Train epoch: 165 [102400/152827 (67%)]	Loss: 0.000448
+Train epoch: 165 [128000/152827 (84%)]	Loss: 0.000435
+ no improvement since epoch 155 (best val mse 0.000555) (142s)
+Train epoch: 166 [0/152827 (0%)]	Loss: 0.000539
+Train epoch: 166 [25600/152827 (17%)]	Loss: 0.000572
+Train epoch: 166 [51200/152827 (34%)]	Loss: 0.000514
+Train epoch: 166 [76800/152827 (50%)]	Loss: 0.000498
+Train epoch: 166 [102400/152827 (67%)]	Loss: 0.000496
+Train epoch: 166 [128000/152827 (84%)]	Loss: 0.000438
+ no improvement since epoch 155 (best val mse 0.000555) (147s)
+Train epoch: 167 [0/152827 (0%)]	Loss: 0.000496
+Train epoch: 167 [25600/152827 (17%)]	Loss: 0.000489
+Train epoch: 167 [51200/152827 (34%)]	Loss: 0.000556
+Train epoch: 167 [76800/152827 (50%)]	Loss: 0.000539
+Train epoch: 167 [102400/152827 (67%)]	Loss: 0.000385
+Train epoch: 167 [128000/152827 (84%)]	Loss: 0.000551
+ no improvement since epoch 155 (best val mse 0.000555) (180s)
+Train epoch: 168 [0/152827 (0%)]	Loss: 0.000674
+Train epoch: 168 [25600/152827 (17%)]	Loss: 0.000700
+Train epoch: 168 [51200/152827 (34%)]	Loss: 0.000361
+Train epoch: 168 [76800/152827 (50%)]	Loss: 0.000441
+Train epoch: 168 [102400/152827 (67%)]	Loss: 0.000581
+Train epoch: 168 [128000/152827 (84%)]	Loss: 0.000541
+ no improvement since epoch 155 (best val mse 0.000555) (200s)
+Train epoch: 169 [0/152827 (0%)]	Loss: 0.000392
+Train epoch: 169 [25600/152827 (17%)]	Loss: 0.000479
+Train epoch: 169 [51200/152827 (34%)]	Loss: 0.000342
+Train epoch: 169 [76800/152827 (50%)]	Loss: 0.000444
+Train epoch: 169 [102400/152827 (67%)]	Loss: 0.000470
+Train epoch: 169 [128000/152827 (84%)]	Loss: 0.000444
+ no improvement since epoch 155 (best val mse 0.000555) (163s)
+Train epoch: 170 [0/152827 (0%)]	Loss: 0.000479
+Train epoch: 170 [25600/152827 (17%)]	Loss: 0.000492
+Train epoch: 170 [51200/152827 (34%)]	Loss: 0.000541
+Train epoch: 170 [76800/152827 (50%)]	Loss: 0.000534
+Train epoch: 170 [102400/152827 (67%)]	Loss: 0.000379
+Train epoch: 170 [128000/152827 (84%)]	Loss: 0.000557
+ no improvement since epoch 155 (best val mse 0.000555) (143s)
+Train epoch: 171 [0/152827 (0%)]	Loss: 0.000520
+Train epoch: 171 [25600/152827 (17%)]	Loss: 0.000529
+Train epoch: 171 [51200/152827 (34%)]	Loss: 0.000639
+Train epoch: 171 [76800/152827 (50%)]	Loss: 0.000467
+Train epoch: 171 [102400/152827 (67%)]	Loss: 0.000482
+Train epoch: 171 [128000/152827 (84%)]	Loss: 0.000494
+ no improvement since epoch 155 (best val mse 0.000555) (145s)
+Train epoch: 172 [0/152827 (0%)]	Loss: 0.000463
+Train epoch: 172 [25600/152827 (17%)]	Loss: 0.000403
+Train epoch: 172 [51200/152827 (34%)]	Loss: 0.000576
+Train epoch: 172 [76800/152827 (50%)]	Loss: 0.000678
+Train epoch: 172 [102400/152827 (67%)]	Loss: 0.000596
+Train epoch: 172 [128000/152827 (84%)]	Loss: 0.000487
+ no improvement since epoch 155 (best val mse 0.000555) (147s)
+Train epoch: 173 [0/152827 (0%)]	Loss: 0.000512
+Train epoch: 173 [25600/152827 (17%)]	Loss: 0.000415
+Train epoch: 173 [51200/152827 (34%)]	Loss: 0.000390
+Train epoch: 173 [76800/152827 (50%)]	Loss: 0.000442
+Train epoch: 173 [102400/152827 (67%)]	Loss: 0.000359
+Train epoch: 173 [128000/152827 (84%)]	Loss: 0.000437
+ no improvement since epoch 155 (best val mse 0.000555) (145s)
+Train epoch: 174 [0/152827 (0%)]	Loss: 0.000473
+Train epoch: 174 [25600/152827 (17%)]	Loss: 0.000505
+Train epoch: 174 [51200/152827 (34%)]	Loss: 0.000425
+Train epoch: 174 [76800/152827 (50%)]	Loss: 0.000476
+Train epoch: 174 [102400/152827 (67%)]	Loss: 0.000474
+Train epoch: 174 [128000/152827 (84%)]	Loss: 0.000780
+ val mse improved at epoch 174: 0.000554 | [VAL] pearson 0.9361 | [TEST] rmse 0.0237 mse 0.000559 pearson 0.9338 spearman 0.9102 (143s)
+Train epoch: 175 [0/152827 (0%)]	Loss: 0.000461
+Train epoch: 175 [25600/152827 (17%)]	Loss: 0.000430
+Train epoch: 175 [51200/152827 (34%)]	Loss: 0.000496
+Train epoch: 175 [76800/152827 (50%)]	Loss: 0.000393
+Train epoch: 175 [102400/152827 (67%)]	Loss: 0.000586
+Train epoch: 175 [128000/152827 (84%)]	Loss: 0.000502
+ no improvement since epoch 174 (best val mse 0.000554) (161s)
+Train epoch: 176 [0/152827 (0%)]	Loss: 0.000504
+Train epoch: 176 [25600/152827 (17%)]	Loss: 0.000475
+Train epoch: 176 [51200/152827 (34%)]	Loss: 0.000451
+Train epoch: 176 [76800/152827 (50%)]	Loss: 0.000446
+Train epoch: 176 [102400/152827 (67%)]	Loss: 0.000468
+Train epoch: 176 [128000/152827 (84%)]	Loss: 0.000391
+ no improvement since epoch 174 (best val mse 0.000554) (164s)
+Train epoch: 177 [0/152827 (0%)]	Loss: 0.000404
+Train epoch: 177 [25600/152827 (17%)]	Loss: 0.000404
+Train epoch: 177 [51200/152827 (34%)]	Loss: 0.000563
+Train epoch: 177 [76800/152827 (50%)]	Loss: 0.000494
+Train epoch: 177 [102400/152827 (67%)]	Loss: 0.000642
+Train epoch: 177 [128000/152827 (84%)]	Loss: 0.000483
+ no improvement since epoch 174 (best val mse 0.000554) (164s)
+Train epoch: 178 [0/152827 (0%)]	Loss: 0.000468
+Train epoch: 178 [25600/152827 (17%)]	Loss: 0.000508
+Train epoch: 178 [51200/152827 (34%)]	Loss: 0.000347
+Train epoch: 178 [76800/152827 (50%)]	Loss: 0.000480
+Train epoch: 178 [102400/152827 (67%)]	Loss: 0.000453
+Train epoch: 178 [128000/152827 (84%)]	Loss: 0.000420
+ no improvement since epoch 174 (best val mse 0.000554) (150s)
+Train epoch: 179 [0/152827 (0%)]	Loss: 0.000411
+Train epoch: 179 [25600/152827 (17%)]	Loss: 0.000548
+Train epoch: 179 [51200/152827 (34%)]	Loss: 0.000496
+Train epoch: 179 [76800/152827 (50%)]	Loss: 0.000450
+Train epoch: 179 [102400/152827 (67%)]	Loss: 0.000442
+Train epoch: 179 [128000/152827 (84%)]	Loss: 0.000429
+ no improvement since epoch 174 (best val mse 0.000554) (161s)
+Train epoch: 180 [0/152827 (0%)]	Loss: 0.000666
+Train epoch: 180 [25600/152827 (17%)]	Loss: 0.000626
+Train epoch: 180 [51200/152827 (34%)]	Loss: 0.000528
+Train epoch: 180 [76800/152827 (50%)]	Loss: 0.000414
+Train epoch: 180 [102400/152827 (67%)]	Loss: 0.000415
+Train epoch: 180 [128000/152827 (84%)]	Loss: 0.000499
+ no improvement since epoch 174 (best val mse 0.000554) (149s)
+Train epoch: 181 [0/152827 (0%)]	Loss: 0.000512
+Train epoch: 181 [25600/152827 (17%)]	Loss: 0.000432
+Train epoch: 181 [51200/152827 (34%)]	Loss: 0.000448
+Train epoch: 181 [76800/152827 (50%)]	Loss: 0.000415
+Train epoch: 181 [102400/152827 (67%)]	Loss: 0.000578
+Train epoch: 181 [128000/152827 (84%)]	Loss: 0.000529
+ no improvement since epoch 174 (best val mse 0.000554) (145s)
+Train epoch: 182 [0/152827 (0%)]	Loss: 0.000442
+Train epoch: 182 [25600/152827 (17%)]	Loss: 0.000548
+Train epoch: 182 [51200/152827 (34%)]	Loss: 0.000612
+Train epoch: 182 [76800/152827 (50%)]	Loss: 0.000443
+Train epoch: 182 [102400/152827 (67%)]	Loss: 0.000471
+Train epoch: 182 [128000/152827 (84%)]	Loss: 0.000500
+ no improvement since epoch 174 (best val mse 0.000554) (103s)
+Train epoch: 183 [0/152827 (0%)]	Loss: 0.000475
+Train epoch: 183 [25600/152827 (17%)]	Loss: 0.000363
+Train epoch: 183 [51200/152827 (34%)]	Loss: 0.000459
+Train epoch: 183 [76800/152827 (50%)]	Loss: 0.000549
+Train epoch: 183 [102400/152827 (67%)]	Loss: 0.000636
+Train epoch: 183 [128000/152827 (84%)]	Loss: 0.000405
+ no improvement since epoch 174 (best val mse 0.000554) (99s)
+Train epoch: 184 [0/152827 (0%)]	Loss: 0.000502
+Train epoch: 184 [25600/152827 (17%)]	Loss: 0.000491
+Train epoch: 184 [51200/152827 (34%)]	Loss: 0.000520
+Train epoch: 184 [76800/152827 (50%)]	Loss: 0.000550
+Train epoch: 184 [102400/152827 (67%)]	Loss: 0.000685
+Train epoch: 184 [128000/152827 (84%)]	Loss: 0.000470
+ no improvement since epoch 174 (best val mse 0.000554) (97s)
+Train epoch: 185 [0/152827 (0%)]	Loss: 0.000480
+Train epoch: 185 [25600/152827 (17%)]	Loss: 0.000443
+Train epoch: 185 [51200/152827 (34%)]	Loss: 0.000408
+Train epoch: 185 [76800/152827 (50%)]	Loss: 0.000491
+Train epoch: 185 [102400/152827 (67%)]	Loss: 0.000477
+Train epoch: 185 [128000/152827 (84%)]	Loss: 0.000522
+ no improvement since epoch 174 (best val mse 0.000554) (119s)
+Train epoch: 186 [0/152827 (0%)]	Loss: 0.000610
+Train epoch: 186 [25600/152827 (17%)]	Loss: 0.000404
+Train epoch: 186 [51200/152827 (34%)]	Loss: 0.000472
+Train epoch: 186 [76800/152827 (50%)]	Loss: 0.000395
+Train epoch: 186 [102400/152827 (67%)]	Loss: 0.000531
+Train epoch: 186 [128000/152827 (84%)]	Loss: 0.000426
+ no improvement since epoch 174 (best val mse 0.000554) (159s)
+Train epoch: 187 [0/152827 (0%)]	Loss: 0.000397
+Train epoch: 187 [25600/152827 (17%)]	Loss: 0.000507
+Train epoch: 187 [51200/152827 (34%)]	Loss: 0.000542
+Train epoch: 187 [76800/152827 (50%)]	Loss: 0.000582
+Train epoch: 187 [102400/152827 (67%)]	Loss: 0.000459
+Train epoch: 187 [128000/152827 (84%)]	Loss: 0.000497
+ no improvement since epoch 174 (best val mse 0.000554) (154s)
+Train epoch: 188 [0/152827 (0%)]	Loss: 0.000431
+Train epoch: 188 [25600/152827 (17%)]	Loss: 0.000496
+Train epoch: 188 [51200/152827 (34%)]	Loss: 0.000549
+Train epoch: 188 [76800/152827 (50%)]	Loss: 0.000481
+Train epoch: 188 [102400/152827 (67%)]	Loss: 0.000545
+Train epoch: 188 [128000/152827 (84%)]	Loss: 0.000469
+ no improvement since epoch 174 (best val mse 0.000554) (146s)
+Train epoch: 189 [0/152827 (0%)]	Loss: 0.000416
+Train epoch: 189 [25600/152827 (17%)]	Loss: 0.000450
+Train epoch: 189 [51200/152827 (34%)]	Loss: 0.000450
+Train epoch: 189 [76800/152827 (50%)]	Loss: 0.000525
+Train epoch: 189 [102400/152827 (67%)]	Loss: 0.000453
+Train epoch: 189 [128000/152827 (84%)]	Loss: 0.000493
+ val mse improved at epoch 189: 0.000554 | [VAL] pearson 0.9363 | [TEST] rmse 0.0236 mse 0.000559 pearson 0.9341 spearman 0.9104 (153s)
+Train epoch: 190 [0/152827 (0%)]	Loss: 0.000413
+Train epoch: 190 [25600/152827 (17%)]	Loss: 0.000552
+Train epoch: 190 [51200/152827 (34%)]	Loss: 0.000610
+Train epoch: 190 [76800/152827 (50%)]	Loss: 0.000524
+Train epoch: 190 [102400/152827 (67%)]	Loss: 0.000491
+Train epoch: 190 [128000/152827 (84%)]	Loss: 0.000493
+ no improvement since epoch 189 (best val mse 0.000554) (143s)
+Train epoch: 191 [0/152827 (0%)]	Loss: 0.000448
+Train epoch: 191 [25600/152827 (17%)]	Loss: 0.000476
+Train epoch: 191 [51200/152827 (34%)]	Loss: 0.000391
+Train epoch: 191 [76800/152827 (50%)]	Loss: 0.000441
+Train epoch: 191 [102400/152827 (67%)]	Loss: 0.000453
+Train epoch: 191 [128000/152827 (84%)]	Loss: 0.000431
+ no improvement since epoch 189 (best val mse 0.000554) (136s)
+Train epoch: 192 [0/152827 (0%)]	Loss: 0.000455
+Train epoch: 192 [25600/152827 (17%)]	Loss: 0.000570
+Train epoch: 192 [51200/152827 (34%)]	Loss: 0.000463
+Train epoch: 192 [76800/152827 (50%)]	Loss: 0.000513
+Train epoch: 192 [102400/152827 (67%)]	Loss: 0.000498
+Train epoch: 192 [128000/152827 (84%)]	Loss: 0.000545
+ no improvement since epoch 189 (best val mse 0.000554) (152s)
+Train epoch: 193 [0/152827 (0%)]	Loss: 0.000312
+Train epoch: 193 [25600/152827 (17%)]	Loss: 0.000417
+Train epoch: 193 [51200/152827 (34%)]	Loss: 0.000446
+Train epoch: 193 [76800/152827 (50%)]	Loss: 0.000522
+Train epoch: 193 [102400/152827 (67%)]	Loss: 0.000519
+Train epoch: 193 [128000/152827 (84%)]	Loss: 0.000432
+ no improvement since epoch 189 (best val mse 0.000554) (157s)
+Train epoch: 194 [0/152827 (0%)]	Loss: 0.000423
+Train epoch: 194 [25600/152827 (17%)]	Loss: 0.000484
+Train epoch: 194 [51200/152827 (34%)]	Loss: 0.000526
+Train epoch: 194 [76800/152827 (50%)]	Loss: 0.000448
+Train epoch: 194 [102400/152827 (67%)]	Loss: 0.000390
+Train epoch: 194 [128000/152827 (84%)]	Loss: 0.000687
+ val mse improved at epoch 194: 0.000551 | [VAL] pearson 0.9364 | [TEST] rmse 0.0236 mse 0.000557 pearson 0.9342 spearman 0.9103 (157s)
+Train epoch: 195 [0/152827 (0%)]	Loss: 0.000528
+Train epoch: 195 [25600/152827 (17%)]	Loss: 0.000478
+Train epoch: 195 [51200/152827 (34%)]	Loss: 0.000535
+Train epoch: 195 [76800/152827 (50%)]	Loss: 0.000416
+Train epoch: 195 [102400/152827 (67%)]	Loss: 0.000403
+Train epoch: 195 [128000/152827 (84%)]	Loss: 0.000464
+ no improvement since epoch 194 (best val mse 0.000551) (157s)
+Train epoch: 196 [0/152827 (0%)]	Loss: 0.000555
+Train epoch: 196 [25600/152827 (17%)]	Loss: 0.000467
+Train epoch: 196 [51200/152827 (34%)]	Loss: 0.000409
+Train epoch: 196 [76800/152827 (50%)]	Loss: 0.000546
+Train epoch: 196 [102400/152827 (67%)]	Loss: 0.000579
+Train epoch: 196 [128000/152827 (84%)]	Loss: 0.000469
+ no improvement since epoch 194 (best val mse 0.000551) (157s)
+Train epoch: 197 [0/152827 (0%)]	Loss: 0.000427
+Train epoch: 197 [25600/152827 (17%)]	Loss: 0.000421
+Train epoch: 197 [51200/152827 (34%)]	Loss: 0.000489
+Train epoch: 197 [76800/152827 (50%)]	Loss: 0.000815
+Train epoch: 197 [102400/152827 (67%)]	Loss: 0.000494
+Train epoch: 197 [128000/152827 (84%)]	Loss: 0.000457
+ no improvement since epoch 194 (best val mse 0.000551) (157s)
+Train epoch: 198 [0/152827 (0%)]	Loss: 0.000526
+Train epoch: 198 [25600/152827 (17%)]	Loss: 0.000511
+Train epoch: 198 [51200/152827 (34%)]	Loss: 0.000647
+Train epoch: 198 [76800/152827 (50%)]	Loss: 0.000434
+Train epoch: 198 [102400/152827 (67%)]	Loss: 0.000669
+Train epoch: 198 [128000/152827 (84%)]	Loss: 0.000368
+ no improvement since epoch 194 (best val mse 0.000551) (157s)
+Train epoch: 199 [0/152827 (0%)]	Loss: 0.000453
+Train epoch: 199 [25600/152827 (17%)]	Loss: 0.000573
+Train epoch: 199 [51200/152827 (34%)]	Loss: 0.000437
+Train epoch: 199 [76800/152827 (50%)]	Loss: 0.000484
+Train epoch: 199 [102400/152827 (67%)]	Loss: 0.000497
+Train epoch: 199 [128000/152827 (84%)]	Loss: 0.000464
+ no improvement since epoch 194 (best val mse 0.000551) (158s)
+Train epoch: 200 [0/152827 (0%)]	Loss: 0.000438
+Train epoch: 200 [25600/152827 (17%)]	Loss: 0.000389
+Train epoch: 200 [51200/152827 (34%)]	Loss: 0.000352
+Train epoch: 200 [76800/152827 (50%)]	Loss: 0.000497
+Train epoch: 200 [102400/152827 (67%)]	Loss: 0.000477
+Train epoch: 200 [128000/152827 (84%)]	Loss: 0.000489
+ no improvement since epoch 194 (best val mse 0.000551) (158s)
+
+===== FINAL ge-mut-meth-prot_hierarchical (seed 42) best epoch 194 | [VAL] pearson 0.9364 | [TEST] rmse 0.0236 mse 0.000557 pearson 0.9342 spearman 0.9103

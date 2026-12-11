@@ -1,0 +1,1248 @@
+Data: GDSC4omics_drop_mix | missing=drop | split_seed=42 | train_seed=42
+Config: {
+  "missing": "drop",
+  "split": "mix",
+  "out_dir": "results/drop/mix/A2_gate/seed42",
+  "scenario": "A2_gate",
+  "train_batch": 128,
+  "val_batch": 128,
+  "test_batch": 128,
+  "lr": 0.0001,
+  "num_epoch": 200,
+  "log_interval": 200,
+  "num_workers": 0,
+  "cuda_name": "cuda:0",
+  "seed": 42,
+  "omics": "ge,mut,meth,prot",
+  "cell_fusion": "gate",
+  "ge_encoder": "cnn",
+  "mut_encoder": "cnn",
+  "meth_encoder": "cnn",
+  "no_frag": false,
+  "cell_gcn": false,
+  "lambda_ae": 0.1,
+  "omics_resolved": [
+    "ge",
+    "mut",
+    "meth",
+    "prot"
+  ],
+  "fusion_resolved": "gate",
+  "cell_gcn_resolved": false,
+  "run_tag": "ge-mut-meth-prot_gate",
+  "split_seed": 42,
+  "dataset": "GDSC4omics_drop",
+  "cell_features_path": "data/cell_features_4omics_drop.pt",
+  "started": "2026-11-27 21:29:54"
+}
+Pre-processed data found: data/processed/GDSC4omics_drop_train_mix.pt, loading ...
+Pre-processed data found: data/processed/GDSC4omics_drop_val_mix.pt, loading ...
+Pre-processed data found: data/processed/GDSC4omics_drop_test_mix.pt, loading ...
+Samples train/val/test: 118158/14770/14770
+Device: cuda:0
+=> cell features (764, 19063) | dims {'ge': 17737, 'mut': 735, 'meth': 377, 'prot': 214}
+=> Config: omics=('ge', 'mut', 'meth', 'prot'), cell_fusion=gate, encoders(ge/mut/meth)=cnn/cnn/cnn, use_frag=True
+Trainable params: 12,112,514
+Train epoch: 1 [0/118158 (0%)]	DRP_Loss: 0.024651  Recon: 0.000000
+Train epoch: 1 [25600/118158 (22%)]	DRP_Loss: 0.003933  Recon: 0.000000
+Train epoch: 1 [51200/118158 (43%)]	DRP_Loss: 0.003200  Recon: 0.000000
+Train epoch: 1 [76800/118158 (65%)]	DRP_Loss: 0.001899  Recon: 0.000000
+Train epoch: 1 [102400/118158 (87%)]	DRP_Loss: 0.002171  Recon: 0.000000
+ val mse improved at epoch 1: 0.001329 | [VAL] pearson 0.8440 | [TEST] rmse 0.0360 mse 0.001298 pearson 0.8422 spearman 0.8059 (101s)
+Train epoch: 2 [0/118158 (0%)]	DRP_Loss: 0.002205  Recon: 0.000000
+Train epoch: 2 [25600/118158 (22%)]	DRP_Loss: 0.001640  Recon: 0.000000
+Train epoch: 2 [51200/118158 (43%)]	DRP_Loss: 0.001457  Recon: 0.000000
+Train epoch: 2 [76800/118158 (65%)]	DRP_Loss: 0.001676  Recon: 0.000000
+Train epoch: 2 [102400/118158 (87%)]	DRP_Loss: 0.001407  Recon: 0.000000
+ val mse improved at epoch 2: 0.001179 | [VAL] pearson 0.8684 | [TEST] rmse 0.0340 mse 0.001157 pearson 0.8653 spearman 0.8361 (79s)
+Train epoch: 3 [0/118158 (0%)]	DRP_Loss: 0.001799  Recon: 0.000000
+Train epoch: 3 [25600/118158 (22%)]	DRP_Loss: 0.001406  Recon: 0.000000
+Train epoch: 3 [51200/118158 (43%)]	DRP_Loss: 0.001244  Recon: 0.000000
+Train epoch: 3 [76800/118158 (65%)]	DRP_Loss: 0.001397  Recon: 0.000000
+Train epoch: 3 [102400/118158 (87%)]	DRP_Loss: 0.001678  Recon: 0.000000
+ val mse improved at epoch 3: 0.001106 | [VAL] pearson 0.8686 | [TEST] rmse 0.0330 mse 0.001089 pearson 0.8656 spearman 0.8380 (79s)
+Train epoch: 4 [0/118158 (0%)]	DRP_Loss: 0.001147  Recon: 0.000000
+Train epoch: 4 [25600/118158 (22%)]	DRP_Loss: 0.000903  Recon: 0.000000
+Train epoch: 4 [51200/118158 (43%)]	DRP_Loss: 0.001173  Recon: 0.000000
+Train epoch: 4 [76800/118158 (65%)]	DRP_Loss: 0.000997  Recon: 0.000000
+Train epoch: 4 [102400/118158 (87%)]	DRP_Loss: 0.001359  Recon: 0.000000
+ val mse improved at epoch 4: 0.001102 | [VAL] pearson 0.8744 | [TEST] rmse 0.0328 mse 0.001074 pearson 0.8723 spearman 0.8432 (79s)
+Train epoch: 5 [0/118158 (0%)]	DRP_Loss: 0.001377  Recon: 0.000000
+Train epoch: 5 [25600/118158 (22%)]	DRP_Loss: 0.001061  Recon: 0.000000
+Train epoch: 5 [51200/118158 (43%)]	DRP_Loss: 0.001214  Recon: 0.000000
+Train epoch: 5 [76800/118158 (65%)]	DRP_Loss: 0.001428  Recon: 0.000000
+Train epoch: 5 [102400/118158 (87%)]	DRP_Loss: 0.001113  Recon: 0.000000
+ val mse improved at epoch 5: 0.001053 | [VAL] pearson 0.8792 | [TEST] rmse 0.0324 mse 0.001050 pearson 0.8760 spearman 0.8477 (80s)
+Train epoch: 6 [0/118158 (0%)]	DRP_Loss: 0.000806  Recon: 0.000000
+Train epoch: 6 [25600/118158 (22%)]	DRP_Loss: 0.001490  Recon: 0.000000
+Train epoch: 6 [51200/118158 (43%)]	DRP_Loss: 0.001334  Recon: 0.000000
+Train epoch: 6 [76800/118158 (65%)]	DRP_Loss: 0.001108  Recon: 0.000000
+Train epoch: 6 [102400/118158 (87%)]	DRP_Loss: 0.001131  Recon: 0.000000
+ val mse improved at epoch 6: 0.001029 | [VAL] pearson 0.8790 | [TEST] rmse 0.0318 mse 0.001008 pearson 0.8769 spearman 0.8494 (80s)
+Train epoch: 7 [0/118158 (0%)]	DRP_Loss: 0.001340  Recon: 0.000000
+Train epoch: 7 [25600/118158 (22%)]	DRP_Loss: 0.001307  Recon: 0.000000
+Train epoch: 7 [51200/118158 (43%)]	DRP_Loss: 0.001368  Recon: 0.000000
+Train epoch: 7 [76800/118158 (65%)]	DRP_Loss: 0.001697  Recon: 0.000000
+Train epoch: 7 [102400/118158 (87%)]	DRP_Loss: 0.001006  Recon: 0.000000
+ no improvement since epoch 6 (best val mse 0.001029) (79s)
+Train epoch: 8 [0/118158 (0%)]	DRP_Loss: 0.001124  Recon: 0.000000
+Train epoch: 8 [25600/118158 (22%)]	DRP_Loss: 0.001362  Recon: 0.000000
+Train epoch: 8 [51200/118158 (43%)]	DRP_Loss: 0.001264  Recon: 0.000000
+Train epoch: 8 [76800/118158 (65%)]	DRP_Loss: 0.001463  Recon: 0.000000
+Train epoch: 8 [102400/118158 (87%)]	DRP_Loss: 0.001284  Recon: 0.000000
+ val mse improved at epoch 8: 0.001027 | [VAL] pearson 0.8810 | [TEST] rmse 0.0319 mse 0.001021 pearson 0.8775 spearman 0.8498 (79s)
+Train epoch: 9 [0/118158 (0%)]	DRP_Loss: 0.001179  Recon: 0.000000
+Train epoch: 9 [25600/118158 (22%)]	DRP_Loss: 0.001055  Recon: 0.000000
+Train epoch: 9 [51200/118158 (43%)]	DRP_Loss: 0.001396  Recon: 0.000000
+Train epoch: 9 [76800/118158 (65%)]	DRP_Loss: 0.001421  Recon: 0.000000
+Train epoch: 9 [102400/118158 (87%)]	DRP_Loss: 0.001461  Recon: 0.000000
+ no improvement since epoch 8 (best val mse 0.001027) (78s)
+Train epoch: 10 [0/118158 (0%)]	DRP_Loss: 0.001355  Recon: 0.000000
+Train epoch: 10 [25600/118158 (22%)]	DRP_Loss: 0.001413  Recon: 0.000000
+Train epoch: 10 [51200/118158 (43%)]	DRP_Loss: 0.001193  Recon: 0.000000
+Train epoch: 10 [76800/118158 (65%)]	DRP_Loss: 0.001080  Recon: 0.000000
+Train epoch: 10 [102400/118158 (87%)]	DRP_Loss: 0.001103  Recon: 0.000000
+ val mse improved at epoch 10: 0.000965 | [VAL] pearson 0.8861 | [TEST] rmse 0.0310 mse 0.000960 pearson 0.8827 spearman 0.8541 (80s)
+Train epoch: 11 [0/118158 (0%)]	DRP_Loss: 0.001391  Recon: 0.000000
+Train epoch: 11 [25600/118158 (22%)]	DRP_Loss: 0.001051  Recon: 0.000000
+Train epoch: 11 [51200/118158 (43%)]	DRP_Loss: 0.000860  Recon: 0.000000
+Train epoch: 11 [76800/118158 (65%)]	DRP_Loss: 0.000961  Recon: 0.000000
+Train epoch: 11 [102400/118158 (87%)]	DRP_Loss: 0.001070  Recon: 0.000000
+ no improvement since epoch 10 (best val mse 0.000965) (79s)
+Train epoch: 12 [0/118158 (0%)]	DRP_Loss: 0.001009  Recon: 0.000000
+Train epoch: 12 [25600/118158 (22%)]	DRP_Loss: 0.001442  Recon: 0.000000
+Train epoch: 12 [51200/118158 (43%)]	DRP_Loss: 0.001215  Recon: 0.000000
+Train epoch: 12 [76800/118158 (65%)]	DRP_Loss: 0.001187  Recon: 0.000000
+Train epoch: 12 [102400/118158 (87%)]	DRP_Loss: 0.001065  Recon: 0.000000
+ val mse improved at epoch 12: 0.000946 | [VAL] pearson 0.8905 | [TEST] rmse 0.0307 mse 0.000940 pearson 0.8866 spearman 0.8587 (79s)
+Train epoch: 13 [0/118158 (0%)]	DRP_Loss: 0.000944  Recon: 0.000000
+Train epoch: 13 [25600/118158 (22%)]	DRP_Loss: 0.000971  Recon: 0.000000
+Train epoch: 13 [51200/118158 (43%)]	DRP_Loss: 0.000956  Recon: 0.000000
+Train epoch: 13 [76800/118158 (65%)]	DRP_Loss: 0.001002  Recon: 0.000000
+Train epoch: 13 [102400/118158 (87%)]	DRP_Loss: 0.000972  Recon: 0.000000
+ no improvement since epoch 12 (best val mse 0.000946) (79s)
+Train epoch: 14 [0/118158 (0%)]	DRP_Loss: 0.001347  Recon: 0.000000
+Train epoch: 14 [25600/118158 (22%)]	DRP_Loss: 0.000978  Recon: 0.000000
+Train epoch: 14 [51200/118158 (43%)]	DRP_Loss: 0.001183  Recon: 0.000000
+Train epoch: 14 [76800/118158 (65%)]	DRP_Loss: 0.001067  Recon: 0.000000
+Train epoch: 14 [102400/118158 (87%)]	DRP_Loss: 0.001085  Recon: 0.000000
+ no improvement since epoch 12 (best val mse 0.000946) (80s)
+Train epoch: 15 [0/118158 (0%)]	DRP_Loss: 0.000983  Recon: 0.000000
+Train epoch: 15 [25600/118158 (22%)]	DRP_Loss: 0.001337  Recon: 0.000000
+Train epoch: 15 [51200/118158 (43%)]	DRP_Loss: 0.001321  Recon: 0.000000
+Train epoch: 15 [76800/118158 (65%)]	DRP_Loss: 0.001137  Recon: 0.000000
+Train epoch: 15 [102400/118158 (87%)]	DRP_Loss: 0.000876  Recon: 0.000000
+ no improvement since epoch 12 (best val mse 0.000946) (79s)
+Train epoch: 16 [0/118158 (0%)]	DRP_Loss: 0.000933  Recon: 0.000000
+Train epoch: 16 [25600/118158 (22%)]	DRP_Loss: 0.000883  Recon: 0.000000
+Train epoch: 16 [51200/118158 (43%)]	DRP_Loss: 0.000900  Recon: 0.000000
+Train epoch: 16 [76800/118158 (65%)]	DRP_Loss: 0.001039  Recon: 0.000000
+Train epoch: 16 [102400/118158 (87%)]	DRP_Loss: 0.001409  Recon: 0.000000
+ no improvement since epoch 12 (best val mse 0.000946) (79s)
+Train epoch: 17 [0/118158 (0%)]	DRP_Loss: 0.001170  Recon: 0.000000
+Train epoch: 17 [25600/118158 (22%)]	DRP_Loss: 0.000931  Recon: 0.000000
+Train epoch: 17 [51200/118158 (43%)]	DRP_Loss: 0.000861  Recon: 0.000000
+Train epoch: 17 [76800/118158 (65%)]	DRP_Loss: 0.000759  Recon: 0.000000
+Train epoch: 17 [102400/118158 (87%)]	DRP_Loss: 0.000976  Recon: 0.000000
+ no improvement since epoch 12 (best val mse 0.000946) (79s)
+Train epoch: 18 [0/118158 (0%)]	DRP_Loss: 0.000942  Recon: 0.000000
+Train epoch: 18 [25600/118158 (22%)]	DRP_Loss: 0.001097  Recon: 0.000000
+Train epoch: 18 [51200/118158 (43%)]	DRP_Loss: 0.000780  Recon: 0.000000
+Train epoch: 18 [76800/118158 (65%)]	DRP_Loss: 0.000932  Recon: 0.000000
+Train epoch: 18 [102400/118158 (87%)]	DRP_Loss: 0.000960  Recon: 0.000000
+ val mse improved at epoch 18: 0.000902 | [VAL] pearson 0.8974 | [TEST] rmse 0.0299 mse 0.000891 pearson 0.8948 spearman 0.8689 (79s)
+Train epoch: 19 [0/118158 (0%)]	DRP_Loss: 0.000871  Recon: 0.000000
+Train epoch: 19 [25600/118158 (22%)]	DRP_Loss: 0.000760  Recon: 0.000000
+Train epoch: 19 [51200/118158 (43%)]	DRP_Loss: 0.001233  Recon: 0.000000
+Train epoch: 19 [76800/118158 (65%)]	DRP_Loss: 0.001114  Recon: 0.000000
+Train epoch: 19 [102400/118158 (87%)]	DRP_Loss: 0.001106  Recon: 0.000000
+ no improvement since epoch 18 (best val mse 0.000902) (80s)
+Train epoch: 20 [0/118158 (0%)]	DRP_Loss: 0.000843  Recon: 0.000000
+Train epoch: 20 [25600/118158 (22%)]	DRP_Loss: 0.000891  Recon: 0.000000
+Train epoch: 20 [51200/118158 (43%)]	DRP_Loss: 0.001032  Recon: 0.000000
+Train epoch: 20 [76800/118158 (65%)]	DRP_Loss: 0.001100  Recon: 0.000000
+Train epoch: 20 [102400/118158 (87%)]	DRP_Loss: 0.001371  Recon: 0.000000
+ val mse improved at epoch 20: 0.000900 | [VAL] pearson 0.8991 | [TEST] rmse 0.0298 mse 0.000889 pearson 0.8966 spearman 0.8712 (79s)
+Train epoch: 21 [0/118158 (0%)]	DRP_Loss: 0.000934  Recon: 0.000000
+Train epoch: 21 [25600/118158 (22%)]	DRP_Loss: 0.000836  Recon: 0.000000
+Train epoch: 21 [51200/118158 (43%)]	DRP_Loss: 0.001216  Recon: 0.000000
+Train epoch: 21 [76800/118158 (65%)]	DRP_Loss: 0.000907  Recon: 0.000000
+Train epoch: 21 [102400/118158 (87%)]	DRP_Loss: 0.001157  Recon: 0.000000
+ no improvement since epoch 20 (best val mse 0.000900) (79s)
+Train epoch: 22 [0/118158 (0%)]	DRP_Loss: 0.001298  Recon: 0.000000
+Train epoch: 22 [25600/118158 (22%)]	DRP_Loss: 0.000853  Recon: 0.000000
+Train epoch: 22 [51200/118158 (43%)]	DRP_Loss: 0.001070  Recon: 0.000000
+Train epoch: 22 [76800/118158 (65%)]	DRP_Loss: 0.000765  Recon: 0.000000
+Train epoch: 22 [102400/118158 (87%)]	DRP_Loss: 0.000748  Recon: 0.000000
+ val mse improved at epoch 22: 0.000880 | [VAL] pearson 0.9008 | [TEST] rmse 0.0295 mse 0.000871 pearson 0.8982 spearman 0.8737 (79s)
+Train epoch: 23 [0/118158 (0%)]	DRP_Loss: 0.000912  Recon: 0.000000
+Train epoch: 23 [25600/118158 (22%)]	DRP_Loss: 0.001204  Recon: 0.000000
+Train epoch: 23 [51200/118158 (43%)]	DRP_Loss: 0.000971  Recon: 0.000000
+Train epoch: 23 [76800/118158 (65%)]	DRP_Loss: 0.000904  Recon: 0.000000
+Train epoch: 23 [102400/118158 (87%)]	DRP_Loss: 0.001026  Recon: 0.000000
+ val mse improved at epoch 23: 0.000845 | [VAL] pearson 0.9020 | [TEST] rmse 0.0289 mse 0.000834 pearson 0.8998 spearman 0.8756 (80s)
+Train epoch: 24 [0/118158 (0%)]	DRP_Loss: 0.000921  Recon: 0.000000
+Train epoch: 24 [25600/118158 (22%)]	DRP_Loss: 0.000890  Recon: 0.000000
+Train epoch: 24 [51200/118158 (43%)]	DRP_Loss: 0.001002  Recon: 0.000000
+Train epoch: 24 [76800/118158 (65%)]	DRP_Loss: 0.000916  Recon: 0.000000
+Train epoch: 24 [102400/118158 (87%)]	DRP_Loss: 0.001173  Recon: 0.000000
+ no improvement since epoch 23 (best val mse 0.000845) (79s)
+Train epoch: 25 [0/118158 (0%)]	DRP_Loss: 0.000927  Recon: 0.000000
+Train epoch: 25 [25600/118158 (22%)]	DRP_Loss: 0.000769  Recon: 0.000000
+Train epoch: 25 [51200/118158 (43%)]	DRP_Loss: 0.000980  Recon: 0.000000
+Train epoch: 25 [76800/118158 (65%)]	DRP_Loss: 0.001020  Recon: 0.000000
+Train epoch: 25 [102400/118158 (87%)]	DRP_Loss: 0.000834  Recon: 0.000000
+ val mse improved at epoch 25: 0.000835 | [VAL] pearson 0.9057 | [TEST] rmse 0.0288 mse 0.000830 pearson 0.9027 spearman 0.8776 (79s)
+Train epoch: 26 [0/118158 (0%)]	DRP_Loss: 0.001170  Recon: 0.000000
+Train epoch: 26 [25600/118158 (22%)]	DRP_Loss: 0.000639  Recon: 0.000000
+Train epoch: 26 [51200/118158 (43%)]	DRP_Loss: 0.001086  Recon: 0.000000
+Train epoch: 26 [76800/118158 (65%)]	DRP_Loss: 0.000953  Recon: 0.000000
+Train epoch: 26 [102400/118158 (87%)]	DRP_Loss: 0.000904  Recon: 0.000000
+ no improvement since epoch 25 (best val mse 0.000835) (79s)
+Train epoch: 27 [0/118158 (0%)]	DRP_Loss: 0.000992  Recon: 0.000000
+Train epoch: 27 [25600/118158 (22%)]	DRP_Loss: 0.000780  Recon: 0.000000
+Train epoch: 27 [51200/118158 (43%)]	DRP_Loss: 0.001054  Recon: 0.000000
+Train epoch: 27 [76800/118158 (65%)]	DRP_Loss: 0.001027  Recon: 0.000000
+Train epoch: 27 [102400/118158 (87%)]	DRP_Loss: 0.000869  Recon: 0.000000
+ no improvement since epoch 25 (best val mse 0.000835) (79s)
+Train epoch: 28 [0/118158 (0%)]	DRP_Loss: 0.000767  Recon: 0.000000
+Train epoch: 28 [25600/118158 (22%)]	DRP_Loss: 0.000887  Recon: 0.000000
+Train epoch: 28 [51200/118158 (43%)]	DRP_Loss: 0.000825  Recon: 0.000000
+Train epoch: 28 [76800/118158 (65%)]	DRP_Loss: 0.000805  Recon: 0.000000
+Train epoch: 28 [102400/118158 (87%)]	DRP_Loss: 0.000724  Recon: 0.000000
+ no improvement since epoch 25 (best val mse 0.000835) (80s)
+Train epoch: 29 [0/118158 (0%)]	DRP_Loss: 0.000817  Recon: 0.000000
+Train epoch: 29 [25600/118158 (22%)]	DRP_Loss: 0.000770  Recon: 0.000000
+Train epoch: 29 [51200/118158 (43%)]	DRP_Loss: 0.001106  Recon: 0.000000
+Train epoch: 29 [76800/118158 (65%)]	DRP_Loss: 0.000746  Recon: 0.000000
+Train epoch: 29 [102400/118158 (87%)]	DRP_Loss: 0.000642  Recon: 0.000000
+ no improvement since epoch 25 (best val mse 0.000835) (79s)
+Train epoch: 30 [0/118158 (0%)]	DRP_Loss: 0.000687  Recon: 0.000000
+Train epoch: 30 [25600/118158 (22%)]	DRP_Loss: 0.000922  Recon: 0.000000
+Train epoch: 30 [51200/118158 (43%)]	DRP_Loss: 0.000855  Recon: 0.000000
+Train epoch: 30 [76800/118158 (65%)]	DRP_Loss: 0.000834  Recon: 0.000000
+Train epoch: 30 [102400/118158 (87%)]	DRP_Loss: 0.000863  Recon: 0.000000
+ val mse improved at epoch 30: 0.000827 | [VAL] pearson 0.9089 | [TEST] rmse 0.0286 mse 0.000821 pearson 0.9061 spearman 0.8810 (79s)
+Train epoch: 31 [0/118158 (0%)]	DRP_Loss: 0.000755  Recon: 0.000000
+Train epoch: 31 [25600/118158 (22%)]	DRP_Loss: 0.000911  Recon: 0.000000
+Train epoch: 31 [51200/118158 (43%)]	DRP_Loss: 0.001105  Recon: 0.000000
+Train epoch: 31 [76800/118158 (65%)]	DRP_Loss: 0.000718  Recon: 0.000000
+Train epoch: 31 [102400/118158 (87%)]	DRP_Loss: 0.001015  Recon: 0.000000
+ no improvement since epoch 30 (best val mse 0.000827) (79s)
+Train epoch: 32 [0/118158 (0%)]	DRP_Loss: 0.000919  Recon: 0.000000
+Train epoch: 32 [25600/118158 (22%)]	DRP_Loss: 0.000501  Recon: 0.000000
+Train epoch: 32 [51200/118158 (43%)]	DRP_Loss: 0.001009  Recon: 0.000000
+Train epoch: 32 [76800/118158 (65%)]	DRP_Loss: 0.000895  Recon: 0.000000
+Train epoch: 32 [102400/118158 (87%)]	DRP_Loss: 0.000873  Recon: 0.000000
+ no improvement since epoch 30 (best val mse 0.000827) (79s)
+Train epoch: 33 [0/118158 (0%)]	DRP_Loss: 0.001038  Recon: 0.000000
+Train epoch: 33 [25600/118158 (22%)]	DRP_Loss: 0.000951  Recon: 0.000000
+Train epoch: 33 [51200/118158 (43%)]	DRP_Loss: 0.001080  Recon: 0.000000
+Train epoch: 33 [76800/118158 (65%)]	DRP_Loss: 0.000826  Recon: 0.000000
+Train epoch: 33 [102400/118158 (87%)]	DRP_Loss: 0.000891  Recon: 0.000000
+ val mse improved at epoch 33: 0.000816 | [VAL] pearson 0.9104 | [TEST] rmse 0.0284 mse 0.000806 pearson 0.9083 spearman 0.8837 (78s)
+Train epoch: 34 [0/118158 (0%)]	DRP_Loss: 0.000695  Recon: 0.000000
+Train epoch: 34 [25600/118158 (22%)]	DRP_Loss: 0.000933  Recon: 0.000000
+Train epoch: 34 [51200/118158 (43%)]	DRP_Loss: 0.000848  Recon: 0.000000
+Train epoch: 34 [76800/118158 (65%)]	DRP_Loss: 0.000943  Recon: 0.000000
+Train epoch: 34 [102400/118158 (87%)]	DRP_Loss: 0.000717  Recon: 0.000000
+ val mse improved at epoch 34: 0.000807 | [VAL] pearson 0.9107 | [TEST] rmse 0.0282 mse 0.000795 pearson 0.9088 spearman 0.8844 (80s)
+Train epoch: 35 [0/118158 (0%)]	DRP_Loss: 0.000903  Recon: 0.000000
+Train epoch: 35 [25600/118158 (22%)]	DRP_Loss: 0.000999  Recon: 0.000000
+Train epoch: 35 [51200/118158 (43%)]	DRP_Loss: 0.000796  Recon: 0.000000
+Train epoch: 35 [76800/118158 (65%)]	DRP_Loss: 0.000781  Recon: 0.000000
+Train epoch: 35 [102400/118158 (87%)]	DRP_Loss: 0.001209  Recon: 0.000000
+ val mse improved at epoch 35: 0.000799 | [VAL] pearson 0.9104 | [TEST] rmse 0.0281 mse 0.000789 pearson 0.9080 spearman 0.8839 (79s)
+Train epoch: 36 [0/118158 (0%)]	DRP_Loss: 0.000689  Recon: 0.000000
+Train epoch: 36 [25600/118158 (22%)]	DRP_Loss: 0.000708  Recon: 0.000000
+Train epoch: 36 [51200/118158 (43%)]	DRP_Loss: 0.000919  Recon: 0.000000
+Train epoch: 36 [76800/118158 (65%)]	DRP_Loss: 0.000797  Recon: 0.000000
+Train epoch: 36 [102400/118158 (87%)]	DRP_Loss: 0.000646  Recon: 0.000000
+ no improvement since epoch 35 (best val mse 0.000799) (80s)
+Train epoch: 37 [0/118158 (0%)]	DRP_Loss: 0.000893  Recon: 0.000000
+Train epoch: 37 [25600/118158 (22%)]	DRP_Loss: 0.000866  Recon: 0.000000
+Train epoch: 37 [51200/118158 (43%)]	DRP_Loss: 0.001031  Recon: 0.000000
+Train epoch: 37 [76800/118158 (65%)]	DRP_Loss: 0.000805  Recon: 0.000000
+Train epoch: 37 [102400/118158 (87%)]	DRP_Loss: 0.000842  Recon: 0.000000
+ val mse improved at epoch 37: 0.000755 | [VAL] pearson 0.9135 | [TEST] rmse 0.0272 mse 0.000742 pearson 0.9122 spearman 0.8875 (80s)
+Train epoch: 38 [0/118158 (0%)]	DRP_Loss: 0.001098  Recon: 0.000000
+Train epoch: 38 [25600/118158 (22%)]	DRP_Loss: 0.000697  Recon: 0.000000
+Train epoch: 38 [51200/118158 (43%)]	DRP_Loss: 0.001186  Recon: 0.000000
+Train epoch: 38 [76800/118158 (65%)]	DRP_Loss: 0.000680  Recon: 0.000000
+Train epoch: 38 [102400/118158 (87%)]	DRP_Loss: 0.000923  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (80s)
+Train epoch: 39 [0/118158 (0%)]	DRP_Loss: 0.001028  Recon: 0.000000
+Train epoch: 39 [25600/118158 (22%)]	DRP_Loss: 0.000868  Recon: 0.000000
+Train epoch: 39 [51200/118158 (43%)]	DRP_Loss: 0.000785  Recon: 0.000000
+Train epoch: 39 [76800/118158 (65%)]	DRP_Loss: 0.000847  Recon: 0.000000
+Train epoch: 39 [102400/118158 (87%)]	DRP_Loss: 0.000555  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (79s)
+Train epoch: 40 [0/118158 (0%)]	DRP_Loss: 0.000818  Recon: 0.000000
+Train epoch: 40 [25600/118158 (22%)]	DRP_Loss: 0.000837  Recon: 0.000000
+Train epoch: 40 [51200/118158 (43%)]	DRP_Loss: 0.000727  Recon: 0.000000
+Train epoch: 40 [76800/118158 (65%)]	DRP_Loss: 0.000790  Recon: 0.000000
+Train epoch: 40 [102400/118158 (87%)]	DRP_Loss: 0.000821  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (79s)
+Train epoch: 41 [0/118158 (0%)]	DRP_Loss: 0.001095  Recon: 0.000000
+Train epoch: 41 [25600/118158 (22%)]	DRP_Loss: 0.000851  Recon: 0.000000
+Train epoch: 41 [51200/118158 (43%)]	DRP_Loss: 0.000737  Recon: 0.000000
+Train epoch: 41 [76800/118158 (65%)]	DRP_Loss: 0.000870  Recon: 0.000000
+Train epoch: 41 [102400/118158 (87%)]	DRP_Loss: 0.000812  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (79s)
+Train epoch: 42 [0/118158 (0%)]	DRP_Loss: 0.000600  Recon: 0.000000
+Train epoch: 42 [25600/118158 (22%)]	DRP_Loss: 0.000716  Recon: 0.000000
+Train epoch: 42 [51200/118158 (43%)]	DRP_Loss: 0.000904  Recon: 0.000000
+Train epoch: 42 [76800/118158 (65%)]	DRP_Loss: 0.000983  Recon: 0.000000
+Train epoch: 42 [102400/118158 (87%)]	DRP_Loss: 0.000557  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (81s)
+Train epoch: 43 [0/118158 (0%)]	DRP_Loss: 0.000770  Recon: 0.000000
+Train epoch: 43 [25600/118158 (22%)]	DRP_Loss: 0.001061  Recon: 0.000000
+Train epoch: 43 [51200/118158 (43%)]	DRP_Loss: 0.000698  Recon: 0.000000
+Train epoch: 43 [76800/118158 (65%)]	DRP_Loss: 0.001028  Recon: 0.000000
+Train epoch: 43 [102400/118158 (87%)]	DRP_Loss: 0.000711  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (83s)
+Train epoch: 44 [0/118158 (0%)]	DRP_Loss: 0.000675  Recon: 0.000000
+Train epoch: 44 [25600/118158 (22%)]	DRP_Loss: 0.000845  Recon: 0.000000
+Train epoch: 44 [51200/118158 (43%)]	DRP_Loss: 0.000742  Recon: 0.000000
+Train epoch: 44 [76800/118158 (65%)]	DRP_Loss: 0.000958  Recon: 0.000000
+Train epoch: 44 [102400/118158 (87%)]	DRP_Loss: 0.000760  Recon: 0.000000
+ no improvement since epoch 37 (best val mse 0.000755) (84s)
+Train epoch: 45 [0/118158 (0%)]	DRP_Loss: 0.000861  Recon: 0.000000
+Train epoch: 45 [25600/118158 (22%)]	DRP_Loss: 0.000907  Recon: 0.000000
+Train epoch: 45 [51200/118158 (43%)]	DRP_Loss: 0.000851  Recon: 0.000000
+Train epoch: 45 [76800/118158 (65%)]	DRP_Loss: 0.000879  Recon: 0.000000
+Train epoch: 45 [102400/118158 (87%)]	DRP_Loss: 0.000734  Recon: 0.000000
+ val mse improved at epoch 45: 0.000729 | [VAL] pearson 0.9184 | [TEST] rmse 0.0268 mse 0.000716 pearson 0.9170 spearman 0.8923 (83s)
+Train epoch: 46 [0/118158 (0%)]	DRP_Loss: 0.000872  Recon: 0.000000
+Train epoch: 46 [25600/118158 (22%)]	DRP_Loss: 0.000665  Recon: 0.000000
+Train epoch: 46 [51200/118158 (43%)]	DRP_Loss: 0.000643  Recon: 0.000000
+Train epoch: 46 [76800/118158 (65%)]	DRP_Loss: 0.000695  Recon: 0.000000
+Train epoch: 46 [102400/118158 (87%)]	DRP_Loss: 0.000645  Recon: 0.000000
+ no improvement since epoch 45 (best val mse 0.000729) (80s)
+Train epoch: 47 [0/118158 (0%)]	DRP_Loss: 0.001091  Recon: 0.000000
+Train epoch: 47 [25600/118158 (22%)]	DRP_Loss: 0.000746  Recon: 0.000000
+Train epoch: 47 [51200/118158 (43%)]	DRP_Loss: 0.000774  Recon: 0.000000
+Train epoch: 47 [76800/118158 (65%)]	DRP_Loss: 0.000975  Recon: 0.000000
+Train epoch: 47 [102400/118158 (87%)]	DRP_Loss: 0.000780  Recon: 0.000000
+ val mse improved at epoch 47: 0.000723 | [VAL] pearson 0.9190 | [TEST] rmse 0.0267 mse 0.000714 pearson 0.9169 spearman 0.8926 (80s)
+Train epoch: 48 [0/118158 (0%)]	DRP_Loss: 0.000947  Recon: 0.000000
+Train epoch: 48 [25600/118158 (22%)]	DRP_Loss: 0.000728  Recon: 0.000000
+Train epoch: 48 [51200/118158 (43%)]	DRP_Loss: 0.000790  Recon: 0.000000
+Train epoch: 48 [76800/118158 (65%)]	DRP_Loss: 0.000752  Recon: 0.000000
+Train epoch: 48 [102400/118158 (87%)]	DRP_Loss: 0.000765  Recon: 0.000000
+ no improvement since epoch 47 (best val mse 0.000723) (77s)
+Train epoch: 49 [0/118158 (0%)]	DRP_Loss: 0.000608  Recon: 0.000000
+Train epoch: 49 [25600/118158 (22%)]	DRP_Loss: 0.000709  Recon: 0.000000
+Train epoch: 49 [51200/118158 (43%)]	DRP_Loss: 0.000866  Recon: 0.000000
+Train epoch: 49 [76800/118158 (65%)]	DRP_Loss: 0.000911  Recon: 0.000000
+Train epoch: 49 [102400/118158 (87%)]	DRP_Loss: 0.000538  Recon: 0.000000
+ no improvement since epoch 47 (best val mse 0.000723) (80s)
+Train epoch: 50 [0/118158 (0%)]	DRP_Loss: 0.000719  Recon: 0.000000
+Train epoch: 50 [25600/118158 (22%)]	DRP_Loss: 0.000603  Recon: 0.000000
+Train epoch: 50 [51200/118158 (43%)]	DRP_Loss: 0.000595  Recon: 0.000000
+Train epoch: 50 [76800/118158 (65%)]	DRP_Loss: 0.001107  Recon: 0.000000
+Train epoch: 50 [102400/118158 (87%)]	DRP_Loss: 0.000812  Recon: 0.000000
+ no improvement since epoch 47 (best val mse 0.000723) (80s)
+Train epoch: 51 [0/118158 (0%)]	DRP_Loss: 0.000871  Recon: 0.000000
+Train epoch: 51 [25600/118158 (22%)]	DRP_Loss: 0.000660  Recon: 0.000000
+Train epoch: 51 [51200/118158 (43%)]	DRP_Loss: 0.000777  Recon: 0.000000
+Train epoch: 51 [76800/118158 (65%)]	DRP_Loss: 0.000833  Recon: 0.000000
+Train epoch: 51 [102400/118158 (87%)]	DRP_Loss: 0.000713  Recon: 0.000000
+ no improvement since epoch 47 (best val mse 0.000723) (80s)
+Train epoch: 52 [0/118158 (0%)]	DRP_Loss: 0.000861  Recon: 0.000000
+Train epoch: 52 [25600/118158 (22%)]	DRP_Loss: 0.000801  Recon: 0.000000
+Train epoch: 52 [51200/118158 (43%)]	DRP_Loss: 0.000721  Recon: 0.000000
+Train epoch: 52 [76800/118158 (65%)]	DRP_Loss: 0.000585  Recon: 0.000000
+Train epoch: 52 [102400/118158 (87%)]	DRP_Loss: 0.000623  Recon: 0.000000
+ no improvement since epoch 47 (best val mse 0.000723) (83s)
+Train epoch: 53 [0/118158 (0%)]	DRP_Loss: 0.000730  Recon: 0.000000
+Train epoch: 53 [25600/118158 (22%)]	DRP_Loss: 0.000881  Recon: 0.000000
+Train epoch: 53 [51200/118158 (43%)]	DRP_Loss: 0.000805  Recon: 0.000000
+Train epoch: 53 [76800/118158 (65%)]	DRP_Loss: 0.000815  Recon: 0.000000
+Train epoch: 53 [102400/118158 (87%)]	DRP_Loss: 0.000720  Recon: 0.000000
+ val mse improved at epoch 53: 0.000719 | [VAL] pearson 0.9222 | [TEST] rmse 0.0268 mse 0.000720 pearson 0.9188 spearman 0.8949 (82s)
+Train epoch: 54 [0/118158 (0%)]	DRP_Loss: 0.000679  Recon: 0.000000
+Train epoch: 54 [25600/118158 (22%)]	DRP_Loss: 0.000940  Recon: 0.000000
+Train epoch: 54 [51200/118158 (43%)]	DRP_Loss: 0.000725  Recon: 0.000000
+Train epoch: 54 [76800/118158 (65%)]	DRP_Loss: 0.000681  Recon: 0.000000
+Train epoch: 54 [102400/118158 (87%)]	DRP_Loss: 0.000712  Recon: 0.000000
+ no improvement since epoch 53 (best val mse 0.000719) (84s)
+Train epoch: 55 [0/118158 (0%)]	DRP_Loss: 0.000564  Recon: 0.000000
+Train epoch: 55 [25600/118158 (22%)]	DRP_Loss: 0.000560  Recon: 0.000000
+Train epoch: 55 [51200/118158 (43%)]	DRP_Loss: 0.000707  Recon: 0.000000
+Train epoch: 55 [76800/118158 (65%)]	DRP_Loss: 0.000731  Recon: 0.000000
+Train epoch: 55 [102400/118158 (87%)]	DRP_Loss: 0.000739  Recon: 0.000000
+ val mse improved at epoch 55: 0.000681 | [VAL] pearson 0.9231 | [TEST] rmse 0.0261 mse 0.000682 pearson 0.9197 spearman 0.8959 (84s)
+Train epoch: 56 [0/118158 (0%)]	DRP_Loss: 0.000859  Recon: 0.000000
+Train epoch: 56 [25600/118158 (22%)]	DRP_Loss: 0.000615  Recon: 0.000000
+Train epoch: 56 [51200/118158 (43%)]	DRP_Loss: 0.000628  Recon: 0.000000
+Train epoch: 56 [76800/118158 (65%)]	DRP_Loss: 0.000640  Recon: 0.000000
+Train epoch: 56 [102400/118158 (87%)]	DRP_Loss: 0.000707  Recon: 0.000000
+ no improvement since epoch 55 (best val mse 0.000681) (84s)
+Train epoch: 57 [0/118158 (0%)]	DRP_Loss: 0.000706  Recon: 0.000000
+Train epoch: 57 [25600/118158 (22%)]	DRP_Loss: 0.000835  Recon: 0.000000
+Train epoch: 57 [51200/118158 (43%)]	DRP_Loss: 0.000874  Recon: 0.000000
+Train epoch: 57 [76800/118158 (65%)]	DRP_Loss: 0.000660  Recon: 0.000000
+Train epoch: 57 [102400/118158 (87%)]	DRP_Loss: 0.000847  Recon: 0.000000
+ no improvement since epoch 55 (best val mse 0.000681) (84s)
+Train epoch: 58 [0/118158 (0%)]	DRP_Loss: 0.000842  Recon: 0.000000
+Train epoch: 58 [25600/118158 (22%)]	DRP_Loss: 0.000708  Recon: 0.000000
+Train epoch: 58 [51200/118158 (43%)]	DRP_Loss: 0.000822  Recon: 0.000000
+Train epoch: 58 [76800/118158 (65%)]	DRP_Loss: 0.000646  Recon: 0.000000
+Train epoch: 58 [102400/118158 (87%)]	DRP_Loss: 0.000792  Recon: 0.000000
+ no improvement since epoch 55 (best val mse 0.000681) (84s)
+Train epoch: 59 [0/118158 (0%)]	DRP_Loss: 0.000648  Recon: 0.000000
+Train epoch: 59 [25600/118158 (22%)]	DRP_Loss: 0.000735  Recon: 0.000000
+Train epoch: 59 [51200/118158 (43%)]	DRP_Loss: 0.000608  Recon: 0.000000
+Train epoch: 59 [76800/118158 (65%)]	DRP_Loss: 0.000798  Recon: 0.000000
+Train epoch: 59 [102400/118158 (87%)]	DRP_Loss: 0.000817  Recon: 0.000000
+ no improvement since epoch 55 (best val mse 0.000681) (81s)
+Train epoch: 60 [0/118158 (0%)]	DRP_Loss: 0.000694  Recon: 0.000000
+Train epoch: 60 [25600/118158 (22%)]	DRP_Loss: 0.000633  Recon: 0.000000
+Train epoch: 60 [51200/118158 (43%)]	DRP_Loss: 0.000561  Recon: 0.000000
+Train epoch: 60 [76800/118158 (65%)]	DRP_Loss: 0.000569  Recon: 0.000000
+Train epoch: 60 [102400/118158 (87%)]	DRP_Loss: 0.000745  Recon: 0.000000
+ no improvement since epoch 55 (best val mse 0.000681) (84s)
+Train epoch: 61 [0/118158 (0%)]	DRP_Loss: 0.000946  Recon: 0.000000
+Train epoch: 61 [25600/118158 (22%)]	DRP_Loss: 0.000514  Recon: 0.000000
+Train epoch: 61 [51200/118158 (43%)]	DRP_Loss: 0.000607  Recon: 0.000000
+Train epoch: 61 [76800/118158 (65%)]	DRP_Loss: 0.000529  Recon: 0.000000
+Train epoch: 61 [102400/118158 (87%)]	DRP_Loss: 0.000502  Recon: 0.000000
+ val mse improved at epoch 61: 0.000664 | [VAL] pearson 0.9252 | [TEST] rmse 0.0258 mse 0.000666 pearson 0.9221 spearman 0.8975 (83s)
+Train epoch: 62 [0/118158 (0%)]	DRP_Loss: 0.000612  Recon: 0.000000
+Train epoch: 62 [25600/118158 (22%)]	DRP_Loss: 0.000581  Recon: 0.000000
+Train epoch: 62 [51200/118158 (43%)]	DRP_Loss: 0.000592  Recon: 0.000000
+Train epoch: 62 [76800/118158 (65%)]	DRP_Loss: 0.000552  Recon: 0.000000
+Train epoch: 62 [102400/118158 (87%)]	DRP_Loss: 0.000734  Recon: 0.000000
+ no improvement since epoch 61 (best val mse 0.000664) (84s)
+Train epoch: 63 [0/118158 (0%)]	DRP_Loss: 0.000759  Recon: 0.000000
+Train epoch: 63 [25600/118158 (22%)]	DRP_Loss: 0.000681  Recon: 0.000000
+Train epoch: 63 [51200/118158 (43%)]	DRP_Loss: 0.000871  Recon: 0.000000
+Train epoch: 63 [76800/118158 (65%)]	DRP_Loss: 0.000657  Recon: 0.000000
+Train epoch: 63 [102400/118158 (87%)]	DRP_Loss: 0.000541  Recon: 0.000000
+ no improvement since epoch 61 (best val mse 0.000664) (84s)
+Train epoch: 64 [0/118158 (0%)]	DRP_Loss: 0.000607  Recon: 0.000000
+Train epoch: 64 [25600/118158 (22%)]	DRP_Loss: 0.000552  Recon: 0.000000
+Train epoch: 64 [51200/118158 (43%)]	DRP_Loss: 0.000643  Recon: 0.000000
+Train epoch: 64 [76800/118158 (65%)]	DRP_Loss: 0.000691  Recon: 0.000000
+Train epoch: 64 [102400/118158 (87%)]	DRP_Loss: 0.000645  Recon: 0.000000
+ no improvement since epoch 61 (best val mse 0.000664) (85s)
+Train epoch: 65 [0/118158 (0%)]	DRP_Loss: 0.000683  Recon: 0.000000
+Train epoch: 65 [25600/118158 (22%)]	DRP_Loss: 0.000637  Recon: 0.000000
+Train epoch: 65 [51200/118158 (43%)]	DRP_Loss: 0.000636  Recon: 0.000000
+Train epoch: 65 [76800/118158 (65%)]	DRP_Loss: 0.000834  Recon: 0.000000
+Train epoch: 65 [102400/118158 (87%)]	DRP_Loss: 0.000651  Recon: 0.000000
+ no improvement since epoch 61 (best val mse 0.000664) (83s)
+Train epoch: 66 [0/118158 (0%)]	DRP_Loss: 0.000550  Recon: 0.000000
+Train epoch: 66 [25600/118158 (22%)]	DRP_Loss: 0.000720  Recon: 0.000000
+Train epoch: 66 [51200/118158 (43%)]	DRP_Loss: 0.000682  Recon: 0.000000
+Train epoch: 66 [76800/118158 (65%)]	DRP_Loss: 0.000731  Recon: 0.000000
+Train epoch: 66 [102400/118158 (87%)]	DRP_Loss: 0.000797  Recon: 0.000000
+ no improvement since epoch 61 (best val mse 0.000664) (86s)
+Train epoch: 67 [0/118158 (0%)]	DRP_Loss: 0.000788  Recon: 0.000000
+Train epoch: 67 [25600/118158 (22%)]	DRP_Loss: 0.000510  Recon: 0.000000
+Train epoch: 67 [51200/118158 (43%)]	DRP_Loss: 0.000600  Recon: 0.000000
+Train epoch: 67 [76800/118158 (65%)]	DRP_Loss: 0.000928  Recon: 0.000000
+Train epoch: 67 [102400/118158 (87%)]	DRP_Loss: 0.000604  Recon: 0.000000
+ no improvement since epoch 61 (best val mse 0.000664) (85s)
+Train epoch: 68 [0/118158 (0%)]	DRP_Loss: 0.000854  Recon: 0.000000
+Train epoch: 68 [25600/118158 (22%)]	DRP_Loss: 0.000627  Recon: 0.000000
+Train epoch: 68 [51200/118158 (43%)]	DRP_Loss: 0.000767  Recon: 0.000000
+Train epoch: 68 [76800/118158 (65%)]	DRP_Loss: 0.000766  Recon: 0.000000
+Train epoch: 68 [102400/118158 (87%)]	DRP_Loss: 0.000653  Recon: 0.000000
+ val mse improved at epoch 68: 0.000659 | [VAL] pearson 0.9271 | [TEST] rmse 0.0257 mse 0.000659 pearson 0.9245 spearman 0.9004 (86s)
+Train epoch: 69 [0/118158 (0%)]	DRP_Loss: 0.000681  Recon: 0.000000
+Train epoch: 69 [25600/118158 (22%)]	DRP_Loss: 0.000595  Recon: 0.000000
+Train epoch: 69 [51200/118158 (43%)]	DRP_Loss: 0.000517  Recon: 0.000000
+Train epoch: 69 [76800/118158 (65%)]	DRP_Loss: 0.000667  Recon: 0.000000
+Train epoch: 69 [102400/118158 (87%)]	DRP_Loss: 0.000611  Recon: 0.000000
+ no improvement since epoch 68 (best val mse 0.000659) (80s)
+Train epoch: 70 [0/118158 (0%)]	DRP_Loss: 0.000786  Recon: 0.000000
+Train epoch: 70 [25600/118158 (22%)]	DRP_Loss: 0.000576  Recon: 0.000000
+Train epoch: 70 [51200/118158 (43%)]	DRP_Loss: 0.000593  Recon: 0.000000
+Train epoch: 70 [76800/118158 (65%)]	DRP_Loss: 0.000610  Recon: 0.000000
+Train epoch: 70 [102400/118158 (87%)]	DRP_Loss: 0.000729  Recon: 0.000000
+ val mse improved at epoch 70: 0.000648 | [VAL] pearson 0.9267 | [TEST] rmse 0.0254 mse 0.000644 pearson 0.9251 spearman 0.9007 (81s)
+Train epoch: 71 [0/118158 (0%)]	DRP_Loss: 0.000424  Recon: 0.000000
+Train epoch: 71 [25600/118158 (22%)]	DRP_Loss: 0.000530  Recon: 0.000000
+Train epoch: 71 [51200/118158 (43%)]	DRP_Loss: 0.000528  Recon: 0.000000
+Train epoch: 71 [76800/118158 (65%)]	DRP_Loss: 0.000634  Recon: 0.000000
+Train epoch: 71 [102400/118158 (87%)]	DRP_Loss: 0.000619  Recon: 0.000000
+ no improvement since epoch 70 (best val mse 0.000648) (79s)
+Train epoch: 72 [0/118158 (0%)]	DRP_Loss: 0.000514  Recon: 0.000000
+Train epoch: 72 [25600/118158 (22%)]	DRP_Loss: 0.000492  Recon: 0.000000
+Train epoch: 72 [51200/118158 (43%)]	DRP_Loss: 0.000642  Recon: 0.000000
+Train epoch: 72 [76800/118158 (65%)]	DRP_Loss: 0.000712  Recon: 0.000000
+Train epoch: 72 [102400/118158 (87%)]	DRP_Loss: 0.000568  Recon: 0.000000
+ no improvement since epoch 70 (best val mse 0.000648) (79s)
+Train epoch: 73 [0/118158 (0%)]	DRP_Loss: 0.000698  Recon: 0.000000
+Train epoch: 73 [25600/118158 (22%)]	DRP_Loss: 0.000655  Recon: 0.000000
+Train epoch: 73 [51200/118158 (43%)]	DRP_Loss: 0.000647  Recon: 0.000000
+Train epoch: 73 [76800/118158 (65%)]	DRP_Loss: 0.000586  Recon: 0.000000
+Train epoch: 73 [102400/118158 (87%)]	DRP_Loss: 0.000606  Recon: 0.000000
+ val mse improved at epoch 73: 0.000641 | [VAL] pearson 0.9278 | [TEST] rmse 0.0253 mse 0.000639 pearson 0.9254 spearman 0.9016 (79s)
+Train epoch: 74 [0/118158 (0%)]	DRP_Loss: 0.000705  Recon: 0.000000
+Train epoch: 74 [25600/118158 (22%)]	DRP_Loss: 0.000626  Recon: 0.000000
+Train epoch: 74 [51200/118158 (43%)]	DRP_Loss: 0.000608  Recon: 0.000000
+Train epoch: 74 [76800/118158 (65%)]	DRP_Loss: 0.000523  Recon: 0.000000
+Train epoch: 74 [102400/118158 (87%)]	DRP_Loss: 0.000600  Recon: 0.000000
+ no improvement since epoch 73 (best val mse 0.000641) (79s)
+Train epoch: 75 [0/118158 (0%)]	DRP_Loss: 0.000604  Recon: 0.000000
+Train epoch: 75 [25600/118158 (22%)]	DRP_Loss: 0.000658  Recon: 0.000000
+Train epoch: 75 [51200/118158 (43%)]	DRP_Loss: 0.000576  Recon: 0.000000
+Train epoch: 75 [76800/118158 (65%)]	DRP_Loss: 0.000647  Recon: 0.000000
+Train epoch: 75 [102400/118158 (87%)]	DRP_Loss: 0.000397  Recon: 0.000000
+ no improvement since epoch 73 (best val mse 0.000641) (79s)
+Train epoch: 76 [0/118158 (0%)]	DRP_Loss: 0.000622  Recon: 0.000000
+Train epoch: 76 [25600/118158 (22%)]	DRP_Loss: 0.000728  Recon: 0.000000
+Train epoch: 76 [51200/118158 (43%)]	DRP_Loss: 0.000607  Recon: 0.000000
+Train epoch: 76 [76800/118158 (65%)]	DRP_Loss: 0.000632  Recon: 0.000000
+Train epoch: 76 [102400/118158 (87%)]	DRP_Loss: 0.000502  Recon: 0.000000
+ no improvement since epoch 73 (best val mse 0.000641) (79s)
+Train epoch: 77 [0/118158 (0%)]	DRP_Loss: 0.000537  Recon: 0.000000
+Train epoch: 77 [25600/118158 (22%)]	DRP_Loss: 0.000627  Recon: 0.000000
+Train epoch: 77 [51200/118158 (43%)]	DRP_Loss: 0.000667  Recon: 0.000000
+Train epoch: 77 [76800/118158 (65%)]	DRP_Loss: 0.000497  Recon: 0.000000
+Train epoch: 77 [102400/118158 (87%)]	DRP_Loss: 0.000630  Recon: 0.000000
+ val mse improved at epoch 77: 0.000633 | [VAL] pearson 0.9282 | [TEST] rmse 0.0250 mse 0.000624 pearson 0.9266 spearman 0.9026 (79s)
+Train epoch: 78 [0/118158 (0%)]	DRP_Loss: 0.000483  Recon: 0.000000
+Train epoch: 78 [25600/118158 (22%)]	DRP_Loss: 0.000588  Recon: 0.000000
+Train epoch: 78 [51200/118158 (43%)]	DRP_Loss: 0.000688  Recon: 0.000000
+Train epoch: 78 [76800/118158 (65%)]	DRP_Loss: 0.000562  Recon: 0.000000
+Train epoch: 78 [102400/118158 (87%)]	DRP_Loss: 0.000642  Recon: 0.000000
+ no improvement since epoch 77 (best val mse 0.000633) (79s)
+Train epoch: 79 [0/118158 (0%)]	DRP_Loss: 0.000609  Recon: 0.000000
+Train epoch: 79 [25600/118158 (22%)]	DRP_Loss: 0.000719  Recon: 0.000000
+Train epoch: 79 [51200/118158 (43%)]	DRP_Loss: 0.000663  Recon: 0.000000
+Train epoch: 79 [76800/118158 (65%)]	DRP_Loss: 0.000644  Recon: 0.000000
+Train epoch: 79 [102400/118158 (87%)]	DRP_Loss: 0.000589  Recon: 0.000000
+ no improvement since epoch 77 (best val mse 0.000633) (80s)
+Train epoch: 80 [0/118158 (0%)]	DRP_Loss: 0.000706  Recon: 0.000000
+Train epoch: 80 [25600/118158 (22%)]	DRP_Loss: 0.000529  Recon: 0.000000
+Train epoch: 80 [51200/118158 (43%)]	DRP_Loss: 0.000567  Recon: 0.000000
+Train epoch: 80 [76800/118158 (65%)]	DRP_Loss: 0.000626  Recon: 0.000000
+Train epoch: 80 [102400/118158 (87%)]	DRP_Loss: 0.000677  Recon: 0.000000
+ no improvement since epoch 77 (best val mse 0.000633) (79s)
+Train epoch: 81 [0/118158 (0%)]	DRP_Loss: 0.000601  Recon: 0.000000
+Train epoch: 81 [25600/118158 (22%)]	DRP_Loss: 0.000406  Recon: 0.000000
+Train epoch: 81 [51200/118158 (43%)]	DRP_Loss: 0.000592  Recon: 0.000000
+Train epoch: 81 [76800/118158 (65%)]	DRP_Loss: 0.000720  Recon: 0.000000
+Train epoch: 81 [102400/118158 (87%)]	DRP_Loss: 0.000666  Recon: 0.000000
+ val mse improved at epoch 81: 0.000632 | [VAL] pearson 0.9294 | [TEST] rmse 0.0251 mse 0.000633 pearson 0.9266 spearman 0.9030 (79s)
+Train epoch: 82 [0/118158 (0%)]	DRP_Loss: 0.000538  Recon: 0.000000
+Train epoch: 82 [25600/118158 (22%)]	DRP_Loss: 0.000502  Recon: 0.000000
+Train epoch: 82 [51200/118158 (43%)]	DRP_Loss: 0.000681  Recon: 0.000000
+Train epoch: 82 [76800/118158 (65%)]	DRP_Loss: 0.000386  Recon: 0.000000
+Train epoch: 82 [102400/118158 (87%)]	DRP_Loss: 0.000649  Recon: 0.000000
+ val mse improved at epoch 82: 0.000629 | [VAL] pearson 0.9291 | [TEST] rmse 0.0249 mse 0.000622 pearson 0.9273 spearman 0.9033 (79s)
+Train epoch: 83 [0/118158 (0%)]	DRP_Loss: 0.000444  Recon: 0.000000
+Train epoch: 83 [25600/118158 (22%)]	DRP_Loss: 0.000635  Recon: 0.000000
+Train epoch: 83 [51200/118158 (43%)]	DRP_Loss: 0.000470  Recon: 0.000000
+Train epoch: 83 [76800/118158 (65%)]	DRP_Loss: 0.000465  Recon: 0.000000
+Train epoch: 83 [102400/118158 (87%)]	DRP_Loss: 0.000476  Recon: 0.000000
+ no improvement since epoch 82 (best val mse 0.000629) (79s)
+Train epoch: 84 [0/118158 (0%)]	DRP_Loss: 0.000601  Recon: 0.000000
+Train epoch: 84 [25600/118158 (22%)]	DRP_Loss: 0.000667  Recon: 0.000000
+Train epoch: 84 [51200/118158 (43%)]	DRP_Loss: 0.000593  Recon: 0.000000
+Train epoch: 84 [76800/118158 (65%)]	DRP_Loss: 0.000649  Recon: 0.000000
+Train epoch: 84 [102400/118158 (87%)]	DRP_Loss: 0.000774  Recon: 0.000000
+ no improvement since epoch 82 (best val mse 0.000629) (78s)
+Train epoch: 85 [0/118158 (0%)]	DRP_Loss: 0.000474  Recon: 0.000000
+Train epoch: 85 [25600/118158 (22%)]	DRP_Loss: 0.000820  Recon: 0.000000
+Train epoch: 85 [51200/118158 (43%)]	DRP_Loss: 0.000756  Recon: 0.000000
+Train epoch: 85 [76800/118158 (65%)]	DRP_Loss: 0.000537  Recon: 0.000000
+Train epoch: 85 [102400/118158 (87%)]	DRP_Loss: 0.000477  Recon: 0.000000
+ no improvement since epoch 82 (best val mse 0.000629) (80s)
+Train epoch: 86 [0/118158 (0%)]	DRP_Loss: 0.000611  Recon: 0.000000
+Train epoch: 86 [25600/118158 (22%)]	DRP_Loss: 0.000450  Recon: 0.000000
+Train epoch: 86 [51200/118158 (43%)]	DRP_Loss: 0.000482  Recon: 0.000000
+Train epoch: 86 [76800/118158 (65%)]	DRP_Loss: 0.000676  Recon: 0.000000
+Train epoch: 86 [102400/118158 (87%)]	DRP_Loss: 0.000533  Recon: 0.000000
+ no improvement since epoch 82 (best val mse 0.000629) (79s)
+Train epoch: 87 [0/118158 (0%)]	DRP_Loss: 0.000475  Recon: 0.000000
+Train epoch: 87 [25600/118158 (22%)]	DRP_Loss: 0.000602  Recon: 0.000000
+Train epoch: 87 [51200/118158 (43%)]	DRP_Loss: 0.000626  Recon: 0.000000
+Train epoch: 87 [76800/118158 (65%)]	DRP_Loss: 0.000636  Recon: 0.000000
+Train epoch: 87 [102400/118158 (87%)]	DRP_Loss: 0.000544  Recon: 0.000000
+ val mse improved at epoch 87: 0.000618 | [VAL] pearson 0.9304 | [TEST] rmse 0.0248 mse 0.000614 pearson 0.9285 spearman 0.9049 (79s)
+Train epoch: 88 [0/118158 (0%)]	DRP_Loss: 0.000430  Recon: 0.000000
+Train epoch: 88 [25600/118158 (22%)]	DRP_Loss: 0.000660  Recon: 0.000000
+Train epoch: 88 [51200/118158 (43%)]	DRP_Loss: 0.000559  Recon: 0.000000
+Train epoch: 88 [76800/118158 (65%)]	DRP_Loss: 0.000616  Recon: 0.000000
+Train epoch: 88 [102400/118158 (87%)]	DRP_Loss: 0.000697  Recon: 0.000000
+ no improvement since epoch 87 (best val mse 0.000618) (79s)
+Train epoch: 89 [0/118158 (0%)]	DRP_Loss: 0.000510  Recon: 0.000000
+Train epoch: 89 [25600/118158 (22%)]	DRP_Loss: 0.000663  Recon: 0.000000
+Train epoch: 89 [51200/118158 (43%)]	DRP_Loss: 0.000558  Recon: 0.000000
+Train epoch: 89 [76800/118158 (65%)]	DRP_Loss: 0.000715  Recon: 0.000000
+Train epoch: 89 [102400/118158 (87%)]	DRP_Loss: 0.000496  Recon: 0.000000
+ val mse improved at epoch 89: 0.000611 | [VAL] pearson 0.9301 | [TEST] rmse 0.0246 mse 0.000605 pearson 0.9284 spearman 0.9046 (81s)
+Train epoch: 90 [0/118158 (0%)]	DRP_Loss: 0.000592  Recon: 0.000000
+Train epoch: 90 [25600/118158 (22%)]	DRP_Loss: 0.000650  Recon: 0.000000
+Train epoch: 90 [51200/118158 (43%)]	DRP_Loss: 0.000571  Recon: 0.000000
+Train epoch: 90 [76800/118158 (65%)]	DRP_Loss: 0.000504  Recon: 0.000000
+Train epoch: 90 [102400/118158 (87%)]	DRP_Loss: 0.000531  Recon: 0.000000
+ val mse improved at epoch 90: 0.000609 | [VAL] pearson 0.9303 | [TEST] rmse 0.0245 mse 0.000601 pearson 0.9288 spearman 0.9051 (79s)
+Train epoch: 91 [0/118158 (0%)]	DRP_Loss: 0.000387  Recon: 0.000000
+Train epoch: 91 [25600/118158 (22%)]	DRP_Loss: 0.000790  Recon: 0.000000
+Train epoch: 91 [51200/118158 (43%)]	DRP_Loss: 0.000627  Recon: 0.000000
+Train epoch: 91 [76800/118158 (65%)]	DRP_Loss: 0.000632  Recon: 0.000000
+Train epoch: 91 [102400/118158 (87%)]	DRP_Loss: 0.000630  Recon: 0.000000
+ no improvement since epoch 90 (best val mse 0.000609) (79s)
+Train epoch: 92 [0/118158 (0%)]	DRP_Loss: 0.000478  Recon: 0.000000
+Train epoch: 92 [25600/118158 (22%)]	DRP_Loss: 0.000539  Recon: 0.000000
+Train epoch: 92 [51200/118158 (43%)]	DRP_Loss: 0.000627  Recon: 0.000000
+Train epoch: 92 [76800/118158 (65%)]	DRP_Loss: 0.000448  Recon: 0.000000
+Train epoch: 92 [102400/118158 (87%)]	DRP_Loss: 0.000599  Recon: 0.000000
+ no improvement since epoch 90 (best val mse 0.000609) (79s)
+Train epoch: 93 [0/118158 (0%)]	DRP_Loss: 0.000518  Recon: 0.000000
+Train epoch: 93 [25600/118158 (22%)]	DRP_Loss: 0.000623  Recon: 0.000000
+Train epoch: 93 [51200/118158 (43%)]	DRP_Loss: 0.000680  Recon: 0.000000
+Train epoch: 93 [76800/118158 (65%)]	DRP_Loss: 0.000396  Recon: 0.000000
+Train epoch: 93 [102400/118158 (87%)]	DRP_Loss: 0.000398  Recon: 0.000000
+ no improvement since epoch 90 (best val mse 0.000609) (79s)
+Train epoch: 94 [0/118158 (0%)]	DRP_Loss: 0.000481  Recon: 0.000000
+Train epoch: 94 [25600/118158 (22%)]	DRP_Loss: 0.000497  Recon: 0.000000
+Train epoch: 94 [51200/118158 (43%)]	DRP_Loss: 0.000549  Recon: 0.000000
+Train epoch: 94 [76800/118158 (65%)]	DRP_Loss: 0.000503  Recon: 0.000000
+Train epoch: 94 [102400/118158 (87%)]	DRP_Loss: 0.000419  Recon: 0.000000
+ val mse improved at epoch 94: 0.000602 | [VAL] pearson 0.9317 | [TEST] rmse 0.0245 mse 0.000601 pearson 0.9293 spearman 0.9055 (80s)
+Train epoch: 95 [0/118158 (0%)]	DRP_Loss: 0.000477  Recon: 0.000000
+Train epoch: 95 [25600/118158 (22%)]	DRP_Loss: 0.000524  Recon: 0.000000
+Train epoch: 95 [51200/118158 (43%)]	DRP_Loss: 0.000417  Recon: 0.000000
+Train epoch: 95 [76800/118158 (65%)]	DRP_Loss: 0.000596  Recon: 0.000000
+Train epoch: 95 [102400/118158 (87%)]	DRP_Loss: 0.000465  Recon: 0.000000
+ no improvement since epoch 94 (best val mse 0.000602) (79s)
+Train epoch: 96 [0/118158 (0%)]	DRP_Loss: 0.000562  Recon: 0.000000
+Train epoch: 96 [25600/118158 (22%)]	DRP_Loss: 0.000555  Recon: 0.000000
+Train epoch: 96 [51200/118158 (43%)]	DRP_Loss: 0.000470  Recon: 0.000000
+Train epoch: 96 [76800/118158 (65%)]	DRP_Loss: 0.000491  Recon: 0.000000
+Train epoch: 96 [102400/118158 (87%)]	DRP_Loss: 0.000489  Recon: 0.000000
+ no improvement since epoch 94 (best val mse 0.000602) (79s)
+Train epoch: 97 [0/118158 (0%)]	DRP_Loss: 0.000530  Recon: 0.000000
+Train epoch: 97 [25600/118158 (22%)]	DRP_Loss: 0.000428  Recon: 0.000000
+Train epoch: 97 [51200/118158 (43%)]	DRP_Loss: 0.000730  Recon: 0.000000
+Train epoch: 97 [76800/118158 (65%)]	DRP_Loss: 0.000687  Recon: 0.000000
+Train epoch: 97 [102400/118158 (87%)]	DRP_Loss: 0.000565  Recon: 0.000000
+ no improvement since epoch 94 (best val mse 0.000602) (79s)
+Train epoch: 98 [0/118158 (0%)]	DRP_Loss: 0.000434  Recon: 0.000000
+Train epoch: 98 [25600/118158 (22%)]	DRP_Loss: 0.000564  Recon: 0.000000
+Train epoch: 98 [51200/118158 (43%)]	DRP_Loss: 0.000500  Recon: 0.000000
+Train epoch: 98 [76800/118158 (65%)]	DRP_Loss: 0.000628  Recon: 0.000000
+Train epoch: 98 [102400/118158 (87%)]	DRP_Loss: 0.000542  Recon: 0.000000
+ no improvement since epoch 94 (best val mse 0.000602) (81s)
+Train epoch: 99 [0/118158 (0%)]	DRP_Loss: 0.000584  Recon: 0.000000
+Train epoch: 99 [25600/118158 (22%)]	DRP_Loss: 0.000470  Recon: 0.000000
+Train epoch: 99 [51200/118158 (43%)]	DRP_Loss: 0.000561  Recon: 0.000000
+Train epoch: 99 [76800/118158 (65%)]	DRP_Loss: 0.000605  Recon: 0.000000
+Train epoch: 99 [102400/118158 (87%)]	DRP_Loss: 0.000534  Recon: 0.000000
+ no improvement since epoch 94 (best val mse 0.000602) (80s)
+Train epoch: 100 [0/118158 (0%)]	DRP_Loss: 0.000572  Recon: 0.000000
+Train epoch: 100 [25600/118158 (22%)]	DRP_Loss: 0.000391  Recon: 0.000000
+Train epoch: 100 [51200/118158 (43%)]	DRP_Loss: 0.000435  Recon: 0.000000
+Train epoch: 100 [76800/118158 (65%)]	DRP_Loss: 0.000585  Recon: 0.000000
+Train epoch: 100 [102400/118158 (87%)]	DRP_Loss: 0.000628  Recon: 0.000000
+ no improvement since epoch 94 (best val mse 0.000602) (79s)
+Train epoch: 101 [0/118158 (0%)]	DRP_Loss: 0.000664  Recon: 0.000000
+Train epoch: 101 [25600/118158 (22%)]	DRP_Loss: 0.000566  Recon: 0.000000
+Train epoch: 101 [51200/118158 (43%)]	DRP_Loss: 0.000450  Recon: 0.000000
+Train epoch: 101 [76800/118158 (65%)]	DRP_Loss: 0.000480  Recon: 0.000000
+Train epoch: 101 [102400/118158 (87%)]	DRP_Loss: 0.000423  Recon: 0.000000
+ val mse improved at epoch 101: 0.000598 | [VAL] pearson 0.9315 | [TEST] rmse 0.0244 mse 0.000593 pearson 0.9299 spearman 0.9067 (79s)
+Train epoch: 102 [0/118158 (0%)]	DRP_Loss: 0.000476  Recon: 0.000000
+Train epoch: 102 [25600/118158 (22%)]	DRP_Loss: 0.000602  Recon: 0.000000
+Train epoch: 102 [51200/118158 (43%)]	DRP_Loss: 0.000439  Recon: 0.000000
+Train epoch: 102 [76800/118158 (65%)]	DRP_Loss: 0.000602  Recon: 0.000000
+Train epoch: 102 [102400/118158 (87%)]	DRP_Loss: 0.000559  Recon: 0.000000
+ no improvement since epoch 101 (best val mse 0.000598) (79s)
+Train epoch: 103 [0/118158 (0%)]	DRP_Loss: 0.000543  Recon: 0.000000
+Train epoch: 103 [25600/118158 (22%)]	DRP_Loss: 0.000444  Recon: 0.000000
+Train epoch: 103 [51200/118158 (43%)]	DRP_Loss: 0.000578  Recon: 0.000000
+Train epoch: 103 [76800/118158 (65%)]	DRP_Loss: 0.000548  Recon: 0.000000
+Train epoch: 103 [102400/118158 (87%)]	DRP_Loss: 0.000571  Recon: 0.000000
+ no improvement since epoch 101 (best val mse 0.000598) (77s)
+Train epoch: 104 [0/118158 (0%)]	DRP_Loss: 0.000500  Recon: 0.000000
+Train epoch: 104 [25600/118158 (22%)]	DRP_Loss: 0.000420  Recon: 0.000000
+Train epoch: 104 [51200/118158 (43%)]	DRP_Loss: 0.000434  Recon: 0.000000
+Train epoch: 104 [76800/118158 (65%)]	DRP_Loss: 0.000593  Recon: 0.000000
+Train epoch: 104 [102400/118158 (87%)]	DRP_Loss: 0.000577  Recon: 0.000000
+ val mse improved at epoch 104: 0.000598 | [VAL] pearson 0.9319 | [TEST] rmse 0.0243 mse 0.000590 pearson 0.9304 spearman 0.9072 (79s)
+Train epoch: 105 [0/118158 (0%)]	DRP_Loss: 0.000550  Recon: 0.000000
+Train epoch: 105 [25600/118158 (22%)]	DRP_Loss: 0.000694  Recon: 0.000000
+Train epoch: 105 [51200/118158 (43%)]	DRP_Loss: 0.000535  Recon: 0.000000
+Train epoch: 105 [76800/118158 (65%)]	DRP_Loss: 0.000365  Recon: 0.000000
+Train epoch: 105 [102400/118158 (87%)]	DRP_Loss: 0.000491  Recon: 0.000000
+ no improvement since epoch 104 (best val mse 0.000598) (78s)
+Train epoch: 106 [0/118158 (0%)]	DRP_Loss: 0.000474  Recon: 0.000000
+Train epoch: 106 [25600/118158 (22%)]	DRP_Loss: 0.000602  Recon: 0.000000
+Train epoch: 106 [51200/118158 (43%)]	DRP_Loss: 0.000463  Recon: 0.000000
+Train epoch: 106 [76800/118158 (65%)]	DRP_Loss: 0.000495  Recon: 0.000000
+Train epoch: 106 [102400/118158 (87%)]	DRP_Loss: 0.000483  Recon: 0.000000
+ no improvement since epoch 104 (best val mse 0.000598) (79s)
+Train epoch: 107 [0/118158 (0%)]	DRP_Loss: 0.000441  Recon: 0.000000
+Train epoch: 107 [25600/118158 (22%)]	DRP_Loss: 0.000582  Recon: 0.000000
+Train epoch: 107 [51200/118158 (43%)]	DRP_Loss: 0.000460  Recon: 0.000000
+Train epoch: 107 [76800/118158 (65%)]	DRP_Loss: 0.000540  Recon: 0.000000
+Train epoch: 107 [102400/118158 (87%)]	DRP_Loss: 0.000522  Recon: 0.000000
+ no improvement since epoch 104 (best val mse 0.000598) (82s)
+Train epoch: 108 [0/118158 (0%)]	DRP_Loss: 0.000578  Recon: 0.000000
+Train epoch: 108 [25600/118158 (22%)]	DRP_Loss: 0.000498  Recon: 0.000000
+Train epoch: 108 [51200/118158 (43%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 108 [76800/118158 (65%)]	DRP_Loss: 0.000501  Recon: 0.000000
+Train epoch: 108 [102400/118158 (87%)]	DRP_Loss: 0.000541  Recon: 0.000000
+ no improvement since epoch 104 (best val mse 0.000598) (79s)
+Train epoch: 109 [0/118158 (0%)]	DRP_Loss: 0.000438  Recon: 0.000000
+Train epoch: 109 [25600/118158 (22%)]	DRP_Loss: 0.000469  Recon: 0.000000
+Train epoch: 109 [51200/118158 (43%)]	DRP_Loss: 0.000415  Recon: 0.000000
+Train epoch: 109 [76800/118158 (65%)]	DRP_Loss: 0.000508  Recon: 0.000000
+Train epoch: 109 [102400/118158 (87%)]	DRP_Loss: 0.000470  Recon: 0.000000
+ no improvement since epoch 104 (best val mse 0.000598) (79s)
+Train epoch: 110 [0/118158 (0%)]	DRP_Loss: 0.000682  Recon: 0.000000
+Train epoch: 110 [25600/118158 (22%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 110 [51200/118158 (43%)]	DRP_Loss: 0.000399  Recon: 0.000000
+Train epoch: 110 [76800/118158 (65%)]	DRP_Loss: 0.000428  Recon: 0.000000
+Train epoch: 110 [102400/118158 (87%)]	DRP_Loss: 0.000535  Recon: 0.000000
+ no improvement since epoch 104 (best val mse 0.000598) (79s)
+Train epoch: 111 [0/118158 (0%)]	DRP_Loss: 0.000454  Recon: 0.000000
+Train epoch: 111 [25600/118158 (22%)]	DRP_Loss: 0.000520  Recon: 0.000000
+Train epoch: 111 [51200/118158 (43%)]	DRP_Loss: 0.000571  Recon: 0.000000
+Train epoch: 111 [76800/118158 (65%)]	DRP_Loss: 0.000436  Recon: 0.000000
+Train epoch: 111 [102400/118158 (87%)]	DRP_Loss: 0.000539  Recon: 0.000000
+ val mse improved at epoch 111: 0.000593 | [VAL] pearson 0.9318 | [TEST] rmse 0.0242 mse 0.000586 pearson 0.9303 spearman 0.9073 (79s)
+Train epoch: 112 [0/118158 (0%)]	DRP_Loss: 0.000508  Recon: 0.000000
+Train epoch: 112 [25600/118158 (22%)]	DRP_Loss: 0.000410  Recon: 0.000000
+Train epoch: 112 [51200/118158 (43%)]	DRP_Loss: 0.000424  Recon: 0.000000
+Train epoch: 112 [76800/118158 (65%)]	DRP_Loss: 0.000577  Recon: 0.000000
+Train epoch: 112 [102400/118158 (87%)]	DRP_Loss: 0.000541  Recon: 0.000000
+ no improvement since epoch 111 (best val mse 0.000593) (80s)
+Train epoch: 113 [0/118158 (0%)]	DRP_Loss: 0.000384  Recon: 0.000000
+Train epoch: 113 [25600/118158 (22%)]	DRP_Loss: 0.000381  Recon: 0.000000
+Train epoch: 113 [51200/118158 (43%)]	DRP_Loss: 0.000555  Recon: 0.000000
+Train epoch: 113 [76800/118158 (65%)]	DRP_Loss: 0.000565  Recon: 0.000000
+Train epoch: 113 [102400/118158 (87%)]	DRP_Loss: 0.000445  Recon: 0.000000
+ val mse improved at epoch 113: 0.000591 | [VAL] pearson 0.9325 | [TEST] rmse 0.0242 mse 0.000584 pearson 0.9311 spearman 0.9080 (79s)
+Train epoch: 114 [0/118158 (0%)]	DRP_Loss: 0.000518  Recon: 0.000000
+Train epoch: 114 [25600/118158 (22%)]	DRP_Loss: 0.000523  Recon: 0.000000
+Train epoch: 114 [51200/118158 (43%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 114 [76800/118158 (65%)]	DRP_Loss: 0.000533  Recon: 0.000000
+Train epoch: 114 [102400/118158 (87%)]	DRP_Loss: 0.000467  Recon: 0.000000
+ no improvement since epoch 113 (best val mse 0.000591) (80s)
+Train epoch: 115 [0/118158 (0%)]	DRP_Loss: 0.000529  Recon: 0.000000
+Train epoch: 115 [25600/118158 (22%)]	DRP_Loss: 0.000492  Recon: 0.000000
+Train epoch: 115 [51200/118158 (43%)]	DRP_Loss: 0.000478  Recon: 0.000000
+Train epoch: 115 [76800/118158 (65%)]	DRP_Loss: 0.000443  Recon: 0.000000
+Train epoch: 115 [102400/118158 (87%)]	DRP_Loss: 0.000500  Recon: 0.000000
+ no improvement since epoch 113 (best val mse 0.000591) (79s)
+Train epoch: 116 [0/118158 (0%)]	DRP_Loss: 0.000525  Recon: 0.000000
+Train epoch: 116 [25600/118158 (22%)]	DRP_Loss: 0.000524  Recon: 0.000000
+Train epoch: 116 [51200/118158 (43%)]	DRP_Loss: 0.000476  Recon: 0.000000
+Train epoch: 116 [76800/118158 (65%)]	DRP_Loss: 0.000543  Recon: 0.000000
+Train epoch: 116 [102400/118158 (87%)]	DRP_Loss: 0.000519  Recon: 0.000000
+ no improvement since epoch 113 (best val mse 0.000591) (81s)
+Train epoch: 117 [0/118158 (0%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 117 [25600/118158 (22%)]	DRP_Loss: 0.000464  Recon: 0.000000
+Train epoch: 117 [51200/118158 (43%)]	DRP_Loss: 0.000505  Recon: 0.000000
+Train epoch: 117 [76800/118158 (65%)]	DRP_Loss: 0.000408  Recon: 0.000000
+Train epoch: 117 [102400/118158 (87%)]	DRP_Loss: 0.000512  Recon: 0.000000
+ no improvement since epoch 113 (best val mse 0.000591) (80s)
+Train epoch: 118 [0/118158 (0%)]	DRP_Loss: 0.000452  Recon: 0.000000
+Train epoch: 118 [25600/118158 (22%)]	DRP_Loss: 0.000512  Recon: 0.000000
+Train epoch: 118 [51200/118158 (43%)]	DRP_Loss: 0.000433  Recon: 0.000000
+Train epoch: 118 [76800/118158 (65%)]	DRP_Loss: 0.000476  Recon: 0.000000
+Train epoch: 118 [102400/118158 (87%)]	DRP_Loss: 0.000494  Recon: 0.000000
+ no improvement since epoch 113 (best val mse 0.000591) (82s)
+Train epoch: 119 [0/118158 (0%)]	DRP_Loss: 0.000557  Recon: 0.000000
+Train epoch: 119 [25600/118158 (22%)]	DRP_Loss: 0.000542  Recon: 0.000000
+Train epoch: 119 [51200/118158 (43%)]	DRP_Loss: 0.000467  Recon: 0.000000
+Train epoch: 119 [76800/118158 (65%)]	DRP_Loss: 0.000547  Recon: 0.000000
+Train epoch: 119 [102400/118158 (87%)]	DRP_Loss: 0.000595  Recon: 0.000000
+ no improvement since epoch 113 (best val mse 0.000591) (83s)
+Train epoch: 120 [0/118158 (0%)]	DRP_Loss: 0.000470  Recon: 0.000000
+Train epoch: 120 [25600/118158 (22%)]	DRP_Loss: 0.000578  Recon: 0.000000
+Train epoch: 120 [51200/118158 (43%)]	DRP_Loss: 0.000494  Recon: 0.000000
+Train epoch: 120 [76800/118158 (65%)]	DRP_Loss: 0.000368  Recon: 0.000000
+Train epoch: 120 [102400/118158 (87%)]	DRP_Loss: 0.000550  Recon: 0.000000
+ val mse improved at epoch 120: 0.000587 | [VAL] pearson 0.9322 | [TEST] rmse 0.0241 mse 0.000580 pearson 0.9307 spearman 0.9082 (82s)
+Train epoch: 121 [0/118158 (0%)]	DRP_Loss: 0.000471  Recon: 0.000000
+Train epoch: 121 [25600/118158 (22%)]	DRP_Loss: 0.000506  Recon: 0.000000
+Train epoch: 121 [51200/118158 (43%)]	DRP_Loss: 0.000512  Recon: 0.000000
+Train epoch: 121 [76800/118158 (65%)]	DRP_Loss: 0.000506  Recon: 0.000000
+Train epoch: 121 [102400/118158 (87%)]	DRP_Loss: 0.000515  Recon: 0.000000
+ no improvement since epoch 120 (best val mse 0.000587) (83s)
+Train epoch: 122 [0/118158 (0%)]	DRP_Loss: 0.000389  Recon: 0.000000
+Train epoch: 122 [25600/118158 (22%)]	DRP_Loss: 0.000463  Recon: 0.000000
+Train epoch: 122 [51200/118158 (43%)]	DRP_Loss: 0.000532  Recon: 0.000000
+Train epoch: 122 [76800/118158 (65%)]	DRP_Loss: 0.000437  Recon: 0.000000
+Train epoch: 122 [102400/118158 (87%)]	DRP_Loss: 0.000479  Recon: 0.000000
+ no improvement since epoch 120 (best val mse 0.000587) (81s)
+Train epoch: 123 [0/118158 (0%)]	DRP_Loss: 0.000615  Recon: 0.000000
+Train epoch: 123 [25600/118158 (22%)]	DRP_Loss: 0.000546  Recon: 0.000000
+Train epoch: 123 [51200/118158 (43%)]	DRP_Loss: 0.000510  Recon: 0.000000
+Train epoch: 123 [76800/118158 (65%)]	DRP_Loss: 0.000416  Recon: 0.000000
+Train epoch: 123 [102400/118158 (87%)]	DRP_Loss: 0.000501  Recon: 0.000000
+ val mse improved at epoch 123: 0.000582 | [VAL] pearson 0.9331 | [TEST] rmse 0.0240 mse 0.000576 pearson 0.9315 spearman 0.9082 (74s)
+Train epoch: 124 [0/118158 (0%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 124 [25600/118158 (22%)]	DRP_Loss: 0.000387  Recon: 0.000000
+Train epoch: 124 [51200/118158 (43%)]	DRP_Loss: 0.000502  Recon: 0.000000
+Train epoch: 124 [76800/118158 (65%)]	DRP_Loss: 0.000413  Recon: 0.000000
+Train epoch: 124 [102400/118158 (87%)]	DRP_Loss: 0.000432  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (72s)
+Train epoch: 125 [0/118158 (0%)]	DRP_Loss: 0.000441  Recon: 0.000000
+Train epoch: 125 [25600/118158 (22%)]	DRP_Loss: 0.000501  Recon: 0.000000
+Train epoch: 125 [51200/118158 (43%)]	DRP_Loss: 0.000467  Recon: 0.000000
+Train epoch: 125 [76800/118158 (65%)]	DRP_Loss: 0.000474  Recon: 0.000000
+Train epoch: 125 [102400/118158 (87%)]	DRP_Loss: 0.000393  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (72s)
+Train epoch: 126 [0/118158 (0%)]	DRP_Loss: 0.000432  Recon: 0.000000
+Train epoch: 126 [25600/118158 (22%)]	DRP_Loss: 0.000379  Recon: 0.000000
+Train epoch: 126 [51200/118158 (43%)]	DRP_Loss: 0.000420  Recon: 0.000000
+Train epoch: 126 [76800/118158 (65%)]	DRP_Loss: 0.000583  Recon: 0.000000
+Train epoch: 126 [102400/118158 (87%)]	DRP_Loss: 0.000443  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (73s)
+Train epoch: 127 [0/118158 (0%)]	DRP_Loss: 0.000437  Recon: 0.000000
+Train epoch: 127 [25600/118158 (22%)]	DRP_Loss: 0.000432  Recon: 0.000000
+Train epoch: 127 [51200/118158 (43%)]	DRP_Loss: 0.000449  Recon: 0.000000
+Train epoch: 127 [76800/118158 (65%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 127 [102400/118158 (87%)]	DRP_Loss: 0.000528  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (72s)
+Train epoch: 128 [0/118158 (0%)]	DRP_Loss: 0.000363  Recon: 0.000000
+Train epoch: 128 [25600/118158 (22%)]	DRP_Loss: 0.000410  Recon: 0.000000
+Train epoch: 128 [51200/118158 (43%)]	DRP_Loss: 0.000521  Recon: 0.000000
+Train epoch: 128 [76800/118158 (65%)]	DRP_Loss: 0.000356  Recon: 0.000000
+Train epoch: 128 [102400/118158 (87%)]	DRP_Loss: 0.000465  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (72s)
+Train epoch: 129 [0/118158 (0%)]	DRP_Loss: 0.000402  Recon: 0.000000
+Train epoch: 129 [25600/118158 (22%)]	DRP_Loss: 0.000308  Recon: 0.000000
+Train epoch: 129 [51200/118158 (43%)]	DRP_Loss: 0.000593  Recon: 0.000000
+Train epoch: 129 [76800/118158 (65%)]	DRP_Loss: 0.000522  Recon: 0.000000
+Train epoch: 129 [102400/118158 (87%)]	DRP_Loss: 0.000429  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (71s)
+Train epoch: 130 [0/118158 (0%)]	DRP_Loss: 0.000506  Recon: 0.000000
+Train epoch: 130 [25600/118158 (22%)]	DRP_Loss: 0.000515  Recon: 0.000000
+Train epoch: 130 [51200/118158 (43%)]	DRP_Loss: 0.000446  Recon: 0.000000
+Train epoch: 130 [76800/118158 (65%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 130 [102400/118158 (87%)]	DRP_Loss: 0.000518  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (71s)
+Train epoch: 131 [0/118158 (0%)]	DRP_Loss: 0.000623  Recon: 0.000000
+Train epoch: 131 [25600/118158 (22%)]	DRP_Loss: 0.000468  Recon: 0.000000
+Train epoch: 131 [51200/118158 (43%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 131 [76800/118158 (65%)]	DRP_Loss: 0.000651  Recon: 0.000000
+Train epoch: 131 [102400/118158 (87%)]	DRP_Loss: 0.000435  Recon: 0.000000
+ no improvement since epoch 123 (best val mse 0.000582) (71s)
+Train epoch: 132 [0/118158 (0%)]	DRP_Loss: 0.000456  Recon: 0.000000
+Train epoch: 132 [25600/118158 (22%)]	DRP_Loss: 0.000458  Recon: 0.000000
+Train epoch: 132 [51200/118158 (43%)]	DRP_Loss: 0.000523  Recon: 0.000000
+Train epoch: 132 [76800/118158 (65%)]	DRP_Loss: 0.000463  Recon: 0.000000
+Train epoch: 132 [102400/118158 (87%)]	DRP_Loss: 0.000475  Recon: 0.000000
+ val mse improved at epoch 132: 0.000581 | [VAL] pearson 0.9335 | [TEST] rmse 0.0240 mse 0.000577 pearson 0.9316 spearman 0.9081 (73s)
+Train epoch: 133 [0/118158 (0%)]	DRP_Loss: 0.000472  Recon: 0.000000
+Train epoch: 133 [25600/118158 (22%)]	DRP_Loss: 0.000424  Recon: 0.000000
+Train epoch: 133 [51200/118158 (43%)]	DRP_Loss: 0.000368  Recon: 0.000000
+Train epoch: 133 [76800/118158 (65%)]	DRP_Loss: 0.000449  Recon: 0.000000
+Train epoch: 133 [102400/118158 (87%)]	DRP_Loss: 0.000580  Recon: 0.000000
+ no improvement since epoch 132 (best val mse 0.000581) (77s)
+Train epoch: 134 [0/118158 (0%)]	DRP_Loss: 0.000530  Recon: 0.000000
+Train epoch: 134 [25600/118158 (22%)]	DRP_Loss: 0.000432  Recon: 0.000000
+Train epoch: 134 [51200/118158 (43%)]	DRP_Loss: 0.000328  Recon: 0.000000
+Train epoch: 134 [76800/118158 (65%)]	DRP_Loss: 0.000565  Recon: 0.000000
+Train epoch: 134 [102400/118158 (87%)]	DRP_Loss: 0.000509  Recon: 0.000000
+ no improvement since epoch 132 (best val mse 0.000581) (81s)
+Train epoch: 135 [0/118158 (0%)]	DRP_Loss: 0.000597  Recon: 0.000000
+Train epoch: 135 [25600/118158 (22%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 135 [51200/118158 (43%)]	DRP_Loss: 0.000488  Recon: 0.000000
+Train epoch: 135 [76800/118158 (65%)]	DRP_Loss: 0.000437  Recon: 0.000000
+Train epoch: 135 [102400/118158 (87%)]	DRP_Loss: 0.000358  Recon: 0.000000
+ no improvement since epoch 132 (best val mse 0.000581) (83s)
+Train epoch: 136 [0/118158 (0%)]	DRP_Loss: 0.000492  Recon: 0.000000
+Train epoch: 136 [25600/118158 (22%)]	DRP_Loss: 0.000459  Recon: 0.000000
+Train epoch: 136 [51200/118158 (43%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 136 [76800/118158 (65%)]	DRP_Loss: 0.000383  Recon: 0.000000
+Train epoch: 136 [102400/118158 (87%)]	DRP_Loss: 0.000419  Recon: 0.000000
+ no improvement since epoch 132 (best val mse 0.000581) (82s)
+Train epoch: 137 [0/118158 (0%)]	DRP_Loss: 0.000508  Recon: 0.000000
+Train epoch: 137 [25600/118158 (22%)]	DRP_Loss: 0.000450  Recon: 0.000000
+Train epoch: 137 [51200/118158 (43%)]	DRP_Loss: 0.000438  Recon: 0.000000
+Train epoch: 137 [76800/118158 (65%)]	DRP_Loss: 0.000440  Recon: 0.000000
+Train epoch: 137 [102400/118158 (87%)]	DRP_Loss: 0.000348  Recon: 0.000000
+ no improvement since epoch 132 (best val mse 0.000581) (81s)
+Train epoch: 138 [0/118158 (0%)]	DRP_Loss: 0.000370  Recon: 0.000000
+Train epoch: 138 [25600/118158 (22%)]	DRP_Loss: 0.000533  Recon: 0.000000
+Train epoch: 138 [51200/118158 (43%)]	DRP_Loss: 0.000502  Recon: 0.000000
+Train epoch: 138 [76800/118158 (65%)]	DRP_Loss: 0.000390  Recon: 0.000000
+Train epoch: 138 [102400/118158 (87%)]	DRP_Loss: 0.000374  Recon: 0.000000
+ val mse improved at epoch 138: 0.000579 | [VAL] pearson 0.9334 | [TEST] rmse 0.0240 mse 0.000574 pearson 0.9317 spearman 0.9077 (84s)
+Train epoch: 139 [0/118158 (0%)]	DRP_Loss: 0.000539  Recon: 0.000000
+Train epoch: 139 [25600/118158 (22%)]	DRP_Loss: 0.000332  Recon: 0.000000
+Train epoch: 139 [51200/118158 (43%)]	DRP_Loss: 0.000406  Recon: 0.000000
+Train epoch: 139 [76800/118158 (65%)]	DRP_Loss: 0.000583  Recon: 0.000000
+Train epoch: 139 [102400/118158 (87%)]	DRP_Loss: 0.000556  Recon: 0.000000
+ no improvement since epoch 138 (best val mse 0.000579) (81s)
+Train epoch: 140 [0/118158 (0%)]	DRP_Loss: 0.000432  Recon: 0.000000
+Train epoch: 140 [25600/118158 (22%)]	DRP_Loss: 0.000483  Recon: 0.000000
+Train epoch: 140 [51200/118158 (43%)]	DRP_Loss: 0.000620  Recon: 0.000000
+Train epoch: 140 [76800/118158 (65%)]	DRP_Loss: 0.000432  Recon: 0.000000
+Train epoch: 140 [102400/118158 (87%)]	DRP_Loss: 0.000373  Recon: 0.000000
+ val mse improved at epoch 140: 0.000579 | [VAL] pearson 0.9329 | [TEST] rmse 0.0239 mse 0.000571 pearson 0.9316 spearman 0.9082 (73s)
+Train epoch: 141 [0/118158 (0%)]	DRP_Loss: 0.000276  Recon: 0.000000
+Train epoch: 141 [25600/118158 (22%)]	DRP_Loss: 0.000477  Recon: 0.000000
+Train epoch: 141 [51200/118158 (43%)]	DRP_Loss: 0.000510  Recon: 0.000000
+Train epoch: 141 [76800/118158 (65%)]	DRP_Loss: 0.000411  Recon: 0.000000
+Train epoch: 141 [102400/118158 (87%)]	DRP_Loss: 0.000341  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (74s)
+Train epoch: 142 [0/118158 (0%)]	DRP_Loss: 0.000449  Recon: 0.000000
+Train epoch: 142 [25600/118158 (22%)]	DRP_Loss: 0.000429  Recon: 0.000000
+Train epoch: 142 [51200/118158 (43%)]	DRP_Loss: 0.000474  Recon: 0.000000
+Train epoch: 142 [76800/118158 (65%)]	DRP_Loss: 0.000458  Recon: 0.000000
+Train epoch: 142 [102400/118158 (87%)]	DRP_Loss: 0.000486  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (72s)
+Train epoch: 143 [0/118158 (0%)]	DRP_Loss: 0.000543  Recon: 0.000000
+Train epoch: 143 [25600/118158 (22%)]	DRP_Loss: 0.000391  Recon: 0.000000
+Train epoch: 143 [51200/118158 (43%)]	DRP_Loss: 0.000519  Recon: 0.000000
+Train epoch: 143 [76800/118158 (65%)]	DRP_Loss: 0.000337  Recon: 0.000000
+Train epoch: 143 [102400/118158 (87%)]	DRP_Loss: 0.000393  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (72s)
+Train epoch: 144 [0/118158 (0%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 144 [25600/118158 (22%)]	DRP_Loss: 0.000551  Recon: 0.000000
+Train epoch: 144 [51200/118158 (43%)]	DRP_Loss: 0.000482  Recon: 0.000000
+Train epoch: 144 [76800/118158 (65%)]	DRP_Loss: 0.000615  Recon: 0.000000
+Train epoch: 144 [102400/118158 (87%)]	DRP_Loss: 0.000391  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (73s)
+Train epoch: 145 [0/118158 (0%)]	DRP_Loss: 0.000548  Recon: 0.000000
+Train epoch: 145 [25600/118158 (22%)]	DRP_Loss: 0.000345  Recon: 0.000000
+Train epoch: 145 [51200/118158 (43%)]	DRP_Loss: 0.000386  Recon: 0.000000
+Train epoch: 145 [76800/118158 (65%)]	DRP_Loss: 0.000338  Recon: 0.000000
+Train epoch: 145 [102400/118158 (87%)]	DRP_Loss: 0.000389  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (72s)
+Train epoch: 146 [0/118158 (0%)]	DRP_Loss: 0.000539  Recon: 0.000000
+Train epoch: 146 [25600/118158 (22%)]	DRP_Loss: 0.000591  Recon: 0.000000
+Train epoch: 146 [51200/118158 (43%)]	DRP_Loss: 0.000266  Recon: 0.000000
+Train epoch: 146 [76800/118158 (65%)]	DRP_Loss: 0.000374  Recon: 0.000000
+Train epoch: 146 [102400/118158 (87%)]	DRP_Loss: 0.000309  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (73s)
+Train epoch: 147 [0/118158 (0%)]	DRP_Loss: 0.000382  Recon: 0.000000
+Train epoch: 147 [25600/118158 (22%)]	DRP_Loss: 0.000314  Recon: 0.000000
+Train epoch: 147 [51200/118158 (43%)]	DRP_Loss: 0.000371  Recon: 0.000000
+Train epoch: 147 [76800/118158 (65%)]	DRP_Loss: 0.000361  Recon: 0.000000
+Train epoch: 147 [102400/118158 (87%)]	DRP_Loss: 0.000394  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (73s)
+Train epoch: 148 [0/118158 (0%)]	DRP_Loss: 0.000434  Recon: 0.000000
+Train epoch: 148 [25600/118158 (22%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 148 [51200/118158 (43%)]	DRP_Loss: 0.000465  Recon: 0.000000
+Train epoch: 148 [76800/118158 (65%)]	DRP_Loss: 0.000409  Recon: 0.000000
+Train epoch: 148 [102400/118158 (87%)]	DRP_Loss: 0.000598  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (74s)
+Train epoch: 149 [0/118158 (0%)]	DRP_Loss: 0.000399  Recon: 0.000000
+Train epoch: 149 [25600/118158 (22%)]	DRP_Loss: 0.000454  Recon: 0.000000
+Train epoch: 149 [51200/118158 (43%)]	DRP_Loss: 0.000470  Recon: 0.000000
+Train epoch: 149 [76800/118158 (65%)]	DRP_Loss: 0.000454  Recon: 0.000000
+Train epoch: 149 [102400/118158 (87%)]	DRP_Loss: 0.000530  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (73s)
+Train epoch: 150 [0/118158 (0%)]	DRP_Loss: 0.000357  Recon: 0.000000
+Train epoch: 150 [25600/118158 (22%)]	DRP_Loss: 0.000429  Recon: 0.000000
+Train epoch: 150 [51200/118158 (43%)]	DRP_Loss: 0.000348  Recon: 0.000000
+Train epoch: 150 [76800/118158 (65%)]	DRP_Loss: 0.000381  Recon: 0.000000
+Train epoch: 150 [102400/118158 (87%)]	DRP_Loss: 0.000506  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (77s)
+Train epoch: 151 [0/118158 (0%)]	DRP_Loss: 0.000463  Recon: 0.000000
+Train epoch: 151 [25600/118158 (22%)]	DRP_Loss: 0.000496  Recon: 0.000000
+Train epoch: 151 [51200/118158 (43%)]	DRP_Loss: 0.000366  Recon: 0.000000
+Train epoch: 151 [76800/118158 (65%)]	DRP_Loss: 0.000586  Recon: 0.000000
+Train epoch: 151 [102400/118158 (87%)]	DRP_Loss: 0.000380  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (81s)
+Train epoch: 152 [0/118158 (0%)]	DRP_Loss: 0.000532  Recon: 0.000000
+Train epoch: 152 [25600/118158 (22%)]	DRP_Loss: 0.000355  Recon: 0.000000
+Train epoch: 152 [51200/118158 (43%)]	DRP_Loss: 0.000447  Recon: 0.000000
+Train epoch: 152 [76800/118158 (65%)]	DRP_Loss: 0.000369  Recon: 0.000000
+Train epoch: 152 [102400/118158 (87%)]	DRP_Loss: 0.000432  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (81s)
+Train epoch: 153 [0/118158 (0%)]	DRP_Loss: 0.000430  Recon: 0.000000
+Train epoch: 153 [25600/118158 (22%)]	DRP_Loss: 0.000395  Recon: 0.000000
+Train epoch: 153 [51200/118158 (43%)]	DRP_Loss: 0.000503  Recon: 0.000000
+Train epoch: 153 [76800/118158 (65%)]	DRP_Loss: 0.000406  Recon: 0.000000
+Train epoch: 153 [102400/118158 (87%)]	DRP_Loss: 0.000579  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (83s)
+Train epoch: 154 [0/118158 (0%)]	DRP_Loss: 0.000471  Recon: 0.000000
+Train epoch: 154 [25600/118158 (22%)]	DRP_Loss: 0.000396  Recon: 0.000000
+Train epoch: 154 [51200/118158 (43%)]	DRP_Loss: 0.000304  Recon: 0.000000
+Train epoch: 154 [76800/118158 (65%)]	DRP_Loss: 0.000593  Recon: 0.000000
+Train epoch: 154 [102400/118158 (87%)]	DRP_Loss: 0.000412  Recon: 0.000000
+ no improvement since epoch 140 (best val mse 0.000579) (82s)
+Train epoch: 155 [0/118158 (0%)]	DRP_Loss: 0.000434  Recon: 0.000000
+Train epoch: 155 [25600/118158 (22%)]	DRP_Loss: 0.000370  Recon: 0.000000
+Train epoch: 155 [51200/118158 (43%)]	DRP_Loss: 0.000406  Recon: 0.000000
+Train epoch: 155 [76800/118158 (65%)]	DRP_Loss: 0.000444  Recon: 0.000000
+Train epoch: 155 [102400/118158 (87%)]	DRP_Loss: 0.000564  Recon: 0.000000
+ val mse improved at epoch 155: 0.000572 | [VAL] pearson 0.9336 | [TEST] rmse 0.0239 mse 0.000571 pearson 0.9315 spearman 0.9082 (82s)
+Train epoch: 156 [0/118158 (0%)]	DRP_Loss: 0.000392  Recon: 0.000000
+Train epoch: 156 [25600/118158 (22%)]	DRP_Loss: 0.000284  Recon: 0.000000
+Train epoch: 156 [51200/118158 (43%)]	DRP_Loss: 0.000393  Recon: 0.000000
+Train epoch: 156 [76800/118158 (65%)]	DRP_Loss: 0.000373  Recon: 0.000000
+Train epoch: 156 [102400/118158 (87%)]	DRP_Loss: 0.000461  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (83s)
+Train epoch: 157 [0/118158 (0%)]	DRP_Loss: 0.000465  Recon: 0.000000
+Train epoch: 157 [25600/118158 (22%)]	DRP_Loss: 0.000445  Recon: 0.000000
+Train epoch: 157 [51200/118158 (43%)]	DRP_Loss: 0.000421  Recon: 0.000000
+Train epoch: 157 [76800/118158 (65%)]	DRP_Loss: 0.000484  Recon: 0.000000
+Train epoch: 157 [102400/118158 (87%)]	DRP_Loss: 0.000521  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (81s)
+Train epoch: 158 [0/118158 (0%)]	DRP_Loss: 0.000420  Recon: 0.000000
+Train epoch: 158 [25600/118158 (22%)]	DRP_Loss: 0.000479  Recon: 0.000000
+Train epoch: 158 [51200/118158 (43%)]	DRP_Loss: 0.000450  Recon: 0.000000
+Train epoch: 158 [76800/118158 (65%)]	DRP_Loss: 0.000447  Recon: 0.000000
+Train epoch: 158 [102400/118158 (87%)]	DRP_Loss: 0.000427  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (80s)
+Train epoch: 159 [0/118158 (0%)]	DRP_Loss: 0.000570  Recon: 0.000000
+Train epoch: 159 [25600/118158 (22%)]	DRP_Loss: 0.000408  Recon: 0.000000
+Train epoch: 159 [51200/118158 (43%)]	DRP_Loss: 0.000433  Recon: 0.000000
+Train epoch: 159 [76800/118158 (65%)]	DRP_Loss: 0.000404  Recon: 0.000000
+Train epoch: 159 [102400/118158 (87%)]	DRP_Loss: 0.000522  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (74s)
+Train epoch: 160 [0/118158 (0%)]	DRP_Loss: 0.000422  Recon: 0.000000
+Train epoch: 160 [25600/118158 (22%)]	DRP_Loss: 0.000507  Recon: 0.000000
+Train epoch: 160 [51200/118158 (43%)]	DRP_Loss: 0.000468  Recon: 0.000000
+Train epoch: 160 [76800/118158 (65%)]	DRP_Loss: 0.000438  Recon: 0.000000
+Train epoch: 160 [102400/118158 (87%)]	DRP_Loss: 0.000466  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (74s)
+Train epoch: 161 [0/118158 (0%)]	DRP_Loss: 0.000489  Recon: 0.000000
+Train epoch: 161 [25600/118158 (22%)]	DRP_Loss: 0.000428  Recon: 0.000000
+Train epoch: 161 [51200/118158 (43%)]	DRP_Loss: 0.000350  Recon: 0.000000
+Train epoch: 161 [76800/118158 (65%)]	DRP_Loss: 0.000460  Recon: 0.000000
+Train epoch: 161 [102400/118158 (87%)]	DRP_Loss: 0.000427  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 162 [0/118158 (0%)]	DRP_Loss: 0.000411  Recon: 0.000000
+Train epoch: 162 [25600/118158 (22%)]	DRP_Loss: 0.000445  Recon: 0.000000
+Train epoch: 162 [51200/118158 (43%)]	DRP_Loss: 0.000377  Recon: 0.000000
+Train epoch: 162 [76800/118158 (65%)]	DRP_Loss: 0.000386  Recon: 0.000000
+Train epoch: 162 [102400/118158 (87%)]	DRP_Loss: 0.000344  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 163 [0/118158 (0%)]	DRP_Loss: 0.000510  Recon: 0.000000
+Train epoch: 163 [25600/118158 (22%)]	DRP_Loss: 0.000357  Recon: 0.000000
+Train epoch: 163 [51200/118158 (43%)]	DRP_Loss: 0.000399  Recon: 0.000000
+Train epoch: 163 [76800/118158 (65%)]	DRP_Loss: 0.000473  Recon: 0.000000
+Train epoch: 163 [102400/118158 (87%)]	DRP_Loss: 0.000347  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 164 [0/118158 (0%)]	DRP_Loss: 0.000537  Recon: 0.000000
+Train epoch: 164 [25600/118158 (22%)]	DRP_Loss: 0.000368  Recon: 0.000000
+Train epoch: 164 [51200/118158 (43%)]	DRP_Loss: 0.000314  Recon: 0.000000
+Train epoch: 164 [76800/118158 (65%)]	DRP_Loss: 0.000449  Recon: 0.000000
+Train epoch: 164 [102400/118158 (87%)]	DRP_Loss: 0.000431  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (74s)
+Train epoch: 165 [0/118158 (0%)]	DRP_Loss: 0.000443  Recon: 0.000000
+Train epoch: 165 [25600/118158 (22%)]	DRP_Loss: 0.000333  Recon: 0.000000
+Train epoch: 165 [51200/118158 (43%)]	DRP_Loss: 0.000387  Recon: 0.000000
+Train epoch: 165 [76800/118158 (65%)]	DRP_Loss: 0.000502  Recon: 0.000000
+Train epoch: 165 [102400/118158 (87%)]	DRP_Loss: 0.000464  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 166 [0/118158 (0%)]	DRP_Loss: 0.000317  Recon: 0.000000
+Train epoch: 166 [25600/118158 (22%)]	DRP_Loss: 0.000391  Recon: 0.000000
+Train epoch: 166 [51200/118158 (43%)]	DRP_Loss: 0.000523  Recon: 0.000000
+Train epoch: 166 [76800/118158 (65%)]	DRP_Loss: 0.000481  Recon: 0.000000
+Train epoch: 166 [102400/118158 (87%)]	DRP_Loss: 0.000371  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 167 [0/118158 (0%)]	DRP_Loss: 0.000327  Recon: 0.000000
+Train epoch: 167 [25600/118158 (22%)]	DRP_Loss: 0.000524  Recon: 0.000000
+Train epoch: 167 [51200/118158 (43%)]	DRP_Loss: 0.000433  Recon: 0.000000
+Train epoch: 167 [76800/118158 (65%)]	DRP_Loss: 0.000477  Recon: 0.000000
+Train epoch: 167 [102400/118158 (87%)]	DRP_Loss: 0.000431  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (72s)
+Train epoch: 168 [0/118158 (0%)]	DRP_Loss: 0.000330  Recon: 0.000000
+Train epoch: 168 [25600/118158 (22%)]	DRP_Loss: 0.000373  Recon: 0.000000
+Train epoch: 168 [51200/118158 (43%)]	DRP_Loss: 0.000396  Recon: 0.000000
+Train epoch: 168 [76800/118158 (65%)]	DRP_Loss: 0.000504  Recon: 0.000000
+Train epoch: 168 [102400/118158 (87%)]	DRP_Loss: 0.000441  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (72s)
+Train epoch: 169 [0/118158 (0%)]	DRP_Loss: 0.000390  Recon: 0.000000
+Train epoch: 169 [25600/118158 (22%)]	DRP_Loss: 0.000455  Recon: 0.000000
+Train epoch: 169 [51200/118158 (43%)]	DRP_Loss: 0.000511  Recon: 0.000000
+Train epoch: 169 [76800/118158 (65%)]	DRP_Loss: 0.000336  Recon: 0.000000
+Train epoch: 169 [102400/118158 (87%)]	DRP_Loss: 0.000388  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (79s)
+Train epoch: 170 [0/118158 (0%)]	DRP_Loss: 0.000346  Recon: 0.000000
+Train epoch: 170 [25600/118158 (22%)]	DRP_Loss: 0.000311  Recon: 0.000000
+Train epoch: 170 [51200/118158 (43%)]	DRP_Loss: 0.000472  Recon: 0.000000
+Train epoch: 170 [76800/118158 (65%)]	DRP_Loss: 0.000412  Recon: 0.000000
+Train epoch: 170 [102400/118158 (87%)]	DRP_Loss: 0.000357  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (83s)
+Train epoch: 171 [0/118158 (0%)]	DRP_Loss: 0.000428  Recon: 0.000000
+Train epoch: 171 [25600/118158 (22%)]	DRP_Loss: 0.000477  Recon: 0.000000
+Train epoch: 171 [51200/118158 (43%)]	DRP_Loss: 0.000387  Recon: 0.000000
+Train epoch: 171 [76800/118158 (65%)]	DRP_Loss: 0.000459  Recon: 0.000000
+Train epoch: 171 [102400/118158 (87%)]	DRP_Loss: 0.000327  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (82s)
+Train epoch: 172 [0/118158 (0%)]	DRP_Loss: 0.000318  Recon: 0.000000
+Train epoch: 172 [25600/118158 (22%)]	DRP_Loss: 0.000372  Recon: 0.000000
+Train epoch: 172 [51200/118158 (43%)]	DRP_Loss: 0.000507  Recon: 0.000000
+Train epoch: 172 [76800/118158 (65%)]	DRP_Loss: 0.000426  Recon: 0.000000
+Train epoch: 172 [102400/118158 (87%)]	DRP_Loss: 0.000364  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (81s)
+Train epoch: 173 [0/118158 (0%)]	DRP_Loss: 0.000323  Recon: 0.000000
+Train epoch: 173 [25600/118158 (22%)]	DRP_Loss: 0.000387  Recon: 0.000000
+Train epoch: 173 [51200/118158 (43%)]	DRP_Loss: 0.000421  Recon: 0.000000
+Train epoch: 173 [76800/118158 (65%)]	DRP_Loss: 0.000372  Recon: 0.000000
+Train epoch: 173 [102400/118158 (87%)]	DRP_Loss: 0.000439  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (81s)
+Train epoch: 174 [0/118158 (0%)]	DRP_Loss: 0.000476  Recon: 0.000000
+Train epoch: 174 [25600/118158 (22%)]	DRP_Loss: 0.000330  Recon: 0.000000
+Train epoch: 174 [51200/118158 (43%)]	DRP_Loss: 0.000425  Recon: 0.000000
+Train epoch: 174 [76800/118158 (65%)]	DRP_Loss: 0.000406  Recon: 0.000000
+Train epoch: 174 [102400/118158 (87%)]	DRP_Loss: 0.000378  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (83s)
+Train epoch: 175 [0/118158 (0%)]	DRP_Loss: 0.000388  Recon: 0.000000
+Train epoch: 175 [25600/118158 (22%)]	DRP_Loss: 0.000334  Recon: 0.000000
+Train epoch: 175 [51200/118158 (43%)]	DRP_Loss: 0.000387  Recon: 0.000000
+Train epoch: 175 [76800/118158 (65%)]	DRP_Loss: 0.000481  Recon: 0.000000
+Train epoch: 175 [102400/118158 (87%)]	DRP_Loss: 0.000529  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (83s)
+Train epoch: 176 [0/118158 (0%)]	DRP_Loss: 0.000371  Recon: 0.000000
+Train epoch: 176 [25600/118158 (22%)]	DRP_Loss: 0.000383  Recon: 0.000000
+Train epoch: 176 [51200/118158 (43%)]	DRP_Loss: 0.000397  Recon: 0.000000
+Train epoch: 176 [76800/118158 (65%)]	DRP_Loss: 0.000500  Recon: 0.000000
+Train epoch: 176 [102400/118158 (87%)]	DRP_Loss: 0.000425  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 177 [0/118158 (0%)]	DRP_Loss: 0.000360  Recon: 0.000000
+Train epoch: 177 [25600/118158 (22%)]	DRP_Loss: 0.000413  Recon: 0.000000
+Train epoch: 177 [51200/118158 (43%)]	DRP_Loss: 0.000416  Recon: 0.000000
+Train epoch: 177 [76800/118158 (65%)]	DRP_Loss: 0.000283  Recon: 0.000000
+Train epoch: 177 [102400/118158 (87%)]	DRP_Loss: 0.000389  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 178 [0/118158 (0%)]	DRP_Loss: 0.000329  Recon: 0.000000
+Train epoch: 178 [25600/118158 (22%)]	DRP_Loss: 0.000343  Recon: 0.000000
+Train epoch: 178 [51200/118158 (43%)]	DRP_Loss: 0.000420  Recon: 0.000000
+Train epoch: 178 [76800/118158 (65%)]	DRP_Loss: 0.000470  Recon: 0.000000
+Train epoch: 178 [102400/118158 (87%)]	DRP_Loss: 0.000324  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 179 [0/118158 (0%)]	DRP_Loss: 0.000325  Recon: 0.000000
+Train epoch: 179 [25600/118158 (22%)]	DRP_Loss: 0.000413  Recon: 0.000000
+Train epoch: 179 [51200/118158 (43%)]	DRP_Loss: 0.000519  Recon: 0.000000
+Train epoch: 179 [76800/118158 (65%)]	DRP_Loss: 0.000315  Recon: 0.000000
+Train epoch: 179 [102400/118158 (87%)]	DRP_Loss: 0.000401  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (72s)
+Train epoch: 180 [0/118158 (0%)]	DRP_Loss: 0.000539  Recon: 0.000000
+Train epoch: 180 [25600/118158 (22%)]	DRP_Loss: 0.000386  Recon: 0.000000
+Train epoch: 180 [51200/118158 (43%)]	DRP_Loss: 0.000385  Recon: 0.000000
+Train epoch: 180 [76800/118158 (65%)]	DRP_Loss: 0.000277  Recon: 0.000000
+Train epoch: 180 [102400/118158 (87%)]	DRP_Loss: 0.000400  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 181 [0/118158 (0%)]	DRP_Loss: 0.000464  Recon: 0.000000
+Train epoch: 181 [25600/118158 (22%)]	DRP_Loss: 0.000460  Recon: 0.000000
+Train epoch: 181 [51200/118158 (43%)]	DRP_Loss: 0.000463  Recon: 0.000000
+Train epoch: 181 [76800/118158 (65%)]	DRP_Loss: 0.000408  Recon: 0.000000
+Train epoch: 181 [102400/118158 (87%)]	DRP_Loss: 0.000426  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (71s)
+Train epoch: 182 [0/118158 (0%)]	DRP_Loss: 0.000396  Recon: 0.000000
+Train epoch: 182 [25600/118158 (22%)]	DRP_Loss: 0.000358  Recon: 0.000000
+Train epoch: 182 [51200/118158 (43%)]	DRP_Loss: 0.000371  Recon: 0.000000
+Train epoch: 182 [76800/118158 (65%)]	DRP_Loss: 0.000495  Recon: 0.000000
+Train epoch: 182 [102400/118158 (87%)]	DRP_Loss: 0.000372  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (74s)
+Train epoch: 183 [0/118158 (0%)]	DRP_Loss: 0.000354  Recon: 0.000000
+Train epoch: 183 [25600/118158 (22%)]	DRP_Loss: 0.000352  Recon: 0.000000
+Train epoch: 183 [51200/118158 (43%)]	DRP_Loss: 0.000324  Recon: 0.000000
+Train epoch: 183 [76800/118158 (65%)]	DRP_Loss: 0.000508  Recon: 0.000000
+Train epoch: 183 [102400/118158 (87%)]	DRP_Loss: 0.000509  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (74s)
+Train epoch: 184 [0/118158 (0%)]	DRP_Loss: 0.000441  Recon: 0.000000
+Train epoch: 184 [25600/118158 (22%)]	DRP_Loss: 0.000411  Recon: 0.000000
+Train epoch: 184 [51200/118158 (43%)]	DRP_Loss: 0.000378  Recon: 0.000000
+Train epoch: 184 [76800/118158 (65%)]	DRP_Loss: 0.000465  Recon: 0.000000
+Train epoch: 184 [102400/118158 (87%)]	DRP_Loss: 0.000282  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (74s)
+Train epoch: 185 [0/118158 (0%)]	DRP_Loss: 0.000397  Recon: 0.000000
+Train epoch: 185 [25600/118158 (22%)]	DRP_Loss: 0.000464  Recon: 0.000000
+Train epoch: 185 [51200/118158 (43%)]	DRP_Loss: 0.000355  Recon: 0.000000
+Train epoch: 185 [76800/118158 (65%)]	DRP_Loss: 0.000361  Recon: 0.000000
+Train epoch: 185 [102400/118158 (87%)]	DRP_Loss: 0.000436  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 186 [0/118158 (0%)]	DRP_Loss: 0.000490  Recon: 0.000000
+Train epoch: 186 [25600/118158 (22%)]	DRP_Loss: 0.000476  Recon: 0.000000
+Train epoch: 186 [51200/118158 (43%)]	DRP_Loss: 0.000484  Recon: 0.000000
+Train epoch: 186 [76800/118158 (65%)]	DRP_Loss: 0.000392  Recon: 0.000000
+Train epoch: 186 [102400/118158 (87%)]	DRP_Loss: 0.000433  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 187 [0/118158 (0%)]	DRP_Loss: 0.000510  Recon: 0.000000
+Train epoch: 187 [25600/118158 (22%)]	DRP_Loss: 0.000435  Recon: 0.000000
+Train epoch: 187 [51200/118158 (43%)]	DRP_Loss: 0.000520  Recon: 0.000000
+Train epoch: 187 [76800/118158 (65%)]	DRP_Loss: 0.000267  Recon: 0.000000
+Train epoch: 187 [102400/118158 (87%)]	DRP_Loss: 0.000519  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (81s)
+Train epoch: 188 [0/118158 (0%)]	DRP_Loss: 0.000385  Recon: 0.000000
+Train epoch: 188 [25600/118158 (22%)]	DRP_Loss: 0.000375  Recon: 0.000000
+Train epoch: 188 [51200/118158 (43%)]	DRP_Loss: 0.000459  Recon: 0.000000
+Train epoch: 188 [76800/118158 (65%)]	DRP_Loss: 0.000542  Recon: 0.000000
+Train epoch: 188 [102400/118158 (87%)]	DRP_Loss: 0.000419  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (82s)
+Train epoch: 189 [0/118158 (0%)]	DRP_Loss: 0.000331  Recon: 0.000000
+Train epoch: 189 [25600/118158 (22%)]	DRP_Loss: 0.000399  Recon: 0.000000
+Train epoch: 189 [51200/118158 (43%)]	DRP_Loss: 0.000350  Recon: 0.000000
+Train epoch: 189 [76800/118158 (65%)]	DRP_Loss: 0.000369  Recon: 0.000000
+Train epoch: 189 [102400/118158 (87%)]	DRP_Loss: 0.000365  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (82s)
+Train epoch: 190 [0/118158 (0%)]	DRP_Loss: 0.000367  Recon: 0.000000
+Train epoch: 190 [25600/118158 (22%)]	DRP_Loss: 0.000315  Recon: 0.000000
+Train epoch: 190 [51200/118158 (43%)]	DRP_Loss: 0.000327  Recon: 0.000000
+Train epoch: 190 [76800/118158 (65%)]	DRP_Loss: 0.000272  Recon: 0.000000
+Train epoch: 190 [102400/118158 (87%)]	DRP_Loss: 0.000431  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (81s)
+Train epoch: 191 [0/118158 (0%)]	DRP_Loss: 0.000392  Recon: 0.000000
+Train epoch: 191 [25600/118158 (22%)]	DRP_Loss: 0.000401  Recon: 0.000000
+Train epoch: 191 [51200/118158 (43%)]	DRP_Loss: 0.000467  Recon: 0.000000
+Train epoch: 191 [76800/118158 (65%)]	DRP_Loss: 0.000348  Recon: 0.000000
+Train epoch: 191 [102400/118158 (87%)]	DRP_Loss: 0.000432  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (82s)
+Train epoch: 192 [0/118158 (0%)]	DRP_Loss: 0.000375  Recon: 0.000000
+Train epoch: 192 [25600/118158 (22%)]	DRP_Loss: 0.000328  Recon: 0.000000
+Train epoch: 192 [51200/118158 (43%)]	DRP_Loss: 0.000439  Recon: 0.000000
+Train epoch: 192 [76800/118158 (65%)]	DRP_Loss: 0.000375  Recon: 0.000000
+Train epoch: 192 [102400/118158 (87%)]	DRP_Loss: 0.000366  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (83s)
+Train epoch: 193 [0/118158 (0%)]	DRP_Loss: 0.000456  Recon: 0.000000
+Train epoch: 193 [25600/118158 (22%)]	DRP_Loss: 0.000504  Recon: 0.000000
+Train epoch: 193 [51200/118158 (43%)]	DRP_Loss: 0.000451  Recon: 0.000000
+Train epoch: 193 [76800/118158 (65%)]	DRP_Loss: 0.000424  Recon: 0.000000
+Train epoch: 193 [102400/118158 (87%)]	DRP_Loss: 0.000406  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (81s)
+Train epoch: 194 [0/118158 (0%)]	DRP_Loss: 0.000346  Recon: 0.000000
+Train epoch: 194 [25600/118158 (22%)]	DRP_Loss: 0.000417  Recon: 0.000000
+Train epoch: 194 [51200/118158 (43%)]	DRP_Loss: 0.000406  Recon: 0.000000
+Train epoch: 194 [76800/118158 (65%)]	DRP_Loss: 0.000355  Recon: 0.000000
+Train epoch: 194 [102400/118158 (87%)]	DRP_Loss: 0.000359  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 195 [0/118158 (0%)]	DRP_Loss: 0.000428  Recon: 0.000000
+Train epoch: 195 [25600/118158 (22%)]	DRP_Loss: 0.000471  Recon: 0.000000
+Train epoch: 195 [51200/118158 (43%)]	DRP_Loss: 0.000340  Recon: 0.000000
+Train epoch: 195 [76800/118158 (65%)]	DRP_Loss: 0.000361  Recon: 0.000000
+Train epoch: 195 [102400/118158 (87%)]	DRP_Loss: 0.000466  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (72s)
+Train epoch: 196 [0/118158 (0%)]	DRP_Loss: 0.000353  Recon: 0.000000
+Train epoch: 196 [25600/118158 (22%)]	DRP_Loss: 0.000391  Recon: 0.000000
+Train epoch: 196 [51200/118158 (43%)]	DRP_Loss: 0.000337  Recon: 0.000000
+Train epoch: 196 [76800/118158 (65%)]	DRP_Loss: 0.000330  Recon: 0.000000
+Train epoch: 196 [102400/118158 (87%)]	DRP_Loss: 0.000417  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 197 [0/118158 (0%)]	DRP_Loss: 0.000397  Recon: 0.000000
+Train epoch: 197 [25600/118158 (22%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 197 [51200/118158 (43%)]	DRP_Loss: 0.000436  Recon: 0.000000
+Train epoch: 197 [76800/118158 (65%)]	DRP_Loss: 0.000467  Recon: 0.000000
+Train epoch: 197 [102400/118158 (87%)]	DRP_Loss: 0.000533  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (72s)
+Train epoch: 198 [0/118158 (0%)]	DRP_Loss: 0.000410  Recon: 0.000000
+Train epoch: 198 [25600/118158 (22%)]	DRP_Loss: 0.000498  Recon: 0.000000
+Train epoch: 198 [51200/118158 (43%)]	DRP_Loss: 0.000334  Recon: 0.000000
+Train epoch: 198 [76800/118158 (65%)]	DRP_Loss: 0.000408  Recon: 0.000000
+Train epoch: 198 [102400/118158 (87%)]	DRP_Loss: 0.000337  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (72s)
+Train epoch: 199 [0/118158 (0%)]	DRP_Loss: 0.000382  Recon: 0.000000
+Train epoch: 199 [25600/118158 (22%)]	DRP_Loss: 0.000291  Recon: 0.000000
+Train epoch: 199 [51200/118158 (43%)]	DRP_Loss: 0.000391  Recon: 0.000000
+Train epoch: 199 [76800/118158 (65%)]	DRP_Loss: 0.000414  Recon: 0.000000
+Train epoch: 199 [102400/118158 (87%)]	DRP_Loss: 0.000331  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (73s)
+Train epoch: 200 [0/118158 (0%)]	DRP_Loss: 0.000350  Recon: 0.000000
+Train epoch: 200 [25600/118158 (22%)]	DRP_Loss: 0.000479  Recon: 0.000000
+Train epoch: 200 [51200/118158 (43%)]	DRP_Loss: 0.000390  Recon: 0.000000
+Train epoch: 200 [76800/118158 (65%)]	DRP_Loss: 0.000539  Recon: 0.000000
+Train epoch: 200 [102400/118158 (87%)]	DRP_Loss: 0.000352  Recon: 0.000000
+ no improvement since epoch 155 (best val mse 0.000572) (71s)
+
+===== FINAL ge-mut-meth-prot_gate (seed 42) best epoch 155 | [VAL] pearson 0.9336 | [TEST] rmse 0.0239 mse 0.000571 pearson 0.9315 spearman 0.9082
+===== Modality weights (test, mean): {'ge': 0.5275999903678894, 'mut': 0.3294999897480011, 'meth': 0.07739999890327454, 'prot': 0.06539999693632126}

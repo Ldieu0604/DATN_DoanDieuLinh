@@ -1,0 +1,2 @@
+scenario,missing,split,split_seed,omics,cell_fusion,cell_gcn,no_frag,seed,best_epoch,val_mse,val_pearson,rmse,mse,pearson,spearman,n_params
+A5_hierarchical,drop,mix,42,ge+mut+meth+prot,hierarchical,False,False,42,166,0.0005727445,0.9334251641894753,0.023831524860439993,0.0005679416,0.9317397935717473,0.9085920878788151,12186626
