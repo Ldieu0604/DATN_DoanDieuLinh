@@ -1,18 +1,21 @@
 import numpy as np
-import pandas as pd
-import sys, os
+import os
 import random
-from random import shuffle
 import torch
 import torch.nn as nn
+from pathlib import Path
 from models.gat import GATNet
 from models.gat_gcn import GAT_GCN
 from models.gcn import GCNNet
 from models.ginconv import GINConvNet
 from models.ginconv_mlp import GINConvNet_MLP
 from utils import *
-import datetime
 import argparse
+
+DIR = Path(__file__).parent
+DATA_DIR = DIR / 'data'
+RESULT_DIR = DIR / 'result'
+RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
 def set_seed(seed=42):
     random.seed(seed)
@@ -60,10 +63,10 @@ def predicting(model, device, loader):
             total_labels = torch.cat((total_labels, data.y.view(-1, 1).cpu()), 0)
     return total_labels.numpy().flatten(),total_preds.numpy().flatten()
 
-def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name, seed=42):
-
+def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name, fold, seed=42):
     set_seed(seed)
     print('Seed: ', seed)
+    print('Fold: ', fold)
     print('Learning rate: ', lr)
     print('Epochs: ', num_epoch)
 
@@ -73,15 +76,18 @@ def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interv
     val_losses = []
     val_pearsons = []
     print('\nrunning on ', model_st + '_' + dataset )
-    processed_data_file_train = 'data/processed/' + dataset + '_train_mix'+'.pt'
-    processed_data_file_val = 'data/processed/' + dataset + '_val_mix'+'.pt'
-    processed_data_file_test = 'data/processed/' + dataset + '_test_mix'+'.pt'
+    fold_data_dir = DATA_DIR / f'fold_{fold}'
+    processed_data_file_train = fold_data_dir / 'processed' / f'{dataset}_train_mix.pt'
+    processed_data_file_val = fold_data_dir / 'processed' / f'{dataset}_val_mix.pt'
+    processed_data_file_test = fold_data_dir / 'processed' / f'{dataset}_test_mix.pt'
+    
     if ((not os.path.isfile(processed_data_file_train)) or (not os.path.isfile(processed_data_file_val)) or (not os.path.isfile(processed_data_file_test))):
         print('please run create_data.py to prepare data in pytorch format!')
+
     else:
-        train_data = TestbedDataset(root='data', dataset=dataset+'_train_mix')
-        val_data = TestbedDataset(root='data', dataset=dataset+'_val_mix')
-        test_data = TestbedDataset(root='data', dataset=dataset+'_test_mix')
+        train_data = TestbedDataset(root=str(fold_data_dir), dataset=dataset+'_train_mix')
+        val_data = TestbedDataset(root=str(fold_data_dir), dataset=dataset+'_val_mix')
+        test_data = TestbedDataset(root=str(fold_data_dir), dataset=dataset+'_test_mix')
 
         # make data PyTorch mini-batch processing ready
         train_loader = DataLoader(train_data, batch_size=train_batch, shuffle=True)
@@ -92,17 +98,21 @@ def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interv
         # training the model
         device = torch.device(cuda_name if torch.cuda.is_available() else "cpu")
         print(device)
-        target_dim = train_data.data.target.shape[-1]
-        model = modeling(num_features_xt=target_dim).to(device)
+        model = modeling().to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=lr)
         best_mse = 1000
-        best_pearson = 1
+        best_pearson = -1
         best_epoch = -1
-        model_file_name = 'model_' + model_st + '_' + dataset + '_seed' + str(seed) + '.model'
-        result_file_name = 'result_' + model_st + '_' + dataset + '_seed' + str(seed) + '.csv'
+
+        fold_result_dir = RESULT_DIR / f'fold_{fold}'
+        fold_result_dir.mkdir(parents=True, exist_ok=True)
+
+        model_file_name = fold_result_dir / ('model_' + model_st + '_' + dataset + '_seed' + str(seed) + '.model')
+        result_file_name = fold_result_dir / ('result_' + model_st + '_' + dataset + '_seed' + str(seed) + '.csv')
         best_test = None
-        loss_fig_name = 'model_' + model_st + '_' + dataset + '_loss'
-        pearson_fig_name = 'model_' + model_st + '_' + dataset + '_pearson'
+        loss_fig_name = fold_result_dir / ('model_' + model_st + '_' + dataset + '_loss')
+        pearson_fig_name = fold_result_dir / ('model_' + model_st + '_' + dataset + '_pearson')
+
         for epoch in range(num_epoch):
             train_loss = train(model, device, train_loader, optimizer, epoch+1, log_interval)
             G,P = predicting(model, device, val_loader)
@@ -129,8 +139,8 @@ def main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interv
             else:
                 print(' no improvement since epoch ', best_epoch, '; best_mse, best pearson:', best_mse, best_pearson, model_st, dataset)
         print('\n===== FINAL (seed {}) best epoch {} | [VAL] pearson {:.4f} | [TEST] rmse {:.4f} mse {:.6f} pearson {:.4f} spearman {:.4f}'.format(seed, best_epoch, best_pearson, *best_test))
-        draw_loss(train_losses, val_losses, loss_fig_name)
-        draw_pearson(val_pearsons, pearson_fig_name)
+        draw_loss(train_losses, val_losses, str(loss_fig_name))
+        draw_pearson(val_pearsons, str(pearson_fig_name))
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='train model')
@@ -142,6 +152,7 @@ if __name__ == "__main__":
     parser.add_argument('--num_epoch', type=int, required=False, default=300, help='Number of epoch')
     parser.add_argument('--log_interval', type=int, required=False, default=20, help='Log interval')
     parser.add_argument('--cuda_name', type=str, required=False, default="cuda:0", help='Cuda')
+    parser.add_argument('--fold', type=int, required=False, default=1)
     parser.add_argument('--seed', type=int, required=False, default=42, help='Random seed for reproducibility')
 
     args = parser.parse_args()
@@ -154,6 +165,7 @@ if __name__ == "__main__":
     num_epoch = args.num_epoch
     log_interval = args.log_interval
     cuda_name = args.cuda_name
+    fold = args.fold
     seed = args.seed
 
-    main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name, seed)
+    main(modeling, train_batch, val_batch, test_batch, lr, num_epoch, log_interval, cuda_name, fold, seed)

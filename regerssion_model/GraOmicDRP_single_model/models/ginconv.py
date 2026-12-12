@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -12,10 +13,19 @@ def get_conv_xt_size(length):
 
 # GINConv model
 class GINConvNet(torch.nn.Module):
-    def __init__(self, n_output=1,num_features_xd=78, num_features_xt=17737,
-                 n_filters=32, embed_dim=128, output_dim=128, dropout=0.2):
-
+    def __init__(self, n_output=1, num_features_xd=78, num_features_xt=17737,
+                 n_filters=32, output_dim=128, dropout=0.2, cell_feature_path='data/cell_features.pt'):
         super(GINConvNet, self).__init__()
+
+        if not os.path.exists(cell_feature_path):
+            raise FileNotFoundError(f"Không thấy {cell_feature_path} - hãy chạy preprocess.py trước!")
+
+        cell_feats = torch.load(cell_feature_path, map_location='cpu')
+        cell_feats = cell_feats.float() if isinstance(cell_feats, torch.Tensor) else torch.tensor(cell_feats, dtype=torch.float32)
+
+        num_features_xt = cell_feats.shape[1]
+
+        self.cell_embedding = nn.Embedding.from_pretrained(cell_feats, freeze=True)
 
         dim = 32
         self.dropout = nn.Dropout(dropout)
@@ -44,10 +54,6 @@ class GINConvNet(torch.nn.Module):
 
         self.fc1_xd = Linear(dim, output_dim)
 
-        # 1D convolution on protein sequence
-        self.embedding_xt = nn.Embedding(num_features_xt + 1, embed_dim)
-        self.conv_xt_1 = nn.Conv1d(in_channels=1000, out_channels=n_filters, kernel_size=8)
-
         # cell line feature
         self.conv_xt_1 = nn.Conv1d(in_channels=1, out_channels=n_filters, kernel_size=8)
         self.pool_xt_1 = nn.MaxPool1d(3)
@@ -69,8 +75,6 @@ class GINConvNet(torch.nn.Module):
 
     def forward(self, data):
         x, edge_index, batch = data.x, data.edge_index, data.batch
-        #print(x)
-        #print(data.target)
         x = F.relu(self.conv1(x, edge_index))
         x = self.bn1(x)
         x = F.relu(self.conv2(x, edge_index))
@@ -87,6 +91,9 @@ class GINConvNet(torch.nn.Module):
 
         # protein input feed-forward:
         target = data.target
+        if target.dim() == 1:
+            target = self.cell_embedding(target.long())
+
         target = target[:,None,:]
 
         # 1d conv layers
