@@ -339,19 +339,21 @@ class CellGraphGCN(nn.Module):
 # 4. CONTRASTIVE LOSS
 # =====================================================================
 class RankNContrastLoss(nn.Module):
-    def __init__(self, temperature=0.5):
+    def __init__(self, temperature=0.2, drug_weight_alpha=3.0):
         super().__init__()
         self.temperature = temperature
+        self.drug_weight_alpha = drug_weight_alpha
 
-    def forward(self, features, labels):
+    def forward(self, features, labels, weights_ref=None):
         B = features.size(0)
         if B <= 1:
-            return torch.tensor(0, device=features.device)
+            return torch.tensor(0.0, device=features.device)
 
+        labels = labels.view(-1, 1)
         features = F.normalize(features, dim=1)
-        sim_matrix = torch.matmul(features, features.T) / self.temperature
+        sim_matrix = -torch.cdist(features, features, p=2) / self.temperature
         label_diff = torch.abs(labels - labels.T)
-        
+
         mask = ~torch.eye(B, dtype=torch.bool, device=features.device)
         sim_matrix = sim_matrix[mask].view(B, B - 1)
         label_diff = label_diff[mask].view(B, B - 1)
@@ -362,6 +364,13 @@ class RankNContrastLoss(nn.Module):
 
         log_denom = torch.logsumexp(logits, dim=2)
         loss = -(sim_matrix - log_denom)
+
+        if weights_ref is not None and self.drug_weight_alpha > 0:
+            ref_norm = F.normalize(weights_ref.detach(), dim=1)
+            ref_sim = torch.matmul(ref_norm, ref_norm.T)[mask].view(B, B - 1)
+            pair_w = 1.0 + self.drug_weight_alpha * ref_sim.clamp(min=0.0)
+            pair_w = pair_w / (pair_w.mean() + 1e-8)
+            loss = loss * pair_w
 
         return loss.mean()
 
@@ -706,12 +715,15 @@ class GINConvNet(torch.nn.Module):
         return self.mogcn_branch.get_reconstruction_loss(omics_tensors, mask, z_u)
 
     def forward(self, data):
-        drug = F.dropout(self.encode_drug(data), p=0.2, training=self.training)
+        drug_clean = self.encode_drug(data)
         cell = self.encode_cell(data.target.view(-1).long())                 # cell branch fusion XONG trước
-        h = torch.cat([drug, cell], dim=1)                                   # rồi mới ghép với drug
-        h_feat = self.relu(self.fc1(h))
-        z_cl = self.proj_cl(h_feat)
+
+        drug = F.dropout(drug_clean, p=0.2, training=self.training)
+        h_feat = self.relu(self.fc1(torch.cat([drug, cell], dim=1)))         # rồi mới ghép với drug
         h = self.dropout(h_feat)
         h = self.dropout(self.relu(self.fc2(h)))
         out = torch.sigmoid(self.out(h))
-        return out, drug, z_cl
+
+        h_cl = self.relu(self.fc1(torch.cat([drug_clean, cell], dim=1)))
+        z_cl = self.proj_cl(h_cl)
+        return out, drug_clean, z_cl

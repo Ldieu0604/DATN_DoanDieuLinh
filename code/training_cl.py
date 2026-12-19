@@ -45,7 +45,7 @@ def set_seed(seed=42):
     torch.backends.cudnn.benchmark = False
 
 
-def get_lambda_cl(epoch, max_lambda_cl=0.015, schedule='cosine', decay_epochs=100):
+def get_lambda_cl(epoch, max_lambda_cl=0.002, schedule='cosine', decay_epochs=50):
     if max_lambda_cl < 0:
         return 0
 
@@ -74,12 +74,12 @@ def train_epoch(model, device, loader, optimizer, cl_loss_fn, epoch, log_interva
     for batch_idx, data in enumerate(loader):
         data = data.to(device)
         optimizer.zero_grad()
-        output, _, z_cl = model(data)
+        output, drug_emb, z_cl = model(data)
         y = data.y.view(-1, 1).float()
 
         drp_loss = loss_fn(output, y)
         recon_loss = model.get_reconstruction_loss(data.target.view(-1).long())
-        cl_loss = cl_loss_fn(z_cl, y) if lambda_cl > 0 else torch.tensor(0.0, device=device)
+        cl_loss = cl_loss_fn(z_cl, y, weights_ref=drug_emb) if lambda_cl > 0 else torch.tensor(0.0, device=device)
         loss = drp_loss + lambda_ae * recon_loss + lambda_cl * cl_loss
         loss.backward()
         optimizer.step()
@@ -220,7 +220,11 @@ def main(args):
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"Trainable params: {n_params:,}", flush=True)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
-    cl_loss_fn = RankNContrastLoss(temperature=args.cl_temp)
+    cl_loss_fn = RankNContrastLoss(
+        temperature=args.cl_temp,
+        sim_type=args.cl_sim,
+        drug_weight_alpha=args.cl_drug_weight,
+    )
 
     model_path = os.path.join(out_dir, "best_model.pt")
     best = dict(epoch=-1, val_mse=float("inf"), val_pearson=float("nan"), test=None)
@@ -309,7 +313,11 @@ if __name__ == "__main__":
     p.add_argument("--lambda_ae", type=float, default=0.1,
                    help="Weight of MMAE reconstruction loss for mogcn/mogcn_ae (default 0.1). 0 = no recon loss.")
     p.add_argument("--cl_schedule", default="cosine", choices=["cosine", "constant"])
-    p.add_argument("--cl_decay_epochs", type=int, default=100)
-    p.add_argument("--cl_temp", type=float, default=0.5)
-    p.add_argument("--lambda_cl", type=float, default=0.015)
+    p.add_argument("--cl_decay_epochs", type=int, default=50)
+    p.add_argument("--cl_temp", type=float, default=0.2)
+    p.add_argument("--lambda_cl", type=float, default=0.002)
+    p.add_argument("--cl_sim", default="l2", choices=["l2", "cosine"],
+                   help="Similarity metric in RankNContrastLoss: negative L2 distance or cosine")
+    p.add_argument("--cl_drug_weight", type=float, default=3.0,
+                   help="Alpha weight for drug-similarity weighting in RankNContrastLoss (0 = uniform)")
     main(p.parse_args())
