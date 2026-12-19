@@ -222,7 +222,6 @@ def main(args):
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     cl_loss_fn = RankNContrastLoss(
         temperature=args.cl_temp,
-        sim_type=args.cl_sim,
         drug_weight_alpha=args.cl_drug_weight,
     )
 
@@ -316,8 +315,6 @@ if __name__ == "__main__":
     p.add_argument("--cl_decay_epochs", type=int, default=50)
     p.add_argument("--cl_temp", type=float, default=0.2)
     p.add_argument("--lambda_cl", type=float, default=0.002)
-    p.add_argument("--cl_sim", default="l2", choices=["l2", "cosine"],
-                   help="Similarity metric in RankNContrastLoss: negative L2 distance or cosine")
     p.add_argument("--cl_drug_weight", type=float, default=3.0,
                    help="Alpha weight for drug-similarity weighting in RankNContrastLoss (0 = uniform)")
     main(p.parse_args())
